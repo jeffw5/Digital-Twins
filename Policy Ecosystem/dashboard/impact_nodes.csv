@@ -1,0 +1,26 @@
+node,label,domain,tier,description
+L_A1,Article 1: no exploitation,Governance,Lever,Strict-liability ban on exploiting a vulnerable party
+L_A2,Article 2: power transparency,Governance,Lever,Disclosure and sousveillance in proportion to market power
+L_A3,Article 3: repair first,Governance,Lever,Disgorgement and repair to harmed renters before other penalties
+L_SOF,Substance over form,Governance,Lever,Arrangements built to avoid Article 1 are treated as exploitation
+D_overcharge,Algorithmic rent overcharge,People,Direct,Rent above the competitive level from shared nonpublic pricing data
+D_fees,Rent-splitting and junk fees,People,Direct,"High-cost rent credit, portal and convenience fees"
+D_repair,Repair returned to renters,People,Direct,Money returned to harmed renters
+D_visibility,Visibility of landlord and platform power,Power,Direct,"Public view of ownership, pricing software use and market share"
+D_enforce,Speed of enforcement,Governance,Direct,Time from harm to remedy
+D_loopholes,Pass-through and avoidance arrangements,Power,Direct,"Shell entities, fee unbundling and contractual workarounds"
+I_income,Renter disposable income,People,Indirect,Income left after rent and rent-related fees
+I_burden,Rent burden,People,Indirect,Share of income spent on rent
+I_debt,High-cost debt and credit damage,People,Indirect,"Debt from rent credit, collections and credit-score harm"
+I_evict,Eviction filings,People,Indirect,Eviction cases filed against renter households
+I_homeless,Homelessness,People,Indirect,People entering homelessness from rental housing
+I_health,Health and stress,People,Indirect,"Stress, missed care and housing-related illness"
+I_children,Children's school stability,People,Indirect,School moves caused by forced housing moves
+I_local,Local spending and jobs,Economy,Indirect,Renter spending in local businesses
+I_compliance,Compliance burden on small landlords,Economy,Indirect,Reporting and legal cost for small owners (a trade-off)
+I_supply,Rental investment and supply,Economy,Indirect,New investment in rental housing
+I_public,Public costs,Governance,Indirect,"Shelter, emergency room and court costs"
+I_trust,Trust in institutions,Governance,Indirect,Belief that rules are enforced fairly
+I_concentration,Market concentration,Power,Indirect,Share of units controlled by the largest owners and platforms
+P_commute,Displacement commute emissions,Planet,Indirect,Extra travel emissions when renters are pushed outward
+P_energy,Energy upgrades in rental stock,Planet,Indirect,Efficiency and repair investment in rental buildings

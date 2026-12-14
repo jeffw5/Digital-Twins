@@ -1,0 +1,144 @@
+@prefix sepa: <https://enablingvalue.com/ontology/sepa-core#> .
+@prefix rent: <https://enablingvalue.com/ontology/sepa-core/pilot-rental#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# =====================================================================
+# Rental market pilot: SEPA pipeline steps 1-3 as data.
+# Patterns are modelled at the level of practices, not named companies:
+# dimension scores and thresholds are analyst judgments for the pilot,
+# not findings of liability against anyone.
+# =====================================================================
+
+# --- Data sources (prov:Entity) ---------------------------------------
+rent:SrcJCHS2026   a prov:Entity ; rdfs:label "Harvard JCHS, State of the Nation's Housing 2026 / America's Rental Housing 2026" .
+rent:SrcAHAR2025   a prov:Entity ; rdfs:label "HUD Annual Homelessness Assessment Report 2025, Part 1" .
+rent:SrcEvictionLab2025 a prov:Entity ; rdfs:label "Eviction Lab, Eviction Tracking System 2025 report" .
+rent:SrcCEA2024    a prov:Entity ; rdfs:label "White House CEA, cost of anticompetitive pricing algorithms in rental housing (Dec 2024)" .
+rent:SrcClassSettle a prov:Entity ; rdfs:label "In re RealPage Rental Software Antitrust Litigation (No. II), settlement website" .
+rent:SrcMPU2026    a prov:Entity ; rdfs:label "More Perfect Union, Renting On Credit (Dec 2026)" .
+
+# --- Pilot analyst and judgment points --------------------------------
+rent:PilotAnalyst a sepa:NaturalPerson ; rdfs:label "Pilot analyst (to be named by the review panel)" .
+
+rent:JP_Burden a sepa:JudgmentPoint ; sepa:decidedBy rent:PilotAnalyst ;
+    sepa:rationale "Uses the standard 30% of income definition of cost burden as the social floor." .
+rent:JP_APR a sepa:JudgmentPoint ; sepa:decidedBy rent:PilotAnalyst ;
+    sepa:rationale "36% APR is the widely used predatory-lending benchmark; adopted as a pilot ceiling for rent-splitting credit." .
+rent:JP_Share a sepa:JudgmentPoint ; sepa:decidedBy rent:PilotAnalyst ;
+    sepa:rationale "Placeholder Article 2 threshold: a pricing vendor whose clients hold over 30% of a metro's apartment supply. Needs public deliberation." .
+rent:JP_EHI a sepa:JudgmentPoint ; sepa:decidedBy rent:PilotAnalyst ;
+    sepa:rationale "EHI dimension scores for the two patterns are analyst judgments from public estimates, for pipeline testing only." .
+
+# --- Indicators and thresholds (Step 3 baseline) -----------------------
+rent:IndCostBurden a sepa:Indicator ; rdfs:label "Renter households spending over 30% of income on housing" ;
+    sepa:monitoringDomain sepa:md_people ; sepa:dataSource rent:SrcJCHS2026 .
+rent:IndHomeless a sepa:Indicator ; rdfs:label "People experiencing homelessness on one January night" ;
+    sepa:monitoringDomain sepa:md_people ; sepa:dataSource rent:SrcAHAR2025 .
+rent:IndEvictions a sepa:Indicator ; rdfs:label "Eviction filing rate in tracked areas" ;
+    sepa:monitoringDomain sepa:md_people ; sepa:dataSource rent:SrcEvictionLab2025 .
+rent:IndAlgoOvercharge a sepa:Indicator ; rdfs:label "Rent overcharge from algorithmic coordination" ;
+    sepa:monitoringDomain sepa:md_power ; sepa:dataSource rent:SrcCEA2024 .
+rent:IndVendorShare a sepa:Indicator ; rdfs:label "Share of a metro's apartment supply held by one pricing vendor's clients" ;
+    sepa:monitoringDomain sepa:md_power ; sepa:dataSource rent:SrcMPU2026 .
+rent:IndSplitAPR a sepa:Indicator ; rdfs:label "Effective APR on rent-splitting credit" ;
+    sepa:monitoringDomain sepa:md_power ; sepa:dataSource rent:SrcMPU2026 .
+
+rent:ThBurden a sepa:Threshold ; sepa:onIndicator rent:IndCostBurden ; sepa:limitType sepa:lt_social_floor ;
+    sepa:thresholdValue "30"^^xsd:decimal ; sepa:unit "percent of income" ; sepa:setBy rent:JP_Burden .
+rent:ThAPR a sepa:Threshold ; sepa:onIndicator rent:IndSplitAPR ; sepa:limitType sepa:lt_concentration ;
+    sepa:thresholdValue "36"^^xsd:decimal ; sepa:unit "percent APR" ; sepa:setBy rent:JP_APR .
+rent:ThVendorShare a sepa:Threshold ; sepa:onIndicator rent:IndVendorShare ; sepa:limitType sepa:lt_concentration ;
+    sepa:thresholdValue "30"^^xsd:decimal ; sepa:unit "percent of metro apartment supply" ; sepa:setBy rent:JP_Share ;
+    sepa:triggersDuty rent:DutyVendorTransparency .
+
+# --- Actors (pattern level) --------------------------------------------
+rent:PricingNetwork a sepa:ActorNetwork ;
+    rdfs:label "Shared rent-pricing vendor and its client landlords (pattern)" .
+rent:SplitLenders a sepa:ActorNetwork ;
+    rdfs:label "Rent-splitting lenders and landlord payment portals (pattern)" .
+
+rent:Renters a sepa:Community, sepa:VulnerableParty ; rdfs:label "Renter households in affected buildings" .
+
+rent:VR_Pricing a sepa:VulnerabilityRelation ; sepa:vulnerableSubject rent:Renters ; sepa:relativeTo rent:PricingNetwork ;
+    sepa:constraintBasis sepa:cb_informational, sepa:cb_no_alternative .
+rent:VR_Split a sepa:VulnerabilityRelation ; sepa:vulnerableSubject rent:Renters ; sepa:relativeTo rent:SplitLenders ;
+    sepa:constraintBasis sepa:cb_economic_necessity, sepa:cb_informational .
+
+# --- Pattern 1: algorithmic rent coordination ---------------------------
+rent:AsymPricing a sepa:Asymmetry ; sepa:asymmetryType sepa:asym_informational, sepa:asym_structural .
+rent:CoordPattern a sepa:ExploitationEvent ;
+    rdfs:label "Rent recommendations built on competitors' nonpublic data (alleged pattern)" ;
+    sepa:hasActor rent:PricingNetwork ; sepa:exploitsAsymmetry rent:AsymPricing ;
+    sepa:affects rent:Renters ; sepa:produces rent:HarmOvercharge ;
+    sepa:extractedValue "3800000000"^^xsd:decimal ; sepa:unit "USD per year (CEA 2023 lower bound)" ;
+    sepa:avoidanceArrangement rent:SharedVendorArrangement .
+rent:SharedVendorArrangement a sepa:Arrangement ;
+    rdfs:label "Coordination routed through a common vendor instead of direct agreement among competitors" .
+rent:HarmOvercharge a sepa:Harm ; sepa:harmTo rent:Renters ;
+    sepa:harmType sepa:ht_direct, sepa:ht_structural ; sepa:harmDimension sepa:hd_financial ;
+    sepa:measuredBy rent:EHI_Coord .
+rent:EHI_Coord a sepa:EHIAssessment ; prov:wasGeneratedBy rent:JP_EHI ;
+    sepa:breadth "0.45"^^xsd:decimal ; sepa:magnitude "0.25"^^xsd:decimal ; sepa:duration "0.60"^^xsd:decimal ;
+    sepa:concentration "0.60"^^xsd:decimal ; sepa:reversibility "0.30"^^xsd:decimal ;
+    sepa:compositeScore "40.8"^^xsd:decimal ; sepa:expandedUncertainty "8.0"^^xsd:decimal ; sepa:coverageFactor "2.0"^^xsd:decimal ;
+    sepa:liabilityTier sepa:tier_2 ; sepa:humanReviewed false ; sepa:circuitBreakerTripped false .
+
+# --- Pattern 2: rent-splitting credit and portal fees -------------------
+rent:AsymSplit a sepa:Asymmetry ; sepa:asymmetryType sepa:asym_economic, sepa:asym_informational .
+rent:SplitPattern a sepa:ExploitationEvent ;
+    rdfs:label "High-cost rent-splitting credit and undisclosed portal fees (reported pattern)" ;
+    sepa:hasActor rent:SplitLenders ; sepa:exploitsAsymmetry rent:AsymSplit ;
+    sepa:affects rent:Renters ; sepa:produces rent:HarmFees .
+rent:HarmFees a sepa:Harm ; sepa:harmTo rent:Renters ;
+    sepa:harmType sepa:ht_direct ; sepa:harmDimension sepa:hd_financial, sepa:hd_psychological ;
+    sepa:measuredBy rent:EHI_Split .
+rent:EHI_Split a sepa:EHIAssessment ; prov:wasGeneratedBy rent:JP_EHI ;
+    sepa:breadth "0.20"^^xsd:decimal ; sepa:magnitude "0.45"^^xsd:decimal ; sepa:duration "0.30"^^xsd:decimal ;
+    sepa:concentration "0.80"^^xsd:decimal ; sepa:reversibility "0.30"^^xsd:decimal ;
+    sepa:compositeScore "39.3"^^xsd:decimal ; sepa:expandedUncertainty "10.0"^^xsd:decimal ; sepa:coverageFactor "2.0"^^xsd:decimal ;
+    sepa:liabilityTier sepa:tier_2 ; sepa:humanReviewed false ; sepa:circuitBreakerTripped false .
+
+# --- Concentration hazards (Article 2) --------------------------------
+rent:HazVendor a sepa:ConcentrationHazard ;
+    rdfs:label "Pricing vendor clients' share of Arizona apartment supply (as reported)" ;
+    sepa:heldBy rent:PricingNetwork ; sepa:powerType sepa:pt_market_share, sepa:pt_data_control ;
+    sepa:exceeds rent:ThVendorShare ; sepa:observedValue "70"^^xsd:decimal ; sepa:observedOn "2026-12-07"^^xsd:date .
+rent:HazSplitAPR a sepa:ConcentrationHazard ;
+    rdfs:label "Rent-splitting APR above the predatory benchmark (reported tenant case)" ;
+    sepa:heldBy rent:SplitLenders ; sepa:powerType sepa:pt_data_control ;
+    sepa:exceeds rent:ThAPR ; sepa:observedValue "98.5"^^xsd:decimal ; sepa:observedOn "2026-12-07"^^xsd:date .
+
+rent:DutyVendorTransparency a sepa:TransparencyDuty ; sepa:dutyOf rent:PricingNetwork ;
+    sepa:arisesUnder sepa:Article2_PowerTransparency .
+rent:DutySplitTransparency a sepa:TransparencyDuty ; sepa:dutyOf rent:SplitLenders ;
+    sepa:arisesUnder sepa:Article2_PowerTransparency .
+rent:DutyRepair a sepa:ReparationDuty ; sepa:dutyOf rent:PricingNetwork, rent:SplitLenders ;
+    sepa:arisesUnder sepa:Article3_RepairFirst .
+
+# --- Step 1: policy stack inventory and coverage -------------------------
+rent:P_Sherman a sepa:PolicyInstrument ; rdfs:label "Sherman Act s.1 as applied to shared pricing software" ;
+    sepa:coverageStatus sepa:cs_absorbed ; sepa:coveredBy sepa:Article1_NoExploitation, sepa:Rule_SubstanceOverForm .
+rent:P_NY a sepa:PolicyInstrument ; rdfs:label "New York S7882 algorithmic rent-setting ban (2025)" ;
+    sepa:coverageStatus sepa:cs_absorbed ; sepa:coveredBy sepa:Article1_NoExploitation, sepa:Rule_SubstanceOverForm .
+rent:P_CA a sepa:PolicyInstrument ; rdfs:label "California Cartwright Act pricing-algorithm amendments (2025)" ;
+    sepa:coverageStatus sepa:cs_absorbed ; sepa:coveredBy sepa:Article1_NoExploitation, sepa:Rule_SubstanceOverForm .
+rent:P_CT a sepa:PolicyInstrument ; rdfs:label "Connecticut HB 8002 rent-algorithm ban (effective 2026)" ;
+    sepa:coverageStatus sepa:cs_absorbed ; sepa:coveredBy sepa:Article1_NoExploitation, sepa:Rule_SubstanceOverForm .
+rent:P_Local a sepa:PolicyInstrument ; rdfs:label "City algorithmic rent bans (San Francisco, Philadelphia, Minneapolis, Berkeley and others)" ;
+    sepa:coverageStatus sepa:cs_absorbed ; sepa:coveredBy sepa:Article1_NoExploitation .
+rent:P_FTC5 a sepa:PolicyInstrument ; rdfs:label "FTC Act s.5 and state junk-fee laws applied to rent payment portals" ;
+    sepa:coverageStatus sepa:cs_absorbed ; sepa:coveredBy sepa:Article1_NoExploitation, sepa:Article2_PowerTransparency .
+rent:P_Usury a sepa:PolicyInstrument ; rdfs:label "State usury and lending laws applied to rent-splitting credit" ;
+    sepa:coverageStatus sepa:cs_standard ; sepa:coveredBy sepa:Article1_NoExploitation .
+rent:P_LateFee a sepa:PolicyInstrument ; rdfs:label "State late-fee caps" ;
+    sepa:coverageStatus sepa:cs_standard ; sepa:coveredBy sepa:Article1_NoExploitation .
+rent:P_FHA a sepa:PolicyInstrument ; rdfs:label "Fair Housing Act (stays in force; disparities feed the Concentration axis)" ;
+    sepa:coverageStatus sepa:cs_standard ; sepa:coveredBy sepa:Article1_NoExploitation .
+rent:P_Owner a sepa:PolicyInstrument ; rdfs:label "Landlord beneficial-ownership disclosure (patchwork)" ;
+    sepa:coverageStatus sepa:cs_absorbed ; sepa:coveredBy sepa:Article2_PowerTransparency .
+rent:P_Supply a sepa:PolicyInstrument ; rdfs:label "Housing supply and subsidy programs (LIHTC, Housing Choice Vouchers, zoning)" ;
+    sepa:coverageStatus sepa:cs_gap .
+rent:P_Eviction a sepa:PolicyInstrument ; rdfs:label "Eviction process, notice and just-cause rules" ;
+    sepa:coverageStatus sepa:cs_gap .

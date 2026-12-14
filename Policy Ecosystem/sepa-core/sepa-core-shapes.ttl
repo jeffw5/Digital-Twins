@@ -1,0 +1,152 @@
+@prefix sepa: <https://enablingvalue.com/ontology/sepa-core#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+# =====================================================================
+# SEPA Core SHACL shapes v0.1
+# Structural rules plus four governance rules that make the legal core
+# enforceable in data:
+#   R1 Due-process anchor: no EHI score without an uncertainty envelope.
+#   R2 Circuit breaker: a score whose envelope spans a tier boundary
+#      must be flagged and cannot be used automatically.
+#   R3 Human judgment stays visible: every threshold names the judgment
+#      point that set it, and criminal-tier scores need human review.
+#   R4 Article 2: a concentration hazard must exceed its threshold and
+#      must carry a transparency duty for the Actor holding it.
+# =====================================================================
+
+sepa:shapes a owl:Ontology ; rdfs:label "SEPA Core SHACL shapes"@en .
+
+sepa:ActorShape a sh:NodeShape ;
+    sh:targetClass sepa:Actor ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:message "Every Actor needs a label."@en ] .
+
+sepa:ExploitationEventShape a sh:NodeShape ;
+    sh:targetClass sepa:ExploitationEvent ;
+    sh:property [ sh:path sepa:hasActor ; sh:class sepa:Actor ; sh:minCount 1 ;
+                  sh:message "An exploitation event must name at least one Actor (SEPA 2.1)."@en ] ;
+    sh:property [ sh:path sepa:exploitsAsymmetry ; sh:class sepa:Asymmetry ; sh:minCount 1 ;
+                  sh:message "Exploitation requires an asymmetry of power (SEPA 2.1)."@en ] ;
+    sh:property [ sh:path sepa:affects ; sh:class sepa:ProtectedSubject ; sh:minCount 1 ] ;
+    sh:property [ sh:path sepa:produces ; sh:class sepa:Harm ; sh:minCount 1 ;
+                  sh:message "Liability requires measurable harm (SEPA 3.2(b))."@en ] .
+
+sepa:AsymmetryShape a sh:NodeShape ;
+    sh:targetClass sepa:Asymmetry ;
+    sh:property [ sh:path sepa:asymmetryType ; sh:minCount 1 ;
+                  sh:in ( sepa:asym_structural sepa:asym_informational sepa:asym_legal sepa:asym_economic sepa:asym_physical sepa:asym_numerical sepa:asym_relational ) ] .
+
+sepa:VulnerabilityRelationShape a sh:NodeShape ;
+    sh:targetClass sepa:VulnerabilityRelation ;
+    sh:property [ sh:path sepa:vulnerableSubject ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path sepa:relativeTo ; sh:class sepa:Actor ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path sepa:constraintBasis ; sh:minCount 1 ;
+                  sh:in ( sepa:cb_economic_necessity sepa:cb_legal_dependency sepa:cb_informational sepa:cb_physical sepa:cb_no_alternative ) ] .
+
+sepa:HarmShape a sh:NodeShape ;
+    sh:targetClass sepa:Harm ;
+    sh:property [ sh:path sepa:harmTo ; sh:class sepa:ProtectedSubject ; sh:minCount 1 ] ;
+    sh:property [ sh:path sepa:harmType ; sh:minCount 1 ;
+                  sh:in ( sepa:ht_direct sepa:ht_indirect sepa:ht_intergenerational sepa:ht_ecological sepa:ht_structural ) ] ;
+    sh:property [ sh:path sepa:harmDimension ; sh:minCount 1 ;
+                  sh:in ( sepa:hd_physical sepa:hd_financial sepa:hd_psychological sepa:hd_civic sepa:hd_ecological ) ] .
+
+sepa:EHIAssessmentShape a sh:NodeShape ;
+    sh:targetClass sepa:EHIAssessment ;
+    sh:property [ sh:path sepa:breadth       ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+    sh:property [ sh:path sepa:magnitude     ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+    sh:property [ sh:path sepa:duration      ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+    sh:property [ sh:path sepa:concentration ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+    sh:property [ sh:path sepa:reversibility ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+    sh:property [ sh:path sepa:compositeScore ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 100 ] ;
+    # R1 due-process anchor
+    sh:property [ sh:path sepa:expandedUncertainty ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ;
+                  sh:message "R1: an EHI score without an uncertainty envelope is not admissible (Addendum H.1.3)."@en ] ;
+    sh:property [ sh:path sepa:humanReviewed ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path sepa:liabilityTier ; sh:maxCount 1 ;
+                  sh:in ( sepa:tier_1 sepa:tier_2 sepa:tier_3 sepa:tier_4 sepa:tier_5 ) ] ;
+    # R2 circuit breaker: envelope spans a tier boundary -> must be flagged
+    sh:sparql [
+        sh:message "R2: the uncertainty envelope spans a liability-tier boundary, so circuitBreakerTripped must be true (Addendum H.2.3)."@en ;
+        sh:prefixes sepa:shapesPrefixes ;
+        sh:select """
+            SELECT $this WHERE {
+              $this sepa:compositeScore ?s ; sepa:expandedUncertainty ?u .
+              FILTER ( ((?s - ?u) < 25 && (?s + ?u) > 25) || ((?s - ?u) < 50 && (?s + ?u) > 50)
+                    || ((?s - ?u) < 75 && (?s + ?u) > 75) || ((?s - ?u) < 90 && (?s + ?u) > 90) )
+              FILTER NOT EXISTS { $this sepa:circuitBreakerTripped true }
+            }""" ] ;
+    # R3 criminal-tier scores need human review
+    sh:sparql [
+        sh:message "R3: a score in a criminal-exposure tier must be finalized by the human review panel."@en ;
+        sh:prefixes sepa:shapesPrefixes ;
+        sh:select """
+            SELECT $this WHERE {
+              $this sepa:liabilityTier ?t .
+              FILTER ( ?t IN ( sepa:tier_3, sepa:tier_4, sepa:tier_5 ) )
+              FILTER NOT EXISTS { $this sepa:humanReviewed true }
+            }""" ] .
+
+sepa:ThresholdShape a sh:NodeShape ;
+    sh:targetClass sepa:Threshold ;
+    sh:property [ sh:path sepa:onIndicator ; sh:class sepa:Indicator ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path sepa:limitType ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( sepa:lt_social_floor sepa:lt_ecological_ceiling sepa:lt_concentration ) ] ;
+    sh:property [ sh:path sepa:thresholdValue ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path sepa:unit ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+    # R3 judgment stays visible
+    sh:property [ sh:path sepa:setBy ; sh:class sepa:JudgmentPoint ; sh:minCount 1 ;
+                  sh:message "R3: every threshold must name the human judgment point that set it."@en ] .
+
+sepa:JudgmentPointShape a sh:NodeShape ;
+    sh:targetClass sepa:JudgmentPoint ;
+    sh:property [ sh:path sepa:decidedBy ; sh:class sepa:NaturalPerson ; sh:minCount 1 ;
+                  sh:message "A judgment point must name an accountable person."@en ] ;
+    sh:property [ sh:path sepa:rationale ; sh:minCount 1 ] .
+
+sepa:ConcentrationHazardShape a sh:NodeShape ;
+    sh:targetClass sepa:ConcentrationHazard ;
+    sh:property [ sh:path sepa:heldBy ; sh:class sepa:Actor ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path sepa:powerType ; sh:minCount 1 ;
+                  sh:in ( sepa:pt_wealth sepa:pt_market_share sepa:pt_public_office sepa:pt_political_spending sepa:pt_data_control ) ] ;
+    sh:property [ sh:path sepa:exceeds ; sh:class sepa:Threshold ; sh:minCount 1 ] ;
+    sh:property [ sh:path sepa:observedValue ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    # R4a: the observed value must actually exceed the threshold
+    sh:sparql [
+        sh:message "R4: the observed value does not exceed the linked concentration threshold."@en ;
+        sh:prefixes sepa:shapesPrefixes ;
+        sh:select """
+            SELECT $this WHERE {
+              $this sepa:observedValue ?v ; sepa:exceeds ?th .
+              ?th sepa:thresholdValue ?tv ; sepa:limitType sepa:lt_concentration .
+              FILTER ( ?v <= ?tv )
+            }""" ] ;
+    # R4b: Article 2 duty must exist for the holder
+    sh:sparql [
+        sh:message "R4: an Actor holding a concentration hazard must carry an Article 2 transparency duty."@en ;
+        sh:prefixes sepa:shapesPrefixes ;
+        sh:select """
+            SELECT $this WHERE {
+              $this sepa:heldBy ?a .
+              FILTER NOT EXISTS { ?d a sepa:TransparencyDuty ; sepa:dutyOf ?a . }
+            }""" ] .
+
+sepa:PolicyInstrumentShape a sh:NodeShape ;
+    sh:targetClass sepa:PolicyInstrument ;
+    sh:property [ sh:path sepa:coverageStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( sepa:cs_absorbed sepa:cs_standard sepa:cs_retained sepa:cs_gap ) ] ;
+    sh:sparql [
+        sh:message "A statute marked absorbed or standard must name the SEPA article that covers it."@en ;
+        sh:prefixes sepa:shapesPrefixes ;
+        sh:select """
+            SELECT $this WHERE {
+              $this sepa:coverageStatus ?c .
+              FILTER ( ?c IN ( sepa:cs_absorbed, sepa:cs_standard ) )
+              FILTER NOT EXISTS { $this sepa:coveredBy ?art }
+            }""" ] .
+
+sepa:shapesPrefixes a owl:Ontology ;
+    sh:declare [ sh:prefix "sepa" ; sh:namespace "https://enablingvalue.com/ontology/sepa-core#"^^xsd:anyURI ] .

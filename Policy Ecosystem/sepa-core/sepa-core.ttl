@@ -1,0 +1,294 @@
+@prefix sepa: <https://enablingvalue.com/ontology/sepa-core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+# =====================================================================
+# SEPA Core Ontology v0.1
+# Core module of the Policy Engineering Reference Architecture
+# (Knowledge viewpoint). Encodes the SEPA legal core: Article 1
+# (no exploitation), Article 2 (transparency in proportion to power),
+# Article 3 (repair comes first) and the substance-over-form rule.
+# =====================================================================
+
+<https://enablingvalue.com/ontology/sepa-core>
+    a owl:Ontology ;
+    dct:title "SEPA Core Ontology"@en ;
+    dct:creator "Jeffrey Wallk" ;
+    dct:created "2026-12-14"^^xsd:date ;
+    owl:versionInfo "0.1.0" ;
+    owl:imports <http://www.w3.org/ns/prov-o> ;
+    rdfs:comment "Core classes for the Systemic Exploitation Prevention Act: Actor, Harm, Vulnerable Party, Concentration Hazard and Threshold, plus the measurement, duty and legal-article classes they need. Interpretive steps are modelled explicitly as JudgmentPoints so that law-as-code never hides human decisions."@en .
+
+# ---------------------------------------------------------------------
+# 1. Actors (SEPA 2.3)
+# ---------------------------------------------------------------------
+
+sepa:Actor a owl:Class ;
+    rdfs:subClassOf prov:Agent ;
+    rdfs:label "Actor"@en ;
+    skos:definition "Any natural person, corporation, LLC, partnership, trust, financial institution, political committee, trade association, nonprofit, governmental agency or instrumentality whose conduct, policy or institutional design produces or perpetuates Exploitation (SEPA 2.3)."@en .
+
+sepa:NaturalPerson a owl:Class ; rdfs:subClassOf sepa:Actor ; rdfs:label "Natural person"@en .
+sepa:Organization  a owl:Class ; rdfs:subClassOf sepa:Actor ; rdfs:label "Organization"@en ;
+    skos:definition "A non-governmental legal entity: corporation, LLC, partnership, trust, financial institution, trade association, nonprofit or religious organization."@en .
+sepa:GovernmentalBody a owl:Class ; rdfs:subClassOf sepa:Actor ; rdfs:label "Governmental body"@en ;
+    skos:definition "A legislative, executive or judicial body, agency or instrumentality at any level of government."@en .
+sepa:ActorNetwork a owl:Class ; rdfs:subClassOf sepa:Actor ; rdfs:label "Actor network"@en ;
+    skos:definition "A set of Actors treated as a single Actor system because their coordinated conduct produces aggregate harm (Addendum G.5)."@en .
+
+sepa:NaturalPerson owl:disjointWith sepa:Organization, sepa:GovernmentalBody .
+sepa:Organization  owl:disjointWith sepa:GovernmentalBody .
+
+sepa:hasMember a owl:ObjectProperty ;
+    rdfs:domain sepa:ActorNetwork ; rdfs:range sepa:Actor ;
+    rdfs:label "has member"@en .
+
+sepa:controls a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:domain sepa:Actor ; rdfs:range sepa:Actor ;
+    rdfs:label "controls"@en ;
+    rdfs:comment "Ownership or effective control; transitive so that control chains through holding structures are visible (substance over form)."@en .
+
+# ---------------------------------------------------------------------
+# 2. Vulnerable parties and protected subjects (SEPA 2.4)
+# ---------------------------------------------------------------------
+
+sepa:ProtectedSubject a owl:Class ;
+    rdfs:label "Protected subject"@en ;
+    rdfs:comment "Anything that can be harmed under SEPA: a person, a community or a natural system."@en .
+
+sepa:Community a owl:Class ; rdfs:subClassOf sepa:ProtectedSubject ; rdfs:label "Community"@en .
+sepa:NaturalSystem a owl:Class ; rdfs:subClassOf sepa:ProtectedSubject ; rdfs:label "Natural system"@en ;
+    skos:definition "Air, water, soil, biodiversity or atmospheric stability, or an ecosystem composed of them."@en .
+sepa:Person a owl:Class ; rdfs:subClassOf sepa:ProtectedSubject ; rdfs:label "Person"@en .
+
+sepa:VulnerableParty a owl:Class ;
+    rdfs:subClassOf sepa:ProtectedSubject ;
+    rdfs:label "Vulnerable party"@en ;
+    skos:definition "Any person or group whose capacity to negotiate, refuse or exit a relationship with an Actor is materially constrained by economic necessity, legal dependency, informational asymmetry, physical incapacity or the absence of viable alternatives (SEPA 2.4)."@en ;
+    rdfs:comment "Modelled as a role in a relationship, not a fixed attribute: the same person can be a vulnerable party toward one Actor and not another. Use sepa:VulnerabilityRelation to record the relationship."@en .
+
+sepa:VulnerabilityRelation a owl:Class ;
+    rdfs:label "Vulnerability relation"@en ;
+    rdfs:comment "Reified relationship stating that a subject is vulnerable relative to a specific Actor, on a specific basis."@en .
+
+sepa:vulnerableSubject a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain sepa:VulnerabilityRelation ; rdfs:range sepa:ProtectedSubject .
+sepa:relativeTo a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain sepa:VulnerabilityRelation ; rdfs:range sepa:Actor .
+sepa:constraintBasis a owl:ObjectProperty ;
+    rdfs:domain sepa:VulnerabilityRelation ; rdfs:range skos:Concept ;
+    rdfs:comment "Value from sepa:ConstraintBasisScheme."@en .
+
+# ---------------------------------------------------------------------
+# 3. Asymmetry and exploitation (SEPA 2.1)
+# ---------------------------------------------------------------------
+
+sepa:Asymmetry a owl:Class ;
+    rdfs:label "Asymmetry"@en ;
+    skos:definition "A structural, informational, legal, economic, physical, numerical or relational imbalance of power between an Actor and a protected subject."@en .
+
+sepa:asymmetryType a owl:ObjectProperty ;
+    rdfs:domain sepa:Asymmetry ; rdfs:range skos:Concept ;
+    rdfs:comment "Value from sepa:AsymmetryTypeScheme."@en .
+
+sepa:ExploitationEvent a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Exploitation event"@en ;
+    skos:definition "Any act, practice, policy, system, contract, instrument or institutional design by which an Actor extracts disproportionate value from a vulnerable party, community or natural system, producing Harm, where the capacity to extract derives from an Asymmetry (SEPA 2.1). A behavioral designation: consent or legal authorization does not preclude it."@en .
+
+sepa:hasActor a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasAssociatedWith ;
+    rdfs:domain sepa:ExploitationEvent ; rdfs:range sepa:Actor .
+sepa:exploitsAsymmetry a owl:ObjectProperty ;
+    rdfs:domain sepa:ExploitationEvent ; rdfs:range sepa:Asymmetry .
+sepa:affects a owl:ObjectProperty ;
+    rdfs:domain sepa:ExploitationEvent ; rdfs:range sepa:ProtectedSubject .
+sepa:produces a owl:ObjectProperty ;
+    rdfs:domain sepa:ExploitationEvent ; rdfs:range sepa:Harm .
+sepa:extractedValue a owl:DatatypeProperty ;
+    rdfs:domain sepa:ExploitationEvent ; rdfs:range xsd:decimal ;
+    rdfs:comment "Value extracted, in the unit given by sepa:unit (e.g. USD). Basis for disgorgement (SEPA 5.1(b))."@en .
+sepa:avoidanceArrangement a owl:ObjectProperty ;
+    rdfs:domain sepa:ExploitationEvent ; rdfs:range sepa:Arrangement ;
+    rdfs:comment "Links an exploitation event to an arrangement that achieves its effect while avoiding Article 1 (substance over form)."@en .
+
+sepa:Arrangement a owl:Class ;
+    rdfs:label "Arrangement"@en ;
+    skos:definition "Any contract, structure, transaction or series of transactions. Under the substance-over-form rule, an arrangement whose main effect is to obtain the benefit of exploitation while avoiding Article 1 is treated as the exploitation itself."@en .
+
+# ---------------------------------------------------------------------
+# 4. Harm (SEPA 2.2)
+# ---------------------------------------------------------------------
+
+sepa:Harm a owl:Class ;
+    rdfs:label "Harm"@en ;
+    skos:definition "Any measurable degradation of the physical, financial, psychological, civic or ecological conditions of a person, community or natural system (SEPA 2.2)."@en .
+
+sepa:harmTo a owl:ObjectProperty ;
+    rdfs:domain sepa:Harm ; rdfs:range sepa:ProtectedSubject .
+sepa:harmType a owl:ObjectProperty ;
+    rdfs:domain sepa:Harm ; rdfs:range skos:Concept ;
+    rdfs:comment "Value from sepa:HarmTypeScheme (direct, indirect, intergenerational, ecological, structural)."@en .
+sepa:harmDimension a owl:ObjectProperty ;
+    rdfs:domain sepa:Harm ; rdfs:range skos:Concept ;
+    rdfs:comment "Value from sepa:HarmDimensionScheme (physical, financial, psychological, civic, ecological)."@en .
+sepa:measuredBy a owl:ObjectProperty ;
+    rdfs:domain sepa:Harm ; rdfs:range sepa:EHIAssessment .
+
+# ---------------------------------------------------------------------
+# 5. Measurement: EHI assessments (SEPA 2.7, Addendum H.1)
+# ---------------------------------------------------------------------
+
+sepa:EHIAssessment a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "EHI assessment"@en ;
+    skos:definition "An Exploitation Harm Index score for a Harm, computed from five dimensions and reported with a GUM-compliant uncertainty envelope."@en .
+
+sepa:breadth        a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain sepa:EHIAssessment ; rdfs:range xsd:decimal ; rdfs:comment "WHO: normalized 0-1."@en .
+sepa:magnitude      a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain sepa:EHIAssessment ; rdfs:range xsd:decimal ; rdfs:comment "WHAT: normalized 0-1."@en .
+sepa:duration       a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain sepa:EHIAssessment ; rdfs:range xsd:decimal ; rdfs:comment "WHEN: normalized 0-1."@en .
+sepa:concentration  a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain sepa:EHIAssessment ; rdfs:range xsd:decimal ; rdfs:comment "WHERE: normalized 0-1."@en .
+sepa:reversibility  a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain sepa:EHIAssessment ; rdfs:range xsd:decimal ; rdfs:comment "WHY: irreversibility index, 0 fully reversible to 1 permanent."@en .
+sepa:compositeScore a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain sepa:EHIAssessment ; rdfs:range xsd:decimal ; rdfs:comment "Composite EHI, 0-100."@en .
+sepa:expandedUncertainty a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain sepa:EHIAssessment ; rdfs:range xsd:decimal ; rdfs:comment "Expanded uncertainty U on the composite score, same units (GUM)."@en .
+sepa:coverageFactor a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain sepa:EHIAssessment ; rdfs:range xsd:decimal ; rdfs:comment "Coverage factor k (k=2 for ~95%)."@en .
+sepa:humanReviewed a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain sepa:EHIAssessment ; rdfs:range xsd:boolean ; rdfs:comment "True once the mandatory human review panel has finalized the score (Addendum H.2.3)."@en .
+sepa:liabilityTier a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain sepa:EHIAssessment ; rdfs:range skos:Concept ; rdfs:comment "Value from sepa:LiabilityTierScheme."@en .
+sepa:circuitBreakerTripped a owl:DatatypeProperty ; rdfs:domain sepa:EHIAssessment ; rdfs:range xsd:boolean ; rdfs:comment "True when the uncertainty envelope spans a tier boundary or causal confidence is below threshold; the score cannot be used until a human resolves it."@en .
+
+# ---------------------------------------------------------------------
+# 6. Indicators, thresholds and concentration hazards
+# ---------------------------------------------------------------------
+
+sepa:Indicator a owl:Class ;
+    rdfs:label "Indicator"@en ;
+    skos:definition "A measured quantity in the People, Planet or Power domain of the monitoring framework."@en .
+sepa:monitoringDomain a owl:ObjectProperty ; rdfs:domain sepa:Indicator ; rdfs:range skos:Concept ; rdfs:comment "Value from sepa:MonitoringDomainScheme."@en .
+sepa:dataSource a owl:ObjectProperty ; rdfs:domain sepa:Indicator ; rdfs:range prov:Entity .
+
+sepa:Threshold a owl:Class ;
+    rdfs:label "Threshold"@en ;
+    skos:definition "A limit on an Indicator that changes legal or monitoring status when crossed: a social floor, an ecological ceiling, or a concentration threshold that triggers Article 2 duties."@en .
+sepa:onIndicator a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain sepa:Threshold ; rdfs:range sepa:Indicator .
+sepa:limitType a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain sepa:Threshold ; rdfs:range skos:Concept ; rdfs:comment "Value from sepa:LimitTypeScheme."@en .
+sepa:thresholdValue a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain sepa:Threshold ; rdfs:range xsd:decimal .
+sepa:unit a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:comment "Unit of measure, e.g. USD, percent, ug/m3."@en .
+sepa:setBy a owl:ObjectProperty ; rdfs:domain sepa:Threshold ; rdfs:range sepa:JudgmentPoint ;
+    rdfs:comment "Every threshold is a human judgment, recorded as such."@en .
+sepa:triggersDuty a owl:ObjectProperty ; rdfs:domain sepa:Threshold ; rdfs:range sepa:Duty .
+sepa:validFrom a owl:DatatypeProperty ; rdfs:range xsd:date .
+
+sepa:ConcentrationHazard a owl:Class ;
+    rdfs:label "Concentration hazard"@en ;
+    skos:definition "A state in which an Actor holds wealth, market share, public office, political spending or control of data above a Threshold, creating an unsafe control structure (no countervailing controller, weak feedback) before any harm is attributed (Addendum I)."@en ;
+    rdfs:comment "A hazard, in the STPA sense, not a loss. It triggers duties, not penalties."@en .
+sepa:heldBy a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain sepa:ConcentrationHazard ; rdfs:range sepa:Actor .
+sepa:powerType a owl:ObjectProperty ; rdfs:domain sepa:ConcentrationHazard ; rdfs:range skos:Concept ; rdfs:comment "Value from sepa:PowerTypeScheme."@en .
+sepa:exceeds a owl:ObjectProperty ; rdfs:domain sepa:ConcentrationHazard ; rdfs:range sepa:Threshold .
+sepa:observedValue a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain sepa:ConcentrationHazard ; rdfs:range xsd:decimal .
+sepa:observedOn a owl:DatatypeProperty ; rdfs:range xsd:date .
+
+# ---------------------------------------------------------------------
+# 7. Duties, legal articles and judgment points
+# ---------------------------------------------------------------------
+
+sepa:Duty a owl:Class ; rdfs:label "Duty"@en .
+sepa:TransparencyDuty a owl:Class ; rdfs:subClassOf sepa:Duty ; rdfs:label "Transparency duty"@en ;
+    skos:definition "Article 2: publish money flows, ownership, lobbying, trades and decisions in machine-readable form."@en .
+sepa:ReparationDuty a owl:Class ; rdfs:subClassOf sepa:Duty ; rdfs:label "Reparation duty"@en ;
+    skos:definition "Article 3: restore people and natural systems to their pre-harm condition."@en .
+sepa:RegenerativeDuty a owl:Class ; rdfs:subClassOf sepa:Duty ; rdfs:label "Regenerative duty"@en ;
+    skos:definition "Above-threshold Actors must show net-positive EHI trends over time (Addendum I)."@en .
+sepa:dutyOf a owl:ObjectProperty ; rdfs:domain sepa:Duty ; rdfs:range sepa:Actor .
+sepa:arisesUnder a owl:ObjectProperty ; rdfs:domain sepa:Duty ; rdfs:range sepa:LegalArticle .
+
+sepa:LegalArticle a owl:Class ; rdfs:label "Legal article"@en .
+sepa:Article1_NoExploitation a sepa:LegalArticle ; rdfs:label "Article 1: No exploitation"@en .
+sepa:Article2_PowerTransparency a sepa:LegalArticle ; rdfs:label "Article 2: Power is transparent in proportion to its size"@en .
+sepa:Article3_RepairFirst a sepa:LegalArticle ; rdfs:label "Article 3: Repair comes first"@en .
+sepa:Rule_SubstanceOverForm a sepa:LegalArticle ; rdfs:label "Rule of interpretation: Substance over form"@en .
+
+sepa:JudgmentPoint a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Judgment point"@en ;
+    skos:definition "An interpretive, discretionary or evaluative decision made by an accountable human: setting a threshold, finding causation, assigning a liability tier. Never silently encoded as a deterministic rule."@en .
+sepa:decidedBy a owl:ObjectProperty ; rdfs:subPropertyOf prov:wasAssociatedWith ; rdfs:domain sepa:JudgmentPoint ; rdfs:range sepa:NaturalPerson .
+sepa:rationale a owl:DatatypeProperty ; rdfs:domain sepa:JudgmentPoint ; rdfs:range xsd:string .
+
+# ---------------------------------------------------------------------
+# 8. Policy stack coverage (transition from today's statutes)
+# ---------------------------------------------------------------------
+
+sepa:PolicyInstrument a owl:Class ; rdfs:label "Policy instrument"@en ;
+    skos:definition "An existing statute, regulation or program in the current policy stack."@en .
+sepa:coverageStatus a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain sepa:PolicyInstrument ; rdfs:range skos:Concept ;
+    rdfs:comment "Value from sepa:CoverageStatusScheme."@en .
+sepa:coveredBy a owl:ObjectProperty ; rdfs:domain sepa:PolicyInstrument ; rdfs:range sepa:LegalArticle .
+
+# =====================================================================
+# Controlled vocabularies (SKOS)
+# =====================================================================
+
+sepa:AsymmetryTypeScheme a skos:ConceptScheme ; skos:prefLabel "Asymmetry types"@en .
+sepa:asym_structural    a skos:Concept ; skos:inScheme sepa:AsymmetryTypeScheme ; skos:prefLabel "Structural"@en .
+sepa:asym_informational a skos:Concept ; skos:inScheme sepa:AsymmetryTypeScheme ; skos:prefLabel "Informational"@en .
+sepa:asym_legal         a skos:Concept ; skos:inScheme sepa:AsymmetryTypeScheme ; skos:prefLabel "Legal"@en .
+sepa:asym_economic      a skos:Concept ; skos:inScheme sepa:AsymmetryTypeScheme ; skos:prefLabel "Economic"@en .
+sepa:asym_physical      a skos:Concept ; skos:inScheme sepa:AsymmetryTypeScheme ; skos:prefLabel "Physical"@en .
+sepa:asym_numerical     a skos:Concept ; skos:inScheme sepa:AsymmetryTypeScheme ; skos:prefLabel "Numerical"@en ; skos:scopeNote "Coordinated groups versus an isolated target (Addendum G)."@en .
+sepa:asym_relational    a skos:Concept ; skos:inScheme sepa:AsymmetryTypeScheme ; skos:prefLabel "Relational (trust)"@en .
+
+sepa:ConstraintBasisScheme a skos:ConceptScheme ; skos:prefLabel "Bases of constrained capacity"@en .
+sepa:cb_economic_necessity a skos:Concept ; skos:inScheme sepa:ConstraintBasisScheme ; skos:prefLabel "Economic necessity"@en .
+sepa:cb_legal_dependency   a skos:Concept ; skos:inScheme sepa:ConstraintBasisScheme ; skos:prefLabel "Legal dependency"@en .
+sepa:cb_informational      a skos:Concept ; skos:inScheme sepa:ConstraintBasisScheme ; skos:prefLabel "Informational asymmetry"@en .
+sepa:cb_physical           a skos:Concept ; skos:inScheme sepa:ConstraintBasisScheme ; skos:prefLabel "Physical incapacity"@en .
+sepa:cb_no_alternative     a skos:Concept ; skos:inScheme sepa:ConstraintBasisScheme ; skos:prefLabel "No viable alternative"@en .
+
+sepa:HarmTypeScheme a skos:ConceptScheme ; skos:prefLabel "Harm types (SEPA 2.2)"@en .
+sepa:ht_direct           a skos:Concept ; skos:inScheme sepa:HarmTypeScheme ; skos:prefLabel "Direct"@en .
+sepa:ht_indirect         a skos:Concept ; skos:inScheme sepa:HarmTypeScheme ; skos:prefLabel "Indirect"@en .
+sepa:ht_intergenerational a skos:Concept ; skos:inScheme sepa:HarmTypeScheme ; skos:prefLabel "Intergenerational"@en .
+sepa:ht_ecological       a skos:Concept ; skos:inScheme sepa:HarmTypeScheme ; skos:prefLabel "Ecological"@en .
+sepa:ht_structural       a skos:Concept ; skos:inScheme sepa:HarmTypeScheme ; skos:prefLabel "Structural"@en .
+
+sepa:HarmDimensionScheme a skos:ConceptScheme ; skos:prefLabel "Harm dimensions"@en .
+sepa:hd_physical      a skos:Concept ; skos:inScheme sepa:HarmDimensionScheme ; skos:prefLabel "Physical"@en .
+sepa:hd_financial     a skos:Concept ; skos:inScheme sepa:HarmDimensionScheme ; skos:prefLabel "Financial"@en .
+sepa:hd_psychological a skos:Concept ; skos:inScheme sepa:HarmDimensionScheme ; skos:prefLabel "Psychological"@en .
+sepa:hd_civic         a skos:Concept ; skos:inScheme sepa:HarmDimensionScheme ; skos:prefLabel "Civic"@en .
+sepa:hd_ecological    a skos:Concept ; skos:inScheme sepa:HarmDimensionScheme ; skos:prefLabel "Ecological"@en .
+
+sepa:PowerTypeScheme a skos:ConceptScheme ; skos:prefLabel "Power types (Article 2)"@en .
+sepa:pt_wealth            a skos:Concept ; skos:inScheme sepa:PowerTypeScheme ; skos:prefLabel "Wealth"@en .
+sepa:pt_market_share      a skos:Concept ; skos:inScheme sepa:PowerTypeScheme ; skos:prefLabel "Market share"@en .
+sepa:pt_public_office     a skos:Concept ; skos:inScheme sepa:PowerTypeScheme ; skos:prefLabel "Public office"@en .
+sepa:pt_political_spending a skos:Concept ; skos:inScheme sepa:PowerTypeScheme ; skos:prefLabel "Political spending"@en .
+sepa:pt_data_control      a skos:Concept ; skos:inScheme sepa:PowerTypeScheme ; skos:prefLabel "Control of data"@en .
+
+sepa:LimitTypeScheme a skos:ConceptScheme ; skos:prefLabel "Limit types"@en .
+sepa:lt_social_floor        a skos:Concept ; skos:inScheme sepa:LimitTypeScheme ; skos:prefLabel "Social floor"@en ; skos:definition "Values below the threshold mean people lack what they need."@en .
+sepa:lt_ecological_ceiling  a skos:Concept ; skos:inScheme sepa:LimitTypeScheme ; skos:prefLabel "Ecological ceiling"@en ; skos:definition "Values above the threshold push natural systems out of their safe range."@en .
+sepa:lt_concentration       a skos:Concept ; skos:inScheme sepa:LimitTypeScheme ; skos:prefLabel "Concentration threshold"@en ; skos:definition "Values above the threshold trigger Article 2 duties."@en .
+
+sepa:MonitoringDomainScheme a skos:ConceptScheme ; skos:prefLabel "Monitoring domains"@en .
+sepa:md_planet a skos:Concept ; skos:inScheme sepa:MonitoringDomainScheme ; skos:prefLabel "Planet"@en .
+sepa:md_people a skos:Concept ; skos:inScheme sepa:MonitoringDomainScheme ; skos:prefLabel "People"@en .
+sepa:md_power  a skos:Concept ; skos:inScheme sepa:MonitoringDomainScheme ; skos:prefLabel "Power and exploitation"@en .
+
+sepa:LiabilityTierScheme a skos:ConceptScheme ; skos:prefLabel "Liability tiers (SEPA 5.3)"@en .
+sepa:tier_1 a skos:Concept ; skos:inScheme sepa:LiabilityTierScheme ; skos:prefLabel "EHI 1-25: civil only"@en .
+sepa:tier_2 a skos:Concept ; skos:inScheme sepa:LiabilityTierScheme ; skos:prefLabel "EHI 26-50: possible criminal referral"@en .
+sepa:tier_3 a skos:Concept ; skos:inScheme sepa:LiabilityTierScheme ; skos:prefLabel "EHI 51-75: criminal exposure"@en .
+sepa:tier_4 a skos:Concept ; skos:inScheme sepa:LiabilityTierScheme ; skos:prefLabel "EHI 76-90: criminal exposure, dissolution available"@en .
+sepa:tier_5 a skos:Concept ; skos:inScheme sepa:LiabilityTierScheme ; skos:prefLabel "EHI 91-100: full dissolution"@en .
+
+sepa:CoverageStatusScheme a skos:ConceptScheme ; skos:prefLabel "Policy stack coverage status"@en .
+sepa:cs_absorbed a skos:Concept ; skos:inScheme sepa:CoverageStatusScheme ; skos:prefLabel "Absorbed by the core"@en .
+sepa:cs_standard a skos:Concept ; skos:inScheme sepa:CoverageStatusScheme ; skos:prefLabel "Becomes a measurement standard"@en .
+sepa:cs_gap      a skos:Concept ; skos:inScheme sepa:CoverageStatusScheme ; skos:prefLabel "Gap: not yet covered"@en .

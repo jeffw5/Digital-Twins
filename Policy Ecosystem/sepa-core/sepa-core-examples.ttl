@@ -1,0 +1,72 @@
+@prefix sepa: <https://enablingvalue.com/ontology/sepa-core#> .
+@prefix ex:   <https://enablingvalue.com/ontology/sepa-core/examples#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ILLUSTRATIVE EXAMPLES ONLY. All Actors, places, people and numbers
+# are fictional and exist to test the shapes. Threshold values are
+# placeholders, not proposals.
+
+# --- Actors -----------------------------------------------------------
+ex:RiverstoneWater a sepa:Organization ; rdfs:label "Riverstone Water Holdings (fictional)" .
+ex:RiverstoneParent a sepa:Organization ; rdfs:label "Riverstone Parent Fund (fictional)" ;
+    sepa:controls ex:RiverstoneWater .
+ex:ReviewerA a sepa:NaturalPerson ; rdfs:label "Threshold panel chair (fictional)" .
+
+# --- Protected subjects and vulnerability -----------------------------
+ex:EastbankCommunity a sepa:Community, sepa:VulnerableParty ; rdfs:label "Eastbank households (fictional)" .
+ex:EastbankAquifer a sepa:NaturalSystem ; rdfs:label "Eastbank aquifer (fictional)" .
+
+ex:VR1 a sepa:VulnerabilityRelation ;
+    sepa:vulnerableSubject ex:EastbankCommunity ;
+    sepa:relativeTo ex:RiverstoneWater ;
+    sepa:constraintBasis sepa:cb_no_alternative, sepa:cb_informational .
+
+# --- Exploitation event (Article 1) ----------------------------------
+ex:Asym1 a sepa:Asymmetry ; sepa:asymmetryType sepa:asym_structural, sepa:asym_informational .
+
+ex:DeferredMaintenance a sepa:ExploitationEvent ;
+    rdfs:label "Maintenance deferred to fund dividends (fictional)" ;
+    sepa:hasActor ex:RiverstoneWater, ex:RiverstoneParent ;
+    sepa:exploitsAsymmetry ex:Asym1 ;
+    sepa:affects ex:EastbankCommunity, ex:EastbankAquifer ;
+    sepa:produces ex:Harm1 ;
+    sepa:extractedValue "12000000"^^xsd:decimal ; sepa:unit "USD" .
+
+ex:Harm1 a sepa:Harm ;
+    sepa:harmTo ex:EastbankCommunity, ex:EastbankAquifer ;
+    sepa:harmType sepa:ht_indirect, sepa:ht_ecological ;
+    sepa:harmDimension sepa:hd_physical, sepa:hd_ecological ;
+    sepa:measuredBy ex:EHI1 .
+
+ex:EHI1 a sepa:EHIAssessment ;
+    sepa:breadth "0.40"^^xsd:decimal ; sepa:magnitude "0.55"^^xsd:decimal ;
+    sepa:duration "0.60"^^xsd:decimal ; sepa:concentration "0.70"^^xsd:decimal ;
+    sepa:reversibility "0.35"^^xsd:decimal ;
+    sepa:compositeScore "62.0"^^xsd:decimal ; sepa:expandedUncertainty "5.0"^^xsd:decimal ;
+    sepa:coverageFactor "2.0"^^xsd:decimal ;
+    sepa:liabilityTier sepa:tier_3 ; sepa:humanReviewed true ; sepa:circuitBreakerTripped false .
+
+# --- Concentration hazard (Article 2) --------------------------------
+ex:MarketShareIndicator a sepa:Indicator ; rdfs:label "Regional water market share" ;
+    sepa:monitoringDomain sepa:md_power .
+
+ex:JP1 a sepa:JudgmentPoint ; sepa:decidedBy ex:ReviewerA ;
+    sepa:rationale "Placeholder threshold for testing; a real value requires public deliberation." .
+
+ex:MarketShareThreshold a sepa:Threshold ;
+    sepa:onIndicator ex:MarketShareIndicator ; sepa:limitType sepa:lt_concentration ;
+    sepa:thresholdValue "30"^^xsd:decimal ; sepa:unit "percent" ;
+    sepa:setBy ex:JP1 ; sepa:triggersDuty ex:Duty1 .
+
+ex:Hazard1 a sepa:ConcentrationHazard ;
+    sepa:heldBy ex:RiverstoneWater ; sepa:powerType sepa:pt_market_share ;
+    sepa:exceeds ex:MarketShareThreshold ;
+    sepa:observedValue "45"^^xsd:decimal ; sepa:observedOn "2026-12-01"^^xsd:date .
+
+ex:Duty1 a sepa:TransparencyDuty ; sepa:dutyOf ex:RiverstoneWater ;
+    sepa:arisesUnder sepa:Article2_PowerTransparency .
+
+# --- Policy stack coverage -------------------------------------------
+ex:WaterQualityStatute a sepa:PolicyInstrument ; rdfs:label "Drinking water quality statute (fictional)" ;
+    sepa:coverageStatus sepa:cs_standard ; sepa:coveredBy sepa:Article1_NoExploitation .

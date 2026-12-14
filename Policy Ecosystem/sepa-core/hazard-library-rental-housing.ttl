@@ -1,0 +1,221 @@
+@prefix sepa: <https://enablingvalue.com/ontology/sepa-core#> .
+@prefix rent: <https://enablingvalue.com/ontology/sepa-core/pilot-rental#> .
+@prefix hl:   <https://enablingvalue.com/ontology/sepa-core/hazard-library/rental-housing#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# =====================================================================
+# SEPA Hazard Library, entry HL-001: Rental housing (United States)
+# STPA steps 1-4. Uses indicators from pilot-rental.ttl.
+# Items rest on public sources; allegations are labelled as such and are
+# not findings against any company.
+# =====================================================================
+
+hl:Entry a sepa:HazardLibraryEntry ;
+    rdfs:label "HL-001 Rental housing (United States)" ;
+    sepa:sector "Residential rental housing" ;
+    sepa:includes hl:L1, hl:L2, hl:L3, hl:L4, hl:L5 .
+
+# --- Extra indicators this entry needs -----------------------------------
+hl:IndHousingInadequacy a sepa:Indicator ; rdfs:label "Renter-occupied units with moderate or severe physical problems" ;
+    sepa:monitoringDomain sepa:md_people .
+hl:IndEnforcementLag a sepa:Indicator ; rdfs:label "Years from start of alleged conduct to first enforcement action" ;
+    sepa:monitoringDomain sepa:md_power .
+hl:IndRepairRatio a sepa:Indicator ; rdfs:label "Repair returned as a share of measured overcharge" ;
+    sepa:monitoringDomain sepa:md_power .
+
+# =====================================================================
+# Step 1: losses and hazards
+# =====================================================================
+hl:L1 a sepa:Loss ; rdfs:label "L1 Loss of housing (eviction, homelessness)" ;
+    sepa:measuredByIndicator rent:IndEvictions, rent:IndHomeless .
+hl:L2 a sepa:Loss ; rdfs:label "L2 Loss of household financial stability" ;
+    sepa:measuredByIndicator rent:IndCostBurden .
+hl:L3 a sepa:Loss ; rdfs:label "L3 Loss of health and safety at home" ;
+    sepa:measuredByIndicator hl:IndHousingInadequacy .
+hl:L4 a sepa:Loss ; rdfs:label "L4 Loss of a competitive, fair rental market" ;
+    sepa:measuredByIndicator rent:IndAlgoOvercharge .
+hl:L5 a sepa:Loss ; rdfs:label "L5 Loss of accountable governance of housing" ;
+    sepa:measuredByIndicator hl:IndEnforcementLag, hl:IndRepairRatio .
+
+hl:H1 a sepa:SystemHazard ; rdfs:label "H1 Rents are set above competitive levels through shared nonpublic data" ;
+    sepa:leadsTo hl:L2, hl:L4, hl:L1 ; sepa:measuredByIndicator rent:IndAlgoOvercharge .
+hl:H2 a sepa:SystemHazard ; rdfs:label "H2 Housing costs exceed the 30% floor for households with no buffer" ;
+    sepa:leadsTo hl:L1, hl:L2, hl:L3 ; sepa:measuredByIndicator rent:IndCostBurden .
+hl:H3 a sepa:SystemHazard ; rdfs:label "H3 Renters carry high-cost credit or undisclosed fees to pay rent" ;
+    sepa:leadsTo hl:L2, hl:L1 ; sepa:measuredByIndicator rent:IndSplitAPR .
+hl:H4 a sepa:SystemHazard ; rdfs:label "H4 Pricing, ownership or data power is concentrated without transparency or a countervailing controller" ;
+    sepa:leadsTo hl:L4, hl:L5 ; sepa:measuredByIndicator rent:IndVendorShare .
+hl:H5 a sepa:SystemHazard ; rdfs:label "H5 Regulators lack timely, accurate feedback on market conduct" ;
+    sepa:leadsTo hl:L5, hl:L4 ; sepa:measuredByIndicator hl:IndEnforcementLag .
+hl:H6 a sepa:SystemHazard ; rdfs:label "H6 Unit conditions fall below habitability while rents rise" ;
+    sepa:leadsTo hl:L3, hl:L2 ; sepa:measuredByIndicator hl:IndHousingInadequacy .
+
+# Link the pilot's Article 2 concentration hazard into the library
+rent:HazVendor sepa:leadsTo hl:L4, hl:L5 ; sepa:measuredByIndicator rent:IndVendorShare .
+rent:HazSplitAPR sepa:leadsTo hl:L2 ; sepa:measuredByIndicator rent:IndSplitAPR .
+
+# =====================================================================
+# Step 2: control structure
+# =====================================================================
+hl:Renters a sepa:ControlledProcess ; rdfs:label "Renter households' tenancy: rent, fees, conditions, stability" .
+
+hl:Legislators a sepa:Controller ; rdfs:label "Legislators (federal, state, local)" ;
+    sepa:processModel "Believe existing antitrust, consumer and landlord-tenant law covers new pricing and payment technology; learn of harm from public data one to two years late." .
+hl:Enforcers a sepa:Controller ; rdfs:label "Enforcers (DOJ, FTC, CFPB, state attorneys general; OHM under SEPA)" ;
+    sepa:processModel "Act on complaints, investigations and litigation; see nonpublic pricing data only through subpoena." .
+hl:Vendor a sepa:Controller ; rdfs:label "Rent-pricing vendor" ; sepa:actorRole rent:PricingNetwork ;
+    sepa:processModel "Goal: maximize client revenue; models rivals' rents and occupancy; renters' ability to pay is not in the model." .
+hl:Landlords a sepa:Controller ; rdfs:label "Landlords and property managers" ; sepa:actorRole rent:PricingNetwork ;
+    sepa:processModel "Treat the recommendation as the market rate; cannot see that rivals price from the same data." .
+hl:Lender a sepa:Controller ; rdfs:label "Payment portal and rent-splitting lender" ; sepa:actorRole rent:SplitLenders ;
+    sepa:processModel "Revenue grows with fees per payment and with renters' cash shortfalls." .
+hl:Courts a sepa:Controller ; rdfs:label "Housing courts" ;
+    sepa:processModel "Rule on filings as presented; fee components of arrears are often not separated." .
+
+hl:CA1 a sepa:ControlAction ; rdfs:label "CA1 Enact or amend market rules" ; sepa:issuedBy hl:Legislators ; sepa:actsOn hl:Enforcers, hl:Vendor, hl:Landlords, hl:Lender .
+hl:CA2 a sepa:ControlAction ; rdfs:label "CA2 Require disclosure of ownership, market share and fees" ; sepa:issuedBy hl:Legislators ; sepa:actsOn hl:Vendor, hl:Landlords, hl:Lender .
+hl:CA3 a sepa:ControlAction ; rdfs:label "CA3 Investigate and bring enforcement actions" ; sepa:issuedBy hl:Enforcers ; sepa:actsOn hl:Vendor, hl:Landlords, hl:Lender .
+hl:CA4 a sepa:ControlAction ; rdfs:label "CA4 Impose and end remedies" ; sepa:issuedBy hl:Enforcers ; sepa:actsOn hl:Vendor, hl:Landlords .
+hl:CA5 a sepa:ControlAction ; rdfs:label "CA5 Issue rent recommendations" ; sepa:issuedBy hl:Vendor ; sepa:actsOn hl:Landlords .
+hl:CA6 a sepa:ControlAction ; rdfs:label "CA6 Design pricing-software features" ; sepa:issuedBy hl:Vendor ; sepa:actsOn hl:Landlords .
+hl:CA7 a sepa:ControlAction ; rdfs:label "CA7 Set rent and renewal terms" ; sepa:issuedBy hl:Landlords ; sepa:actsOn hl:Renters .
+hl:CA8 a sepa:ControlAction ; rdfs:label "CA8 Choose payment channel and fees" ; sepa:issuedBy hl:Landlords ; sepa:actsOn hl:Renters .
+hl:CA9 a sepa:ControlAction ; rdfs:label "CA9 File for eviction" ; sepa:issuedBy hl:Landlords ; sepa:actsOn hl:Courts .
+hl:CA10 a sepa:ControlAction ; rdfs:label "CA10 Maintain units" ; sepa:issuedBy hl:Landlords ; sepa:actsOn hl:Renters .
+hl:CA11 a sepa:ControlAction ; rdfs:label "CA11 Offer rent-splitting credit and set its fees" ; sepa:issuedBy hl:Lender ; sepa:actsOn hl:Renters .
+hl:CA12 a sepa:ControlAction ; rdfs:label "CA12 Rule on eviction filings" ; sepa:issuedBy hl:Courts ; sepa:actsOn hl:Renters .
+
+hl:F1 a sepa:Feedback ; rdfs:label "F1 Rivals' nonpublic rent and occupancy data" ; sepa:feedbackFrom hl:Landlords ; sepa:feedbackTo hl:Vendor ; sepa:feedbackQuality sepa:fq_hazardous .
+hl:F2 a sepa:Feedback ; rdfs:label "F2 Vacancy and demand signals" ; sepa:feedbackFrom hl:Renters ; sepa:feedbackTo hl:Landlords ; sepa:feedbackQuality sepa:fq_adequate .
+hl:F3 a sepa:Feedback ; rdfs:label "F3 Complaints and lawsuits" ; sepa:feedbackFrom hl:Renters ; sepa:feedbackTo hl:Enforcers ; sepa:feedbackQuality sepa:fq_delayed .
+hl:F4 a sepa:Feedback ; rdfs:label "F4 Public statistics (cost burden, evictions, homelessness)" ; sepa:feedbackFrom hl:Renters ; sepa:feedbackTo hl:Legislators ; sepa:feedbackQuality sepa:fq_delayed .
+hl:F5 a sepa:Feedback ; rdfs:label "F5 Renters' view of coordination and total fees" ; sepa:feedbackFrom hl:Vendor, hl:Lender ; sepa:feedbackTo hl:Enforcers ; sepa:feedbackQuality sepa:fq_missing .
+hl:F6 a sepa:Feedback ; rdfs:label "F6 Maintenance requests and tenant organizing" ; sepa:feedbackFrom hl:Renters ; sepa:feedbackTo hl:Landlords ; sepa:feedbackQuality sepa:fq_delayed .
+
+# =====================================================================
+# Step 3: unsafe control actions
+# =====================================================================
+hl:UCA1 a sepa:UnsafeControlAction ; rdfs:label "UCA1 Vendor recommends rents built on competitors' current nonpublic data" ;
+    sepa:ofControlAction hl:CA5 ; sepa:ucaType sepa:uca_provided ;
+    sepa:context "Many competing landlords in one market use the same vendor" ;
+    sepa:causesHazard hl:H1, hl:H4 ;
+    sepa:evidence "Alleged in DOJ complaint against RealPage; settled Nov 2025 without admission; data must now be at least a year old." .
+hl:UCA2 a sepa:UnsafeControlAction ; rdfs:label "UCA2 Vendor builds features that limit rent decreases or align prices among competitors" ;
+    sepa:ofControlAction hl:CA6 ; sepa:ucaType sepa:uca_provided ;
+    sepa:context "Vacancy is rising and independent landlords would cut rents" ;
+    sepa:causesHazard hl:H1 ;
+    sepa:evidence "Alleged in DOJ complaint; settlement requires removing or redesigning such features." .
+hl:UCA3 a sepa:UnsafeControlAction ; rdfs:label "UCA3 Landlord follows shared-data recommendations when local vacancy calls for lower rents" ;
+    sepa:ofControlAction hl:CA7 ; sepa:ucaType sepa:uca_provided ;
+    sepa:context "Rising vacancy in a market where most supply uses the same pricing source" ;
+    sepa:causesHazard hl:H1, hl:H2 ;
+    sepa:evidence "Alleged in class actions; $359.9 million settled to date without admission of liability." .
+hl:UCA4 a sepa:UnsafeControlAction ; rdfs:label "UCA4 Landlord routes rent through a channel with fees not disclosed at lease signing" ;
+    sepa:ofControlAction hl:CA8 ; sepa:ucaType sepa:uca_provided ;
+    sepa:context "No free payment method is offered" ;
+    sepa:causesHazard hl:H3 ;
+    sepa:evidence "Reported by More Perfect Union, Dec 2026 (undisclosed $25 community fee)." .
+hl:UCA5 a sepa:UnsafeControlAction ; rdfs:label "UCA5 Lender offers rent-splitting credit above 36% APR to cash-short renters" ;
+    sepa:ofControlAction hl:CA11 ; sepa:ucaType sepa:uca_provided ;
+    sepa:context "Renter cannot pay full rent on the due date" ;
+    sepa:causesHazard hl:H3, hl:H2 ;
+    sepa:evidence "Reported case of 98.5% APR (More Perfect Union, Dec 2026); NCLC documents fee structures." .
+hl:UCA6 a sepa:UnsafeControlAction ; rdfs:label "UCA6 Lender or landlord does not disclose the total cost of payment options" ;
+    sepa:ofControlAction hl:CA11 ; sepa:ucaType sepa:uca_not_provided ;
+    sepa:context "Renter is choosing how to pay rent" ;
+    sepa:causesHazard hl:H3 ;
+    sepa:evidence "NCLC and Protect Borrowers reports on rent-splitting fees." .
+hl:UCA7 a sepa:UnsafeControlAction ; rdfs:label "UCA7 Landlord files for eviction over arrears that are mostly fees or below a minimal amount" ;
+    sepa:ofControlAction hl:CA9 ; sepa:ucaType sepa:uca_provided ;
+    sepa:context "Arrears arise from late fees or payment-channel fees" ;
+    sepa:causesHazard hl:H2 ;
+    sepa:evidence "Eviction Lab: 1.23 million filings in tracked areas in 2025; fee share of arrears not yet measured nationally." .
+hl:UCA8 a sepa:UnsafeControlAction ; rdfs:label "UCA8 Landlord does not maintain habitability while raising rent" ;
+    sepa:ofControlAction hl:CA10 ; sepa:ucaType sepa:uca_not_provided ;
+    sepa:context "Open repair requests or code violations" ;
+    sepa:causesHazard hl:H6 ;
+    sepa:evidence "Tenant-union reporting by More Perfect Union on mold and broken air conditioning; to be measured with housing-condition data." .
+hl:UCA9 a sepa:UnsafeControlAction ; rdfs:label "UCA9 Enforcers act years after the conduct begins" ;
+    sepa:ofControlAction hl:CA3 ; sepa:ucaType sepa:uca_timing ;
+    sepa:context "Conduct is visible only in nonpublic data" ;
+    sepa:causesHazard hl:H5, hl:H1 ;
+    sepa:evidence "Class period starts Oct 2018; DOJ suit filed 2024." .
+hl:UCA10 a sepa:UnsafeControlAction ; rdfs:label "UCA10 Remedy ends before the harm is shown to have stopped" ;
+    sepa:ofControlAction hl:CA4 ; sepa:ucaType sepa:uca_duration ;
+    sepa:context "Fixed-term monitorship with no outcome test" ;
+    sepa:causesHazard hl:H1, hl:H5 ;
+    sepa:evidence "DOJ settlement sets a three-year monitorship." .
+hl:UCA11 a sepa:UnsafeControlAction ; rdfs:label "UCA11 Legislators do not require disclosure of ownership, vendor market share and fees" ;
+    sepa:ofControlAction hl:CA2 ; sepa:ucaType sepa:uca_not_provided ;
+    sepa:context "Ownership through anonymous entities; one vendor serving most of a market" ;
+    sepa:causesHazard hl:H4, hl:H5 ;
+    sepa:evidence "Vendor clients reported at about 70% of Arizona apartment supply (More Perfect Union)." .
+hl:UCA12 a sepa:UnsafeControlAction ; rdfs:label "UCA12 Legislators adopt rules tied to one technology or jurisdiction" ;
+    sepa:ofControlAction hl:CA1 ; sepa:ucaType sepa:uca_provided ;
+    sepa:context "Conduct can move to other data sources, tools or states" ;
+    sepa:causesHazard hl:H1, hl:H4 ;
+    sepa:evidence "Three state laws with different scopes (NY, CA, CT); bills in 21 states; differing city ordinances." .
+hl:UCA13 a sepa:UnsafeControlAction ; rdfs:label "UCA13 Court rules on a filing without separating fees from rent arrears" ;
+    sepa:ofControlAction hl:CA12 ; sepa:ucaType sepa:uca_provided ;
+    sepa:context "Arrears include payment-channel or late fees" ;
+    sepa:causesHazard hl:H2 ;
+    sepa:evidence "Analyst hypothesis for testing with court records." .
+
+# =====================================================================
+# Safety constraints, mapped to the SEPA core
+# =====================================================================
+hl:SC1 a sepa:SafetyConstraint ; rdfs:label "SC1 Rent recommendations must not use any competitor's nonpublic data, of any age" ;
+    sepa:prevents hl:UCA1, hl:UCA3 ; sepa:enforcedBy sepa:Article1_NoExploitation, sepa:Rule_SubstanceOverForm ;
+    sepa:verifiedBy rent:IndAlgoOvercharge .
+hl:SC2 a sepa:SafetyConstraint ; rdfs:label "SC2 Pricing tools must not restrict rent decreases or align prices among competitors" ;
+    sepa:prevents hl:UCA2 ; sepa:enforcedBy sepa:Article1_NoExploitation, sepa:Rule_SubstanceOverForm ;
+    sepa:verifiedBy rent:IndAlgoOvercharge .
+hl:SC3 a sepa:SafetyConstraint ; rdfs:label "SC3 Total cost of every payment option disclosed before signing; one free payment method always offered" ;
+    sepa:prevents hl:UCA4, hl:UCA6 ; sepa:enforcedBy sepa:Article2_PowerTransparency, sepa:Article1_NoExploitation ;
+    sepa:verifiedBy rent:IndSplitAPR .
+hl:SC4 a sepa:SafetyConstraint ; rdfs:label "SC4 Rent-related credit above the 36% APR threshold counts as exploitation, with fees refunded" ;
+    sepa:prevents hl:UCA5 ; sepa:enforcedBy sepa:Article1_NoExploitation, sepa:Article3_RepairFirst ;
+    sepa:verifiedBy rent:IndSplitAPR .
+hl:SC5 a sepa:SafetyConstraint ; rdfs:label "SC5 Eviction filings must state arrears net of fees and exceed a set minimum" ;
+    sepa:prevents hl:UCA7, hl:UCA13 ; sepa:enforcedBy sepa:Article1_NoExploitation ;
+    sepa:enforcementGap "Needs an eviction-process rule (notice, minimum arrears, fee separation) outside the SEPA core." ;
+    sepa:verifiedBy rent:IndEvictions .
+hl:SC6 a sepa:SafetyConstraint ; rdfs:label "SC6 No rent increase while habitability violations are open" ;
+    sepa:prevents hl:UCA8 ; sepa:enforcedBy sepa:Article1_NoExploitation ;
+    sepa:enforcementGap "Habitability standards stay in local housing codes; SEPA uses them as measurement standards." ;
+    sepa:verifiedBy hl:IndHousingInadequacy .
+hl:SC7 a sepa:SafetyConstraint ; rdfs:label "SC7 Continuous measurement flags pricing anomalies within a quarter, not after litigation" ;
+    sepa:prevents hl:UCA9 ; sepa:enforcedBy sepa:Article2_PowerTransparency ;
+    sepa:verifiedBy hl:IndEnforcementLag .
+hl:SC8 a sepa:SafetyConstraint ; rdfs:label "SC8 Remedies end only when indicators return to baseline, not on a fixed date" ;
+    sepa:prevents hl:UCA10 ; sepa:enforcedBy sepa:Article3_RepairFirst ;
+    sepa:verifiedBy hl:IndRepairRatio .
+hl:SC9 a sepa:SafetyConstraint ; rdfs:label "SC9 Above-threshold Actors publish ownership, vendor market share and fee schedules" ;
+    sepa:prevents hl:UCA11 ; sepa:enforcedBy sepa:Article2_PowerTransparency ;
+    sepa:verifiedBy rent:IndVendorShare .
+hl:SC10 a sepa:SafetyConstraint ; rdfs:label "SC10 Rules written by effect, not by technology or jurisdiction" ;
+    sepa:prevents hl:UCA12 ; sepa:enforcedBy sepa:Rule_SubstanceOverForm ;
+    sepa:verifiedBy rent:IndAlgoOvercharge .
+
+# =====================================================================
+# Step 4: loss scenarios
+# =====================================================================
+hl:LS1 a sepa:LossScenario ; rdfs:label "LS1 Revenue goal without an affordability limit" ;
+    sepa:explains hl:UCA1, hl:UCA2 ; sepa:causalFactor sepa:cf_process_model, sepa:cf_control_algo ;
+    sepa:narrative "The vendor's model optimizes client revenue from rivals' data; renters' ability to pay is not a variable, so recommendations rise even as cost burden worsens." .
+hl:LS2 a sepa:LossScenario ; rdfs:label "LS2 Landlords cannot see the coordination" ;
+    sepa:explains hl:UCA3 ; sepa:causalFactor sepa:cf_feedback, sepa:cf_process_model ;
+    sepa:narrative "Each landlord sees a recommendation, not the fact that competitors price from the same data, and treats it as the market rate." .
+hl:LS3 a sepa:LossScenario ; rdfs:label "LS3 Renters cannot switch" ;
+    sepa:explains hl:UCA3, hl:UCA4 ; sepa:causalFactor sepa:cf_feedback, sepa:cf_disturbance ;
+    sepa:narrative "Renters see neither coordination nor total fees, and moving costs are high, so the feedback that should discipline prices is missing." .
+hl:LS4 a sepa:LossScenario ; rdfs:label "LS4 Enforcement runs on complaints" ;
+    sepa:explains hl:UCA9, hl:UCA10 ; sepa:causalFactor sepa:cf_feedback, sepa:cf_coordination ;
+    sepa:narrative "Pricing data is nonpublic, so enforcers learn of conduct through complaints and multi-year litigation; remedies end on a calendar date because no outcome indicator is tracked." .
+hl:LS5 a sepa:LossScenario ; rdfs:label "LS5 Cash-flow shock to eviction" ;
+    sepa:explains hl:UCA5, hl:UCA7, hl:UCA13 ; sepa:causalFactor sepa:cf_disturbance, sepa:cf_control_algo ;
+    sepa:narrative "A short-term income gap meets a fixed due date and a late fee; high-cost credit adds fees; arrears grow; a filing follows that does not separate fees from rent." .
+hl:LS6 a sepa:LossScenario ; rdfs:label "LS6 Patchwork rules push conduct elsewhere" ;
+    sepa:explains hl:UCA12, hl:UCA11 ; sepa:causalFactor sepa:cf_coordination ;
+    sepa:narrative "A ban tied to one data source, tool or state lets the same coordination move to another, so the hazard persists while each rule looks satisfied." .

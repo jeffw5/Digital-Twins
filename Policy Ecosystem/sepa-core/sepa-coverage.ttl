@@ -1,0 +1,79 @@
+@prefix sepa: <https://enablingvalue.com/ontology/sepa-core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+# =====================================================================
+# SEPA policy stack coverage module v0.1 (Normative viewpoint)
+# Describes existing statutes, rules, ordinances and decrees, how well
+# they cover today's hazards, and how each is treated under the SEPA core.
+# Standalone: depends only on the SEPA core and STPA modules.
+# =====================================================================
+
+<https://enablingvalue.com/ontology/sepa-core/coverage>
+    a owl:Ontology ;
+    dct:title "SEPA policy stack coverage module"@en ;
+    owl:versionInfo "0.1.0" ;
+    owl:imports <https://enablingvalue.com/ontology/sepa-core>, <https://enablingvalue.com/ontology/sepa-core/stpa> .
+
+sepa:CoverageMatrix a owl:Class ; rdfs:label "Coverage matrix"@en ;
+    skos:definition "The set of existing policy instruments for one domain, mapped to a hazard library entry and to the SEPA core."@en .
+sepa:forEntry a owl:ObjectProperty ; rdfs:domain sepa:CoverageMatrix ; rdfs:range sepa:HazardLibraryEntry .
+sepa:includesInstrument a owl:ObjectProperty ; rdfs:domain sepa:CoverageMatrix ; rdfs:range sepa:PolicyInstrument .
+
+# --- Describing an instrument -----------------------------------------
+sepa:jurisdiction a owl:DatatypeProperty ; rdfs:domain sepa:PolicyInstrument ; rdfs:range xsd:string .
+sepa:level a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain sepa:PolicyInstrument ; rdfs:range skos:Concept ;
+    rdfs:comment "Value from sepa:LevelScheme."@en .
+sepa:instrumentType a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain sepa:PolicyInstrument ; rdfs:range skos:Concept ;
+    rdfs:comment "Value from sepa:InstrumentTypeScheme."@en .
+sepa:legalStatus a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain sepa:PolicyInstrument ; rdfs:range skos:Concept ;
+    rdfs:comment "Value from sepa:LegalStatusScheme."@en .
+sepa:citation a owl:DatatypeProperty ; rdfs:subPropertyOf dct:identifier ; rdfs:domain sepa:PolicyInstrument ; rdfs:range xsd:string .
+sepa:whatItDoes a owl:DatatypeProperty ; rdfs:domain sepa:PolicyInstrument ; rdfs:range xsd:string .
+sepa:limitation a owl:DatatypeProperty ; rdfs:domain sepa:PolicyInstrument ; rdfs:range xsd:string ;
+    rdfs:comment "What the instrument misses or how it can be routed around today."@en .
+sepa:retirementCondition a owl:DatatypeProperty ; rdfs:domain sepa:PolicyInstrument ; rdfs:range xsd:string ;
+    rdfs:comment "Measured condition under which an absorbed instrument may be retired."@en .
+sepa:gapRationale a owl:DatatypeProperty ; rdfs:domain sepa:PolicyInstrument ; rdfs:range xsd:string .
+sepa:conflictsWith a owl:ObjectProperty ; rdfs:domain sepa:PolicyInstrument ; rdfs:range sepa:PolicyInstrument ;
+    rdfs:comment "Preemption or other legal conflict between instruments."@en .
+
+# --- Coverage today (reified so each link carries its strength) -------
+sepa:CoverageLink a owl:Class ; rdfs:label "Coverage link"@en ;
+    skos:definition "How far one existing instrument prevents one unsafe control action today."@en .
+sepa:hasCoverage a owl:ObjectProperty ; rdfs:domain sepa:PolicyInstrument ; rdfs:range sepa:CoverageLink .
+sepa:coversUCA a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain sepa:CoverageLink ; rdfs:range sepa:UnsafeControlAction .
+sepa:strength a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain sepa:CoverageLink ; rdfs:range skos:Concept ;
+    rdfs:comment "Value from sepa:CoverageStrengthScheme."@en .
+sepa:implementsConstraint a owl:ObjectProperty ; rdfs:domain sepa:PolicyInstrument ; rdfs:range sepa:SafetyConstraint ;
+    rdfs:comment "HL-001 constraints the instrument partly or fully implements today."@en .
+
+# --- Vocabularies ------------------------------------------------------
+sepa:cs_retained a skos:Concept ; skos:inScheme sepa:CoverageStatusScheme ;
+    skos:prefLabel "Retained alongside the core"@en ;
+    skos:definition "Stays in force: SEPA Section 7(b) complements rather than replaces it, or it serves another purpose (civil rights, supply, rent levels)."@en .
+
+sepa:LevelScheme a skos:ConceptScheme ; skos:prefLabel "Government level"@en .
+sepa:lvl_federal a skos:Concept ; skos:inScheme sepa:LevelScheme ; skos:prefLabel "Federal"@en .
+sepa:lvl_state   a skos:Concept ; skos:inScheme sepa:LevelScheme ; skos:prefLabel "State"@en .
+sepa:lvl_local   a skos:Concept ; skos:inScheme sepa:LevelScheme ; skos:prefLabel "Local"@en .
+
+sepa:InstrumentTypeScheme a skos:ConceptScheme ; skos:prefLabel "Instrument types"@en .
+sepa:it_statute    a skos:Concept ; skos:inScheme sepa:InstrumentTypeScheme ; skos:prefLabel "Statute"@en .
+sepa:it_rule       a skos:Concept ; skos:inScheme sepa:InstrumentTypeScheme ; skos:prefLabel "Regulation or rule"@en .
+sepa:it_ordinance  a skos:Concept ; skos:inScheme sepa:InstrumentTypeScheme ; skos:prefLabel "Local ordinance"@en .
+sepa:it_decree     a skos:Concept ; skos:inScheme sepa:InstrumentTypeScheme ; skos:prefLabel "Consent decree or settlement"@en .
+sepa:it_program    a skos:Concept ; skos:inScheme sepa:InstrumentTypeScheme ; skos:prefLabel "Spending or tax program"@en .
+
+sepa:LegalStatusScheme a skos:ConceptScheme ; skos:prefLabel "Legal status"@en .
+sepa:ls_in_force  a skos:Concept ; skos:inScheme sepa:LegalStatusScheme ; skos:prefLabel "In force"@en .
+sepa:ls_narrowed  a skos:Concept ; skos:inScheme sepa:LegalStatusScheme ; skos:prefLabel "In force but narrowed by rule or court"@en .
+sepa:ls_paused    a skos:Concept ; skos:inScheme sepa:LegalStatusScheme ; skos:prefLabel "Enacted but enforcement paused"@en .
+sepa:ls_pending   a skos:Concept ; skos:inScheme sepa:LegalStatusScheme ; skos:prefLabel "Pending approval or bill"@en .
+
+sepa:CoverageStrengthScheme a skos:ConceptScheme ; skos:prefLabel "Coverage strength today"@en .
+sepa:str_full    a skos:Concept ; skos:inScheme sepa:CoverageStrengthScheme ; skos:prefLabel "Full, within its jurisdiction"@en .
+sepa:str_partial a skos:Concept ; skos:inScheme sepa:CoverageStrengthScheme ; skos:prefLabel "Partial"@en .

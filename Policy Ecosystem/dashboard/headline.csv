@@ -1,0 +1,7 @@
+metric,state,p5,p50,p95,unit
+"Renter cost from the two patterns, 10 years",Current state,42.26,54.55,69.3,USD billion
+"Renter cost from the two patterns, 10 years",SEPA core,12.95,17.96,24.26,USD billion
+"Renter costs avoided, 10 years",SEPA core,26.5,36.41,48.72,USD billion
+Repair returned to renters,Current state,1.06,1.36,1.66,USD billion
+Repair returned to renters,SEPA core,10.24,16.84,25.17,USD billion
+"Savings per affected unit, year 10",SEPA core,338.58,478.76,633.7,USD per year

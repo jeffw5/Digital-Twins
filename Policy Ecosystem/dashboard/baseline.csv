@@ -1,0 +1,11 @@
+indicator,domain,value,limit,against_limit,year,source
+Cost-burdened renter households,People,22.7 million (49%),30% of income on housing,Breached,2024,Harvard JCHS State of the Nation's Housing 2026
+Severely cost-burdened renters,People,12.1 million,50% of income on housing,Breached,2024,Harvard JCHS America's Rental Housing 2026
+Renters under $30k who are cost-burdened,People,83% (67% severely),30% of income on housing,Breached,2024,Harvard JCHS via Enterprise Community Partners
+People experiencing homelessness (one January night),People,"745,652",None set,No limit set,2025,HUD AHAR 2025 Part 1
+Eviction filings in tracked areas,People,1.23 million (1 per 13 renter households),None set,No limit set,2025,Eviction Lab 2025 report
+Rent overcharge from algorithmic coordination,Power,$70/month per affected unit; $3.8B (lower bound),Zero (Article 1),Breached,2023,White House CEA Dec 2024
+Reach of one vendor's pricing products,Power,At least 10% of rental units,None set,No limit set,2023,NLIHC summary of CEA
+Vendor clients' share of a state's apartment supply,Power,About 70% (Arizona),30% (placeholder Article 2 trigger),Breached,2026,More Perfect Union Dec 2026
+Effective APR on rent-splitting credit,Power,98.5% (reported case),36% APR benchmark,Breached,2026,More Perfect Union Dec 2026
+Repair delivered for 2018-2025 rents,Power,$359.9 million,None set,No limit set,2026,RealPage class settlement website

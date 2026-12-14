@@ -1,0 +1,12 @@
+dimension,domain,measure,current_state,sepa_core,direction,confidence,basis
+Housing affordability,People,Cost-burdened renter households,22.7 million (49%) and rising,About $40/month back per affected unit by year 10; most of the burden remains,Slightly better,Low,Model year-10 savings vs. the supply shortage CEA names as the main driver
+Household financial stability,People,Rent-splitting and portal fees,Growing; 98.5% APR case reported,Fees above the 36% APR threshold treated as exploitation and refunded,Better,Medium-low,Model assumes 60-90% fee reduction from year 2
+Housing stability,People,Eviction filings,1.23 million in tracked areas,Fee-driven filings fall only with a separate eviction-process rule,Slightly better,Low,HL-001 SC5 enforcement gap
+Homelessness,People,People homeless on one night,"745,652",No direct change projected,No change,Low,Outside the two modeled patterns
+Health and safety at home,People,Units with physical problems,Not yet measured in the pilot,No rent increase while violations are open (SC6),Better,Low,Depends on local housing codes
+Fair market,Power,Coordination overcharge,$3.8-6.0 billion a year,80-95% removed by year 3,Much better,Medium,Model; CEA estimate is a lower bound
+Repair and accountability,Power,Repair returned to renters,$1.4 billion over 10 years,$16.8 billion over 10 years,Much better,Medium-low,Civil disgorgement of 30-70% of the 2018-2025 overcharge
+Transparency of power,Power,Landlord and vendor ownership disclosure,Federal reporting removed for US companies (Aug 2026),Public Article 2 registry above thresholds,Much better,Medium,Coverage matrix: CTA narrowed; Article 2
+Enforcement speed,Governance,Years from conduct to enforcement,About 6 years (2018 conduct; 2024 suit),Anomalies flagged within a quarter (SC7 target),Much better,Design target,HL-001 UCA9 and SC7
+Rule complexity,Governance,Instruments governing renters' two hazards,29 instruments; bills in 21 states,3 articles and 1 rule; 8 laws retained alongside,Much simpler,High,Coverage matrix
+Planet,Planet,Rental housing energy and emissions,Not modeled in the pilot,Not modeled in the pilot,Not assessed,None,Next pilot iteration

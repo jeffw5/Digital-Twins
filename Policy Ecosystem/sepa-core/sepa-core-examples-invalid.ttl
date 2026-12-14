@@ -1,0 +1,39 @@
+@prefix sepa: <https://enablingvalue.com/ontology/sepa-core#> .
+@prefix ex:   <https://enablingvalue.com/ontology/sepa-core/examples#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# NEGATIVE TEST CASES. Each block should fail exactly one governance rule.
+
+ex:BadActor a sepa:Organization ; rdfs:label "Northgate Data (fictional)" .
+
+# R1: no uncertainty envelope
+ex:BadEHI_R1 a sepa:EHIAssessment ;
+    sepa:breadth "0.2"^^xsd:decimal ; sepa:magnitude "0.2"^^xsd:decimal ; sepa:duration "0.2"^^xsd:decimal ;
+    sepa:concentration "0.2"^^xsd:decimal ; sepa:reversibility "0.1"^^xsd:decimal ;
+    sepa:compositeScore "20.0"^^xsd:decimal ; sepa:humanReviewed false .
+
+# R2: 48 +/- 4 spans the 50 boundary but the circuit breaker is not tripped
+ex:BadEHI_R2 a sepa:EHIAssessment ;
+    sepa:breadth "0.4"^^xsd:decimal ; sepa:magnitude "0.4"^^xsd:decimal ; sepa:duration "0.4"^^xsd:decimal ;
+    sepa:concentration "0.4"^^xsd:decimal ; sepa:reversibility "0.3"^^xsd:decimal ;
+    sepa:compositeScore "48.0"^^xsd:decimal ; sepa:expandedUncertainty "4.0"^^xsd:decimal ;
+    sepa:liabilityTier sepa:tier_2 ; sepa:humanReviewed true .
+
+# R3: criminal-exposure tier without human review
+ex:BadEHI_R3 a sepa:EHIAssessment ;
+    sepa:breadth "0.6"^^xsd:decimal ; sepa:magnitude "0.6"^^xsd:decimal ; sepa:duration "0.6"^^xsd:decimal ;
+    sepa:concentration "0.6"^^xsd:decimal ; sepa:reversibility "0.6"^^xsd:decimal ;
+    sepa:compositeScore "65.0"^^xsd:decimal ; sepa:expandedUncertainty "3.0"^^xsd:decimal ;
+    sepa:liabilityTier sepa:tier_3 ; sepa:humanReviewed false .
+
+# R3: threshold with no judgment point
+ex:DataIndicator a sepa:Indicator ; rdfs:label "Share of consumer data records held" .
+ex:BadThreshold a sepa:Threshold ;
+    sepa:onIndicator ex:DataIndicator ; sepa:limitType sepa:lt_concentration ;
+    sepa:thresholdValue "25"^^xsd:decimal ; sepa:unit "percent" .
+
+# R4: hazard held without any transparency duty
+ex:BadHazard a sepa:ConcentrationHazard ;
+    sepa:heldBy ex:BadActor ; sepa:powerType sepa:pt_data_control ;
+    sepa:exceeds ex:BadThreshold ; sepa:observedValue "40"^^xsd:decimal .

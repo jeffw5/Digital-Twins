@@ -1,0 +1,9 @@
+order,viewpoint,what_it_holds,renters_artifact,status,next_step
+1,Normative,SEPA legal core as text and code,sepa-core.ttl (Articles 1-3; substance over form),Built,Encode thresholds as versioned rules
+2,Knowledge,"Ontology, provenance, SHACL rules",sepa-core / stpa / coverage modules; 3 rule sets,Built,Add tenant-screening concepts
+3,Control structure,STPA model and hazard library,HL-001: 13 unsafe actions; 10 constraints,Built,Add the tenant-screening hazard
+4,Measurement,"EHI, indicators, baselines",10 baseline indicators; 2 illustrative EHI scores,Partial,Independent review of EHI scores
+5,Decision,Scenario models and decision briefs,Monte Carlo model: current state vs SEPA core,Prototype,Second model type for cross-checks
+6,Participation,Stakeholder input and deliberation,None yet,Not started,Threshold deliberation with tenants and landlords
+7,Planetary,Boundary budgets and long horizons,None yet for renters,Not started,Add housing energy and emissions indicators
+8,Self-governance,"Audits, capture checks, transparency",Traceability and coverage rule tests,Partial,Publish change log and audit trail

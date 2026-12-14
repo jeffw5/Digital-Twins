@@ -1,0 +1,102 @@
+@prefix sepa: <https://enablingvalue.com/ontology/sepa-core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+# =====================================================================
+# SEPA STPA module v0.1 (Control-structure viewpoint)
+# Systems-Theoretic Process Analysis vocabulary for the SEPA hazard
+# library. Standalone: depends only on the SEPA core ontology.
+# =====================================================================
+
+<https://enablingvalue.com/ontology/sepa-core/stpa>
+    a owl:Ontology ;
+    dct:title "SEPA STPA module"@en ;
+    owl:versionInfo "0.1.0" ;
+    owl:imports <https://enablingvalue.com/ontology/sepa-core> ;
+    rdfs:comment "Losses, hazards, control structure, unsafe control actions, constraints and loss scenarios for the SEPA hazard library."@en .
+
+# --- Hazard library entry ---------------------------------------------
+sepa:HazardLibraryEntry a owl:Class ; rdfs:label "Hazard library entry"@en ;
+    skos:definition "One sector's complete STPA analysis: its losses, hazards, control structure, unsafe control actions, constraints and loss scenarios."@en .
+sepa:sector a owl:DatatypeProperty ; rdfs:domain sepa:HazardLibraryEntry ; rdfs:range xsd:string .
+sepa:includes a owl:ObjectProperty ; rdfs:domain sepa:HazardLibraryEntry .
+
+# --- Losses and hazards ----------------------------------------------
+sepa:Loss a owl:Class ; rdfs:label "Loss"@en ;
+    skos:definition "Something stakeholders value that is harmed: the outcome SEPA exists to prevent (STPA step 1)."@en .
+sepa:SystemHazard a owl:Class ; rdfs:label "System hazard"@en ;
+    skos:definition "A system state that, under worst-case conditions, leads to a loss (STPA step 1). sepa:ConcentrationHazard is one kind."@en .
+sepa:ConcentrationHazard rdfs:subClassOf sepa:SystemHazard .
+sepa:leadsTo a owl:ObjectProperty ; rdfs:domain sepa:SystemHazard ; rdfs:range sepa:Loss .
+sepa:measuredByIndicator a owl:ObjectProperty ; rdfs:range sepa:Indicator ;
+    rdfs:comment "Links a loss or hazard to the monitoring indicator that detects it."@en .
+
+# --- Control structure -----------------------------------------------
+sepa:Controller a owl:Class ; rdfs:label "Controller"@en ;
+    skos:definition "An entity that issues control actions on a process, guided by its process model."@en .
+sepa:actorRole a owl:ObjectProperty ; rdfs:domain sepa:Controller ; rdfs:range sepa:Actor ;
+    rdfs:comment "The Actor (or Actor class) that plays this controller role."@en .
+sepa:processModel a owl:DatatypeProperty ; rdfs:domain sepa:Controller ; rdfs:range xsd:string ;
+    rdfs:comment "What the controller believes about the process it controls, including its goal."@en .
+sepa:ControlledProcess a owl:Class ; rdfs:label "Controlled process"@en .
+
+sepa:ControlAction a owl:Class ; rdfs:label "Control action"@en .
+sepa:issuedBy a owl:ObjectProperty ; rdfs:domain sepa:ControlAction ; rdfs:range sepa:Controller .
+sepa:actsOn a owl:ObjectProperty ; rdfs:domain sepa:ControlAction ;
+    rdfs:comment "The controller or controlled process that receives the action."@en .
+
+sepa:Feedback a owl:Class ; rdfs:label "Feedback"@en .
+sepa:feedbackFrom a owl:ObjectProperty ; rdfs:domain sepa:Feedback .
+sepa:feedbackTo a owl:ObjectProperty ; rdfs:domain sepa:Feedback ; rdfs:range sepa:Controller .
+sepa:feedbackQuality a owl:ObjectProperty ; rdfs:domain sepa:Feedback ; rdfs:range skos:Concept ;
+    rdfs:comment "Value from sepa:FeedbackQualityScheme."@en .
+
+# --- Unsafe control actions, constraints, scenarios --------------------
+sepa:UnsafeControlAction a owl:Class ; rdfs:label "Unsafe control action"@en ;
+    skos:definition "A control action that, in a particular context, leads to a hazard (STPA step 3)."@en .
+sepa:ofControlAction a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain sepa:UnsafeControlAction ; rdfs:range sepa:ControlAction .
+sepa:ucaType a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain sepa:UnsafeControlAction ; rdfs:range skos:Concept ;
+    rdfs:comment "Value from sepa:UCATypeScheme."@en .
+sepa:context a owl:DatatypeProperty ; rdfs:domain sepa:UnsafeControlAction ; rdfs:range xsd:string .
+sepa:causesHazard a owl:ObjectProperty ; rdfs:domain sepa:UnsafeControlAction ; rdfs:range sepa:SystemHazard .
+sepa:evidence a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:comment "Public source or allegation the item rests on, stated with its status (alleged, reported, settled, measured)."@en .
+
+sepa:SafetyConstraint a owl:Class ; rdfs:label "Safety constraint"@en ;
+    skos:definition "A requirement on controller behaviour that prevents an unsafe control action."@en .
+sepa:prevents a owl:ObjectProperty ; rdfs:domain sepa:SafetyConstraint ; rdfs:range sepa:UnsafeControlAction .
+sepa:enforcedBy a owl:ObjectProperty ; rdfs:domain sepa:SafetyConstraint ; rdfs:range sepa:LegalArticle .
+sepa:enforcementGap a owl:DatatypeProperty ; rdfs:domain sepa:SafetyConstraint ; rdfs:range xsd:string ;
+    rdfs:comment "Where the SEPA core alone cannot enforce the constraint, what else is needed."@en .
+sepa:verifiedBy a owl:ObjectProperty ; rdfs:domain sepa:SafetyConstraint ; rdfs:range sepa:Indicator .
+
+sepa:LossScenario a owl:Class ; rdfs:label "Loss scenario"@en ;
+    skos:definition "A causal chain explaining why an unsafe control action could occur, or why a safe one could fail (STPA step 4)."@en .
+sepa:explains a owl:ObjectProperty ; rdfs:domain sepa:LossScenario ; rdfs:range sepa:UnsafeControlAction .
+sepa:causalFactor a owl:ObjectProperty ; rdfs:domain sepa:LossScenario ; rdfs:range skos:Concept ;
+    rdfs:comment "Value from sepa:CausalFactorScheme."@en .
+sepa:narrative a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+# --- Vocabularies ------------------------------------------------------
+sepa:UCATypeScheme a skos:ConceptScheme ; skos:prefLabel "STPA unsafe control action types"@en .
+sepa:uca_not_provided a skos:Concept ; skos:inScheme sepa:UCATypeScheme ; skos:prefLabel "Not providing causes hazard"@en .
+sepa:uca_provided     a skos:Concept ; skos:inScheme sepa:UCATypeScheme ; skos:prefLabel "Providing causes hazard"@en .
+sepa:uca_timing       a skos:Concept ; skos:inScheme sepa:UCATypeScheme ; skos:prefLabel "Too early, too late or out of order"@en .
+sepa:uca_duration     a skos:Concept ; skos:inScheme sepa:UCATypeScheme ; skos:prefLabel "Stopped too soon or applied too long"@en .
+
+sepa:FeedbackQualityScheme a skos:ConceptScheme ; skos:prefLabel "Feedback quality"@en .
+sepa:fq_adequate a skos:Concept ; skos:inScheme sepa:FeedbackQualityScheme ; skos:prefLabel "Adequate"@en .
+sepa:fq_delayed  a skos:Concept ; skos:inScheme sepa:FeedbackQualityScheme ; skos:prefLabel "Delayed"@en .
+sepa:fq_missing  a skos:Concept ; skos:inScheme sepa:FeedbackQualityScheme ; skos:prefLabel "Missing or blocked"@en .
+sepa:fq_hazardous a skos:Concept ; skos:inScheme sepa:FeedbackQualityScheme ; skos:prefLabel "Hazardous channel"@en ;
+    skos:scopeNote "Feedback that itself carries the hazard, such as competitors' nonpublic data."@en .
+
+sepa:CausalFactorScheme a skos:ConceptScheme ; skos:prefLabel "STPA causal factors"@en .
+sepa:cf_process_model  a skos:Concept ; skos:inScheme sepa:CausalFactorScheme ; skos:prefLabel "Flawed process model or goal"@en .
+sepa:cf_feedback       a skos:Concept ; skos:inScheme sepa:CausalFactorScheme ; skos:prefLabel "Inadequate or delayed feedback"@en .
+sepa:cf_control_algo   a skos:Concept ; skos:inScheme sepa:CausalFactorScheme ; skos:prefLabel "Flawed control algorithm or incentive"@en .
+sepa:cf_coordination   a skos:Concept ; skos:inScheme sepa:CausalFactorScheme ; skos:prefLabel "Conflicting or missing coordination between controllers"@en .
+sepa:cf_disturbance    a skos:Concept ; skos:inScheme sepa:CausalFactorScheme ; skos:prefLabel "External disturbance"@en .

@@ -1,0 +1,58 @@
+@prefix sepa: <https://enablingvalue.com/ontology/sepa-core#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# =====================================================================
+# SEPA STPA shapes v0.1: traceability rules for hazard library entries.
+#   T1 every hazard leads to at least one loss
+#   T2 every UCA names its control action, type, context and hazard
+#   T3 every UCA is prevented by at least one safety constraint
+#   T4 every constraint is enforced by a SEPA article or states its gap
+#   T5 every loss and hazard has an indicator that detects it
+# =====================================================================
+
+sepa:LossShape a sh:NodeShape ; sh:targetClass sepa:Loss ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ] ;
+    sh:property [ sh:path sepa:measuredByIndicator ; sh:class sepa:Indicator ; sh:minCount 1 ;
+                  sh:message "T5: every loss needs an indicator that detects it."@en ] .
+
+sepa:HazardShape a sh:NodeShape ; sh:targetClass sepa:SystemHazard ;
+    sh:property [ sh:path sepa:leadsTo ; sh:class sepa:Loss ; sh:minCount 1 ;
+                  sh:message "T1: every hazard must lead to at least one loss."@en ] ;
+    sh:property [ sh:path sepa:measuredByIndicator ; sh:class sepa:Indicator ; sh:minCount 1 ;
+                  sh:message "T5: every hazard needs an indicator that detects it."@en ] .
+
+sepa:ControlActionShape a sh:NodeShape ; sh:targetClass sepa:ControlAction ;
+    sh:property [ sh:path sepa:issuedBy ; sh:class sepa:Controller ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path sepa:actsOn ; sh:minCount 1 ] .
+
+sepa:FeedbackShape a sh:NodeShape ; sh:targetClass sepa:Feedback ;
+    sh:property [ sh:path sepa:feedbackFrom ; sh:minCount 1 ] ;
+    sh:property [ sh:path sepa:feedbackTo ; sh:class sepa:Controller ; sh:minCount 1 ] ;
+    sh:property [ sh:path sepa:feedbackQuality ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( sepa:fq_adequate sepa:fq_delayed sepa:fq_missing sepa:fq_hazardous ) ] .
+
+sepa:UCAShape a sh:NodeShape ; sh:targetClass sepa:UnsafeControlAction ;
+    sh:property [ sh:path sepa:ofControlAction ; sh:class sepa:ControlAction ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path sepa:ucaType ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( sepa:uca_not_provided sepa:uca_provided sepa:uca_timing sepa:uca_duration ) ] ;
+    sh:property [ sh:path sepa:context ; sh:minCount 1 ] ;
+    sh:property [ sh:path sepa:causesHazard ; sh:class sepa:SystemHazard ; sh:minCount 1 ;
+                  sh:message "T2: every UCA must name the hazard it causes."@en ] ;
+    sh:property [ sh:path sepa:evidence ; sh:minCount 1 ] ;
+    sh:property [ sh:path [ sh:inversePath sepa:prevents ] ; sh:class sepa:SafetyConstraint ; sh:minCount 1 ;
+                  sh:message "T3: every UCA must be prevented by at least one safety constraint."@en ] .
+
+sepa:ConstraintShape a sh:NodeShape ; sh:targetClass sepa:SafetyConstraint ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ] ;
+    sh:property [ sh:path sepa:prevents ; sh:class sepa:UnsafeControlAction ; sh:minCount 1 ] ;
+    sh:or ( [ sh:path sepa:enforcedBy ; sh:class sepa:LegalArticle ; sh:minCount 1 ]
+            [ sh:path sepa:enforcementGap ; sh:minCount 1 ] ) ;
+    sh:message "T4: a constraint must be enforced by a SEPA article or state its enforcement gap."@en .
+
+sepa:LossScenarioShape a sh:NodeShape ; sh:targetClass sepa:LossScenario ;
+    sh:property [ sh:path sepa:explains ; sh:class sepa:UnsafeControlAction ; sh:minCount 1 ] ;
+    sh:property [ sh:path sepa:causalFactor ; sh:minCount 1 ;
+                  sh:in ( sepa:cf_process_model sepa:cf_feedback sepa:cf_control_algo sepa:cf_coordination sepa:cf_disturbance ) ] ;
+    sh:property [ sh:path sepa:narrative ; sh:minCount 1 ] .

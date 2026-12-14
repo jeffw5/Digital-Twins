@@ -1,0 +1,50 @@
+@prefix sepa: <https://enablingvalue.com/ontology/sepa-core#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+# =====================================================================
+# SEPA coverage shapes v0.1
+#   M1 every instrument in a matrix is fully described and sourced
+#   M2 absorbed instruments name the covering article and a measured
+#      retirement condition (nothing retires on a promise)
+#   M3 gap and retained instruments state why they stay outside the core
+#   M4 coverage links name a UCA and a strength
+# =====================================================================
+
+sepa:coverageShapes a owl:Ontology ; rdfs:label "SEPA coverage shapes"@en .
+sepa:coveragePrefixes a owl:Ontology ;
+    sh:declare [ sh:prefix "sepa" ; sh:namespace "https://enablingvalue.com/ontology/sepa-core#"^^xsd:anyURI ] .
+
+sepa:MatrixInstrumentShape a sh:NodeShape ;
+    sh:targetObjectsOf sepa:includesInstrument ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ] ;
+    sh:property [ sh:path sepa:jurisdiction ; sh:minCount 1 ] ;
+    sh:property [ sh:path sepa:level ; sh:minCount 1 ; sh:in ( sepa:lvl_federal sepa:lvl_state sepa:lvl_local ) ] ;
+    sh:property [ sh:path sepa:instrumentType ; sh:minCount 1 ; sh:in ( sepa:it_statute sepa:it_rule sepa:it_ordinance sepa:it_decree sepa:it_program ) ] ;
+    sh:property [ sh:path sepa:legalStatus ; sh:minCount 1 ; sh:in ( sepa:ls_in_force sepa:ls_narrowed sepa:ls_paused sepa:ls_pending ) ] ;
+    sh:property [ sh:path sepa:citation ; sh:minCount 1 ] ;
+    sh:property [ sh:path sepa:whatItDoes ; sh:minCount 1 ] ;
+    sh:property [ sh:path sepa:limitation ; sh:minCount 1 ;
+                  sh:message "M1: say what the instrument misses today."@en ] ;
+    sh:property [ sh:path dct:source ; sh:minCount 1 ;
+                  sh:message "M1: every instrument needs a source."@en ] ;
+    sh:property [ sh:path sepa:coverageStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( sepa:cs_absorbed sepa:cs_standard sepa:cs_retained sepa:cs_gap ) ] ;
+    sh:sparql [
+        sh:message "M2: an absorbed instrument must name the SEPA article that covers it and a measured retirement condition."@en ;
+        sh:prefixes sepa:coveragePrefixes ;
+        sh:select """SELECT $this WHERE { $this sepa:coverageStatus sepa:cs_absorbed .
+            FILTER ( NOT EXISTS { $this sepa:coveredBy ?a } || NOT EXISTS { $this sepa:retirementCondition ?r } ) }""" ] ;
+    sh:sparql [
+        sh:message "M3: a retained or gap instrument must state why it stays outside the core."@en ;
+        sh:prefixes sepa:coveragePrefixes ;
+        sh:select """SELECT $this WHERE { $this sepa:coverageStatus ?s . FILTER ( ?s IN ( sepa:cs_retained, sepa:cs_gap ) )
+            FILTER NOT EXISTS { $this sepa:gapRationale ?g } }""" ] .
+
+sepa:CoverageLinkShape a sh:NodeShape ; sh:targetClass sepa:CoverageLink ;
+    sh:property [ sh:path sepa:coversUCA ; sh:class sepa:UnsafeControlAction ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path sepa:strength ; sh:minCount 1 ; sh:in ( sepa:str_full sepa:str_partial ) ;
+                  sh:message "M4: every coverage link needs a UCA and a strength."@en ] .

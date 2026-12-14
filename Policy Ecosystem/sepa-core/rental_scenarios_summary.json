@@ -1,0 +1,220 @@
+{
+  "draws": 20000,
+  "seed": 20261214,
+  "assumptions": {
+    "coord_base_usd_bn": "U(3.8, 6.0): CEA 2023 estimate $3.8B is a stated lower bound; upper end allows for spillover to non-user landlords that CEA excluded (assumption)",
+    "coord_growth": "U(0%, 3%) per year real growth in algorithm use (assumption)",
+    "coord_cut_status_quo": "U(25%, 50%) eliminated by year 3: DOJ decree still allows year-old nonpublic data; statewide bans only in NY, CA, CT (assumption)",
+    "coord_cut_sepa": "U(80%, 95%) eliminated by year 3; law effective one year after enactment (SEPA Sec. 9), half effect in year 2 (assumption)",
+    "split_users_m": "U(1.5, 3.0) million users: Flex alone reports 1.5 million customers (sourced lower bound)",
+    "split_fee_usd_month": "U(30, 40) per user-month: Livble's reported flat fee range (sourced), applied to all providers (assumption)",
+    "split_growth": "status quo U(10%, 30%) per year for 5 years, then 5% (assumption)",
+    "split_fee_cut_sepa": "U(60%, 90%) fee reduction from year 2 once costs above the 36% APR benchmark count as exploitation (assumption)",
+    "repair_status_quo": "$0.36B settled to date (sourced) plus U(0, 0.2) $B per year from pending cases (assumption)",
+    "repair_sepa": "Civil disgorgement of U(30%, 70%) of the 2018-2025 coordination overcharge, paid over years 2-6 (assumption)"
+  },
+  "annual_usd_bn": [
+    {
+      "year": 1,
+      "status_quo": {
+        "p5": 4.28,
+        "p50": 5.23,
+        "p95": 6.19
+      },
+      "sepa_core": {
+        "p5": 4.28,
+        "p50": 5.23,
+        "p95": 6.19
+      },
+      "saving": {
+        "p5": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "year": 2,
+      "status_quo": {
+        "p5": 3.93,
+        "p50": 4.86,
+        "p95": 5.85
+      },
+      "sepa_core": {
+        "p5": 2.46,
+        "p50": 3.08,
+        "p95": 3.72
+      },
+      "saving": {
+        "p5": 1.22,
+        "p50": 1.77,
+        "p95": 2.4
+      }
+    },
+    {
+      "year": 3,
+      "status_quo": {
+        "p5": 3.53,
+        "p50": 4.49,
+        "p95": 5.6
+      },
+      "sepa_core": {
+        "p5": 0.54,
+        "p50": 0.96,
+        "p95": 1.44
+      },
+      "saving": {
+        "p5": 2.62,
+        "p50": 3.52,
+        "p95": 4.58
+      }
+    },
+    {
+      "year": 4,
+      "status_quo": {
+        "p5": 3.75,
+        "p50": 4.82,
+        "p95": 6.05
+      },
+      "sepa_core": {
+        "p5": 0.58,
+        "p50": 1.04,
+        "p95": 1.56
+      },
+      "saving": {
+        "p5": 2.79,
+        "p50": 3.76,
+        "p95": 4.91
+      }
+    },
+    {
+      "year": 5,
+      "status_quo": {
+        "p5": 3.99,
+        "p50": 5.2,
+        "p95": 6.63
+      },
+      "sepa_core": {
+        "p5": 0.63,
+        "p50": 1.13,
+        "p95": 1.73
+      },
+      "saving": {
+        "p5": 2.98,
+        "p50": 4.05,
+        "p95": 5.35
+      }
+    },
+    {
+      "year": 6,
+      "status_quo": {
+        "p5": 4.23,
+        "p50": 5.64,
+        "p95": 7.41
+      },
+      "sepa_core": {
+        "p5": 0.68,
+        "p50": 1.23,
+        "p95": 1.94
+      },
+      "saving": {
+        "p5": 3.18,
+        "p50": 4.39,
+        "p95": 5.94
+      }
+    },
+    {
+      "year": 7,
+      "status_quo": {
+        "p5": 4.34,
+        "p50": 5.8,
+        "p95": 7.66
+      },
+      "sepa_core": {
+        "p5": 0.7,
+        "p50": 1.27,
+        "p95": 2.01
+      },
+      "saving": {
+        "p5": 3.26,
+        "p50": 4.51,
+        "p95": 6.14
+      }
+    },
+    {
+      "year": 8,
+      "status_quo": {
+        "p5": 4.46,
+        "p50": 5.97,
+        "p95": 7.92
+      },
+      "sepa_core": {
+        "p5": 0.73,
+        "p50": 1.31,
+        "p95": 2.08
+      },
+      "saving": {
+        "p5": 3.35,
+        "p50": 4.64,
+        "p95": 6.34
+      }
+    },
+    {
+      "year": 9,
+      "status_quo": {
+        "p5": 4.58,
+        "p50": 6.15,
+        "p95": 8.19
+      },
+      "sepa_core": {
+        "p5": 0.75,
+        "p50": 1.35,
+        "p95": 2.16
+      },
+      "saving": {
+        "p5": 3.44,
+        "p50": 4.78,
+        "p95": 6.55
+      }
+    },
+    {
+      "year": 10,
+      "status_quo": {
+        "p5": 4.7,
+        "p50": 6.34,
+        "p95": 8.47
+      },
+      "sepa_core": {
+        "p5": 0.77,
+        "p50": 1.39,
+        "p95": 2.24
+      },
+      "saving": {
+        "p5": 3.53,
+        "p50": 4.93,
+        "p95": 6.77
+      }
+    }
+  ],
+  "cumulative_10yr_saving_usd_bn": {
+    "p5": 26.5,
+    "p50": 36.41,
+    "p95": 48.72
+  },
+  "repair_usd_bn": {
+    "status_quo": {
+      "p5": 1.06,
+      "p50": 1.36,
+      "p95": 1.66
+    },
+    "sepa_core": {
+      "p5": 10.24,
+      "p50": 16.84,
+      "p95": 25.17
+    }
+  },
+  "year10_saving_per_affected_unit_usd": {
+    "p5": 338.58,
+    "p50": 478.76,
+    "p95": 633.7
+  }
+}

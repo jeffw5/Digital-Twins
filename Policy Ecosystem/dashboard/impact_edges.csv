@@ -1,0 +1,47 @@
+from,to,coefficient,basis,confidence
+L_A1,D_overcharge,70,Ends shared-data price coordination; scenario model median cut of about 78% at full strength,Medium
+L_SOF,D_overcharge,10,Closes vendor and 'advisory only' workarounds,Low
+L_A2,D_overcharge,5,Disclosure makes coordination easier to detect,Low
+L_A1,D_fees,60,Fees above the 36% APR line become exploitation,Medium
+L_SOF,D_fees,20,Unbundled or relabeled fees are counted together,Medium
+L_A3,D_repair,85,Disgorgement returns gains to renters first,Medium
+L_A2,D_repair,10,Transparency identifies who was harmed,Low
+L_A2,D_visibility,80,"Ownership, software and market-share disclosure",High
+L_SOF,D_visibility,10,Looks through shell and nominee owners,Medium
+L_A1,D_enforce,30,Strict liability removes intent disputes,Medium
+L_A2,D_enforce,30,Disclosed data shortens investigation,Medium
+L_A3,D_enforce,20,Repair orders do not wait for criminal process,Low
+L_SOF,D_loopholes,70,Substance-over-form rule targets avoidance directly,Medium
+L_A2,D_loopholes,15,Disclosure exposes pass-through structures,Low
+D_overcharge,I_income,0.25,Overcharge is a direct cost to renters,Medium
+D_fees,I_income,0.15,Fee savings raise disposable income,Medium
+D_repair,I_income,0.2,Repair payments are one-time income,Medium
+D_overcharge,I_burden,0.08,Small share of burden; the housing shortage drives most of it,Medium
+D_fees,I_debt,0.6,Rent credit is a major new source of high-cost debt,Medium
+D_repair,I_debt,0.1,Repair payments can clear arrears,Low
+I_income,I_evict,0.3,Most filings follow nonpayment,Medium
+I_debt,I_evict,0.2,Debt collection and credit damage raise default risk,Low
+I_burden,I_evict,0.3,Higher burden raises nonpayment risk,Medium
+I_evict,I_homeless,0.5,Eviction is a leading pathway into homelessness,Medium
+I_evict,I_children,0.6,Forced moves cause mid-year school changes,Medium
+I_evict,I_health,0.3,Eviction is linked to stress and worse health,Medium
+I_debt,I_health,0.2,Debt stress harms health,Low
+I_income,I_health,0.15,More income for care and food,Low
+I_income,I_local,0.3,Renters spend locally,Medium
+I_homeless,I_public,0.4,Shelter and emergency costs,Medium
+I_evict,I_public,0.3,Court and relocation costs,Medium
+I_health,I_public,0.2,Emergency room and public health costs,Low
+D_visibility,I_trust,0.3,Visible power is accountable power,Low
+D_enforce,I_trust,0.3,Timely remedies build confidence,Low
+D_repair,I_trust,0.2,People see harms repaired,Low
+D_visibility,I_concentration,0.3,Disclosure deters coordinated control,Low
+D_loopholes,I_concentration,0.4,Fewer structures for hidden roll-ups,Low
+D_visibility,I_compliance,-0.15,Reporting cost falls on small owners too unless scaled by size,Medium
+D_enforce,I_compliance,-0.05,More frequent reviews,Low
+I_compliance,I_supply,0.2,Compliance cost can deter small investors,Low
+I_concentration,I_supply,0.1,More competitive markets invite new entrants,Low
+D_overcharge,I_supply,-0.05,Lower rents trim returns at the margin,Low
+I_evict,P_commute,0.3,"Fewer forced moves to distant, cheaper areas",Low
+I_burden,P_commute,0.2,Less pressure to move outward,Low
+D_repair,P_energy,0.2,Repair orders can include habitability and efficiency work,Low
+D_visibility,P_energy,0.1,Building performance disclosure,Low
