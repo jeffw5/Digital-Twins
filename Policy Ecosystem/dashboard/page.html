@@ -1,85 +1,96 @@
-<style>
-.pd { --pd-cur: var(--cds-chart-muted); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
-.pd h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
-.pd h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
-.pd .pd-lede { color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; max-width: 70ch; }
-.pd .pd-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-md); max-width: 75ch; }
-.pd .pd-toggle { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; margin-top: var(--cds-gap-md); }
-.pd .pd-toggle button { font: inherit; padding: var(--cds-pad-xs) var(--cds-pad-md); border: 0; background: var(--color-bg); color: var(--color-fg-muted); cursor: pointer; }
-.pd .pd-toggle button[aria-pressed="true"] { background: var(--color-panel); color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
-.pd .pd-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
-.pd .pd-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--cds-gap-md); }
-.pd .pd-kpi h3 { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
-.pd .pd-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--cds-gap-sm); }
-.pd .pd-side { padding: var(--cds-pad-xs) var(--cds-pad-sm); border-radius: var(--cds-radius); border-left: 3px solid var(--pd-cur); transition: opacity .2s; }
-.pd .pd-side.sepa { border-left-color: var(--dash-color-1, currentColor); }
-.pd .pd-side .lbl { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); display: block; }
-.pd .pd-side .big { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.2; }
-.pd .pd-side .rng { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
-.pd.mode-current .pd-side.sepa, .pd.mode-sepa .pd-side.cur { opacity: .45; }
-.pd .pd-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-sm); }
-.pd .pd-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
-.pd .pd-chart { position: relative; min-height: 300px; }
-.pd .pd-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); max-width: 280px; z-index: 2; }
-.pd .pd-tip .muted { color: var(--cds-text-secondary); }
-.pd .pd-chart svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
-.pd .pd-stack { position: relative; min-height: 200px; }
-.pd .pd-core { display: none; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-sm); margin-bottom: var(--cds-gap-md); }
-.pd.mode-sepa .pd-core { display: grid; }
-.pd .pd-core div { border: 2px solid var(--dash-color-1, currentColor); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); font-size: var(--cds-font-size-caption); }
-.pd .pd-core b { display: block; font-size: var(--cds-font-size-body); }
-.pd .pd-group { margin-bottom: var(--cds-gap-md); }
-.pd .pd-group h4 { margin: 0 0 var(--cds-gap-xs); font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); }
-.pd .pd-tiles { display: flex; flex-wrap: wrap; gap: 6px; }
-.pd .pd-tile { font-size: var(--cds-font-size-caption); padding: 4px 8px; border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); background: var(--color-bg); cursor: default; }
-.pd .pd-tile:focus { outline: 2px solid var(--dash-color-1, currentColor); }
-.pd .chip { display: inline-block; font-size: var(--cds-font-size-caption); padding: 1px 8px; border-radius: 999px; border: 1px solid var(--color-border-line); white-space: nowrap; }
-.pd .chip.ok { color: var(--color-ok); border-color: var(--color-ok); }
-.pd .chip.warn { color: var(--color-warn); border-color: var(--color-warn); }
-.pd .chip.bad { color: var(--color-bad); border-color: var(--color-bad); }
-.pd .pd-twrap { overflow-x: auto; }
-.pd table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); }
-.pd th, .pd td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
-.pd th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
-.pd.mode-current .col-sepa, .pd.mode-sepa .col-cur { opacity: .45; }
-.pd .pd-arch { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--cds-gap-sm); min-height: 120px; }
-.pd .pd-arch .pd-card { padding: var(--cds-pad-md); font-size: var(--cds-font-size-caption); }
-.pd .pd-arch b { display: block; font-size: var(--cds-font-size-body); margin-bottom: 4px; }
-.pd .pd-arch p { margin: 4px 0 0; color: var(--color-fg-muted); }
-.pd details { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.pd details li { margin-bottom: 4px; }
-.pd .imp-ctl { display: flex; flex-direction: column; gap: var(--cds-gap-md); padding: var(--cds-pad-md); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); margin-bottom: var(--cds-gap-md); }
-.pd .imp-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--cds-gap-md); }
-.pd .imp-sliders label { display: flex; flex-wrap: wrap; justify-content: space-between; font-size: var(--cds-font-size-caption); gap: 4px; }
-.pd .imp-sliders input { width: 100%; accent-color: var(--dash-color-1, currentColor); }
-.pd .imp-sliders output { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
-.pd .imp-row { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); align-items: center; font-size: var(--cds-font-size-caption); }
-.pd .imp-row select { font: inherit; margin-left: 6px; padding: 2px 6px; border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); }
-.pd .imp-k { color: var(--color-fg-muted); }
-.pd .imp-btn { font: inherit; font-size: var(--cds-font-size-caption); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); cursor: pointer; }
-.pd .imp-btn:hover { border-color: var(--dash-color-1, currentColor); }
-.pd .imp-block { margin-top: var(--cds-gap-lg, 24px); }
-.pd .imp-block h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
-.pd .imp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--cds-gap-lg, 24px); }
-.pd .imp-scroll { overflow-x: auto; }
-.pd .imp-chart { position: relative; min-height: 260px; }
-.pd .imp-chart svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
-.pd .imp-focusbar { font-size: var(--cds-font-size-caption); margin-bottom: var(--cds-gap-sm); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.pd .imp-vals { display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; padding: 0; margin: var(--cds-gap-sm) 0 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
-@media print { .pd .pd-toggle { display: none; } .pd .pd-core { display: grid; } }
-</style>
+<script src="registry.js"></script>
+<script src="releases.js"></script>
+<link rel="stylesheet" href="styles.css">
 
 <div class="pd mode-current" id="policy-dashboard">
-  <header id="top">
-    <h1>SEPA Policy Dashboard: Renters</h1>
-    <p class="pd-lede" id="takeaway">Under the SEPA core, renter costs from the two modeled patterns fall from $<span data-draw="tk-cur" data-source="headline" data-field="p50" data-where="metric=Renter cost from the two patterns, 10 years&amp;state=Current state">—</span>B to $<span data-draw="tk-sepa" data-source="headline" data-field="p50" data-where="metric=Renter cost from the two patterns, 10 years&amp;state=SEPA core">—</span>B over ten years, and the <span data-draw="tk-laws" data-source="law_count">—</span> laws, rules and decrees governing them give way to four core rules.</p>
-    <p class="pd-sub">Pilot run of the policy engineering pipeline on US rental housing: algorithmic rent coordination and high-cost rent-splitting credit. Model inputs are stated ranges; EHI-style judgments and the dimension scorecard are analyst assessments, not findings against any company.</p>
-    <div class="pd-toggle" role="group" aria-label="Policy state">
-      <button type="button" data-mode="current" aria-pressed="true">Current state: today's laws</button>
-      <button type="button" data-mode="sepa" aria-pressed="false">Proposed state: SEPA core</button>
+<div class="pd-app">
+  <aside class="pd-sb" aria-label="Dashboard navigation">
+    <div class="pd-brand">
+      <div class="pd-mark" aria-hidden="true">SEPA</div>
+      <div>
+        <div class="pd-brand-t">SEPA Policy Dashboard</div>
+        <div class="pd-brand-s">Renters pilot · Policy Ecosystem</div>
+        <span class="pd-vchip" data-draw="version"></span>
+      </div>
     </div>
-  </header>
+    <nav data-draw="nav"></nav>
+    <div class="pd-rels" data-draw="nav-releases"></div>
+  </aside>
+  <main class="pd-main">
+    <div class="pd-top">
+      <button type="button" class="pd-menu" aria-label="Show navigation">☰ Pages</button>
+      <div class="pd-toggle" role="group" aria-label="Policy state">
+        <button type="button" data-mode="current" aria-pressed="true">Current state: today's laws</button>
+        <button type="button" data-mode="sepa" aria-pressed="false">Proposed state: SEPA core</button>
+      </div>
+    </div>
+  <div class="pd-page" id="page-overview" aria-labelledby="ov-h">
+    <header class="pd-page-h">
+      <div class="pd-eyebrow">00 · Start here</div>
+      <h1 id="ov-h">Engineering better policy, with SEPA at the core</h1>
+      <p class="pd-lede">Policy can be designed like any system that keeps people safe: name the losses to prevent, find how they happen, put controls where they fail, and measure whether they work. SEPA, the Systemic Exploitation Prevention Act, is the control this dashboard tests, starting with renters.</p>
+    </header>
 
+    <section class="pd-card" id="ov-problem" data-embeddable>
+      <h2>The problem: a morass of one-off laws</h2>
+      <div class="pd-prose">
+        <p>Today <span data-draw="ov-laws" data-source="law_count">—</span> federal, state and local laws, rules and decrees touch just two hazards renters face: rents set with competitors' private data, and high-cost credit to split rent. Each was written for one practice, in one place, after the harm. <span data-draw="ov-gaps" data-source="uncovered_today">—</span> of the 13 unsafe actions in the rental market have no law aimed at them at all, and most of the rest are covered only in some states or only in part.</p>
+        <p>The pattern repeats across sectors. Exploitation adapts faster than rules: a new structure, a new fee, a new intermediary, and the law has to start again. Enforcement arrives years later, through litigation, and rarely repairs what was taken.</p>
+      </div>
+    </section>
+
+    <section class="pd-card" id="ov-approach" data-embeddable>
+      <h2>The engineering approach</h2>
+      <p class="pd-sub">Policy is treated as a control system for society, analysed with the same methods used for aircraft, medical devices and power grids (STPA and STAMP), and described in eight architecture viewpoints. Each step below has a page or artifact in this pilot.</p>
+      <div class="pd-steps">
+        <div class="pd-step"><b>Model</b>A shared vocabulary of actors, vulnerable parties, harms, thresholds and concentration hazards (the SEPA core ontology).</div>
+        <div class="pd-step"><b>Find the hazards</b>Map who controls what, then list the unsafe control actions that lead to loss (hazard library HL-001).</div>
+        <div class="pd-step"><b>Map the laws</b>Trace every law in force to the unsafe actions it covers, and find the gaps (the policy stack).</div>
+        <div class="pd-step"><b>Measure</b>Score harm, with uncertainty, against social floors, ecological ceilings and limits on power.</div>
+        <div class="pd-step"><b>Decide</b>Compare today's laws with the SEPA core on costs, repair, coverage and knock-on effects.</div>
+        <div class="pd-step"><b>Monitor and adapt</b>Track the indicators, the trust of powerful actors and the build of the architecture, release by release.</div>
+      </div>
+      <div class="pd-prose">
+        <h3>Planet over People over Profit</h3>
+        <p>The measures never net a gain in one domain against a loss in another. Profit that comes from harm to people, or harm to people that comes from harm to the planet, shows as a loss, not as a trade.</p>
+      </div>
+    </section>
+
+    <section class="pd-card" id="ov-sepa" data-embeddable>
+      <h2>SEPA: three articles and one rule</h2>
+      <p class="pd-sub">SEPA replaces most one-off rules with a small, absolute core. Existing statutes don't vanish: many are absorbed, some stay alongside, and others become the measurement standards the core is judged by.</p>
+      <div class="pd-core-grid">
+        <div><b>Article 1</b><i>No exploitation</i>Strict liability for taking value by exploiting a vulnerable party. No need to prove intent; the harm and the asymmetry are enough.</div>
+        <div><b>Article 2</b><i>Power is transparent in proportion to its size</i>The more market or public power an actor holds, the more it must disclose, and the more the public can watch it (sousveillance).</div>
+        <div><b>Article 3</b><i>Repair comes first</i>Harm is repaired to the people harmed before fines or other penalties are paid.</div>
+        <div><b>Substance over form</b><i>Interpretation rule</i>An arrangement built to avoid Article 1 is judged by what it does, not by how it is labelled.</div>
+      </div>
+      <div class="pd-prose">
+        <p>The past is reached only through civil remedies, since criminal law cannot apply backwards. The rules apply to conduct in markets and public office, with due process and a right to respond.</p>
+      </div>
+    </section>
+
+    <section class="pd-card" id="ov-pages" data-embeddable>
+      <h2>What's in this dashboard</h2>
+      <p class="pd-sub">Use the switch at the top to compare today's laws with the SEPA core on any page. Figures marked as samples are pilot assumptions, not findings.</p>
+      <div class="pd-ov-grid" data-draw="ov-pages"></div>
+    </section>
+  <details id="notes" class="pd-card">
+    <summary>Definitions and caveats</summary>
+    <ul>
+      <li>Current state: today's federal, state and local instruments, from the rental-housing coverage matrix. SEPA core: Articles 1–3 and the substance-over-form rule, with eight economy-wide or rent-level laws retained alongside.</li>
+      <li>The two modeled patterns are rent recommendations built on competitors' nonpublic data, and high-cost rent-splitting credit with portal fees. Portal junk fees and supply effects are not in the model.</li>
+      <li>The main driver of rents is the shortage of low-cost housing, which lies outside the SEPA core; cost burden falls only slightly under it.</li>
+      <li>Coverage strengths, dimension directions and confidence are analyst judgments for the pilot. EHI scores have not had human review.</li>
+    </ul>
+  </details>
+  </div>
+  <div class="pd-page" id="page-scorecard" hidden aria-labelledby="scorecard-h">
+    <header class="pd-page-h">
+      <div class="pd-eyebrow">01 · Renters pilot</div>
+      <h1 id="scorecard-h">Scorecard</h1>
+      <p class="pd-lede" id="takeaway">Under the SEPA core, renter costs from the two modeled patterns fall from $<span data-draw="tk-cur" data-source="headline" data-field="p50" data-where="metric=Renter cost from the two patterns, 10 years&amp;state=Current state">—</span>B to $<span data-draw="tk-sepa" data-source="headline" data-field="p50" data-where="metric=Renter cost from the two patterns, 10 years&amp;state=SEPA core">—</span>B over ten years, and the <span data-draw="tk-laws" data-source="law_count">—</span> laws, rules and decrees governing them give way to four core rules.</p>
+    </header>
   <section id="kpis" class="pd-kpis" aria-label="Headline figures">
     <div class="pd-card pd-kpi" id="kpi-rules" data-embeddable>
       <h3>Rules governing renters' two hazards</h3>
@@ -111,6 +122,20 @@
     </div>
   </section>
 
+  <section id="cost" class="pd-card" data-embeddable>
+    <h2>Renter costs over ten years</h2>
+    <p class="pd-sub">Annual renter costs from algorithmic coordination and rent-splitting fees, from 20,000 model runs. Line is the median, band the 90% range. The SEPA core takes effect a year after enactment.</p>
+    <div class="pd-legend"><span><i style="background: var(--cds-chart-muted)"></i>Current state</span><span><i style="background: var(--dash-color-1, currentColor)"></i>SEPA core</span></div>
+    <div class="pd-chart" data-draw="cost-chart" data-source="scenarios" role="img" aria-label="Annual renter costs from the two patterns under the current state and the SEPA core, years 1 to 10"></div>
+  </section>
+
+  </div>
+  <div class="pd-page" id="page-trace" hidden aria-labelledby="trace-h">
+    <header class="pd-page-h">
+      <div class="pd-eyebrow">01 · Renters pilot</div>
+      <h1 id="trace-h">End-to-end trace</h1>
+      <p class="pd-lede">From each unsafe action in the rental market to the laws that cover it today and the SEPA constraints that would.</p>
+    </header>
   <section id="trace" class="pd-card" data-embeddable>
     <h2>End to end: from unsafe action to law</h2>
     <p class="pd-sub">Each row is an unsafe control action from hazard library entry HL-001, traced to the laws that cover it today and to the SEPA constraints that would cover it. "Full in some places" means full coverage only inside one state or city.</p>
@@ -126,6 +151,13 @@
     </div>
   </section>
 
+  </div>
+  <div class="pd-page" id="page-stack" hidden aria-labelledby="stack-h">
+    <header class="pd-page-h">
+      <div class="pd-eyebrow">01 · Renters pilot</div>
+      <h1 id="stack-h">Policy stack</h1>
+      <p class="pd-lede">Every instrument in force today, and what the SEPA core does with it. Switch to the SEPA core at the top to regroup them.</p>
+    </header>
   <section id="stack" class="pd-card" data-embeddable>
     <h2>The policy stack</h2>
     <p class="pd-sub">Today: every law, rule, ordinance and decree that touches the two hazards, grouped by level of government. Under SEPA: the same instruments grouped by what happens to them. Point at or tab to any instrument for its citation and what it misses.</p>
@@ -138,30 +170,15 @@
     <div class="pd-stack" data-draw="stack" data-source="coverage"></div>
   </section>
 
-  <section id="cost" class="pd-card" data-embeddable>
-    <h2>Renter costs over ten years</h2>
-    <p class="pd-sub">Annual renter costs from algorithmic coordination and rent-splitting fees, from 20,000 model runs. Line is the median, band the 90% range. The SEPA core takes effect a year after enactment.</p>
-    <div class="pd-legend"><span><i style="background: var(--cds-chart-muted)"></i>Current state</span><span><i style="background: var(--dash-color-1, currentColor)"></i>SEPA core</span></div>
-    <div class="pd-chart" data-draw="cost-chart" data-source="scenarios" role="img" aria-label="Annual renter costs from the two patterns under the current state and the SEPA core, years 1 to 10"></div>
-  </section>
-
-  <section id="dimensions" class="pd-card" data-embeddable>
-    <h2>Impact across the dimensions of society</h2>
-    <p class="pd-sub">Qualitative and quantitative read-out for renters, current state against the SEPA core. Directions and confidence are analyst assessments from the pilot.</p>
-    <div class="pd-twrap">
-      <table data-source="dimensions" data-row-key="dimension" aria-label="Dimension scorecard">
-        <thead><tr>
-          <th data-field="domain">Domain</th><th data-field="dimension">Dimension</th><th data-field="measure">Measure</th>
-          <th data-field="current_state" class="col-cur">Current state</th><th data-field="sepa_core" class="col-sepa">SEPA core</th>
-          <th data-field="direction">Direction</th><th data-field="confidence">Confidence</th><th data-field="basis">Basis</th>
-        </tr></thead>
-        <tbody data-draw="dim-rows"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section id="impacts" class="pd-card" aria-labelledby="impacts-h">
-    <h2 id="impacts-h">Impact explorer: direct and indirect effects on people and planet</h2>
+  </div>
+  <div class="pd-page" id="page-impacts" hidden aria-labelledby="impacts-h">
+    <header class="pd-page-h">
+      <div class="pd-eyebrow">01 · Renters pilot</div>
+      <h1 id="impacts-h">Impact explorer</h1>
+      <p class="pd-lede">How each SEPA rule changes outcomes directly, and what follows from those changes.</p>
+    </header>
+  <section id="impacts" class="pd-card" aria-labelledby="impacts-sec-h">
+    <h2 id="impacts-sec-h">Impact explorer: direct and indirect effects on people and planet</h2>
     <p class="pd-sub">Set how strongly each SEPA rule is enacted and enforced, and how strongly effects carry through to second-order outcomes. Direct impacts are what a rule changes itself; indirect impacts follow from those through income, evictions, health, public costs, markets and the environment. Values are percent improvement on today's laws (negative means worse). The pathway coefficients are pilot assumptions.</p>
     <div class="imp-ctl" id="impact-controls" data-draw="imp-ctl"></div>
 
@@ -191,6 +208,28 @@
     </div>
   </section>
 
+  </div>
+  <div class="pd-page" id="page-society" hidden aria-labelledby="society-h">
+    <header class="pd-page-h">
+      <div class="pd-eyebrow">01 · Renters pilot</div>
+      <h1 id="society-h">Dimensions of society</h1>
+      <p class="pd-lede">The qualitative and quantitative read-out across people, power, governance and planet, and where renters stand today.</p>
+    </header>
+  <section id="dimensions" class="pd-card" data-embeddable>
+    <h2>Impact across the dimensions of society</h2>
+    <p class="pd-sub">Qualitative and quantitative read-out for renters, current state against the SEPA core. Directions and confidence are analyst assessments from the pilot.</p>
+    <div class="pd-twrap">
+      <table data-source="dimensions" data-row-key="dimension" aria-label="Dimension scorecard">
+        <thead><tr>
+          <th data-field="domain">Domain</th><th data-field="dimension">Dimension</th><th data-field="measure">Measure</th>
+          <th data-field="current_state" class="col-cur">Current state</th><th data-field="sepa_core" class="col-sepa">SEPA core</th>
+          <th data-field="direction">Direction</th><th data-field="confidence">Confidence</th><th data-field="basis">Basis</th>
+        </tr></thead>
+        <tbody data-draw="dim-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
   <section id="baseline" class="pd-card" data-embeddable>
     <h2>Baseline indicators</h2>
     <p class="pd-sub">Where renters stand today against social floors and Power limits. Power limits are placeholders set for the pilot.</p>
@@ -205,25 +244,92 @@
     </div>
   </section>
 
+  </div>
+  <div class="pd-page" id="page-trust" hidden aria-labelledby="trust-h">
+    <header class="pd-page-h">
+      <div class="pd-eyebrow">01 · Renters pilot</div>
+      <h1 id="trust-h">Trust measure</h1>
+      <p class="pd-lede">How far individuals and institutions in the rental market can be trusted, judged by their conduct and weighted by the power they hold.</p>
+    </header>
+    <section class="pd-card" id="trust-intro" data-embeddable>
+      <h2>How trust is measured</h2>
+      <div class="pd-prose">
+        <p>Trust here is earned conduct, not reputation. Each actor is scored from 0 to 100 on five components tied to SEPA, and the trust index is their weighted mean. The transparency expected of an actor rises with the power it holds (Article 2): a small landlord meets it with basic disclosure, while a dominant platform must publish far more to score the same.</p>
+      </div>
+      <div class="pd-guard"><b>Safeguards.</b> The actors below are illustrative archetypes, not real people or companies.
+        <ul><li>Scores apply to conduct in a market role or public office, never to private life.</li><li>Every score must rest on recorded findings, with the right to see and answer them before publication.</li><li>Individuals are scored only where they hold power over others, and scrutiny rises with that power.</li></ul>
+      </div>
+    </section>
+    <section class="pd-card" id="trust-controls-card">
+      <h2>Weights and filters</h2>
+      <div class="imp-ctl" id="trust-controls" data-draw="trust-ctl"></div>
+      <div class="pd-tiles4" id="trust-tiles">
+        <div class="pd-tile4"><h3>Actors in view</h3><span class="big" data-draw="ts-actors" data-source="trust_summary" data-field="actors" data-where="view=current">—</span></div>
+        <div class="pd-tile4"><h3>Mean trust index</h3><span class="big" data-draw="ts-mean" data-source="trust_summary" data-field="mean_trust" data-where="view=current">—</span></div>
+        <div class="pd-tile4"><h3>High power, low trust</h3><span class="big" data-draw="ts-priority" data-source="trust_summary" data-field="priority" data-where="view=current">—</span></div>
+        <div class="pd-tile4"><h3>Trusted (80+)</h3><span class="big" data-draw="ts-trusted" data-source="trust_summary" data-field="trusted" data-where="view=current">—</span></div>
+      </div>
+    </section>
+    <div class="pd-trust-grid">
+      <section class="pd-card" id="trust-map" data-embeddable>
+        <h2>Power against trust</h2>
+        <p class="pd-sub">Circles are institutions, diamonds individuals; color is the trust tier. Click an actor for its profile.</p>
+        <div class="pd-legend"><span><i style="background: var(--color-ok)"></i>Trusted 80+</span><span><i style="background: var(--dash-color-1, currentColor)"></i>Conditional 60–79</span><span><i style="background: var(--color-warn)"></i>Watch 40–59</span><span><i style="background: var(--color-bad)"></i>Low trust under 40</span></div>
+        <div class="imp-chart" data-draw="trust-scatter" data-source="trust_scores" style="min-height:360px"></div>
+      </section>
+      <section class="pd-card" id="trust-profile-card" data-embeddable>
+        <h2>Profile</h2>
+        <div class="imp-chart" data-draw="trust-profile" data-source="trust_scores trust_trend" style="min-height:320px"></div>
+      </section>
+    </div>
+    <section class="pd-card" id="trust-ranking" data-embeddable>
+      <h2>All actors, lowest trust first</h2>
+      <div class="pd-twrap">
+        <table data-source="trust_scores" data-row-key="entity" aria-label="Trust index by actor">
+          <thead><tr>
+            <th data-field="entity">Actor</th><th data-field="type">Type</th><th data-field="power">Power</th><th data-field="trust">Trust index</th>
+            <th data-field="tier">Tier</th><th data-field="change_4q">Change, 4 quarters</th><th data-field="transparency">Transparency</th><th data-field="harm_record">Harm record</th><th data-field="repair">Repair</th>
+          </tr></thead>
+          <tbody data-draw="trust-rank"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <div class="pd-page" id="page-architecture" hidden aria-labelledby="architecture-h">
+    <header class="pd-page-h">
+      <div class="pd-eyebrow">02 · Architecture</div>
+      <h1 id="architecture-h">Build status</h1>
+      <p class="pd-lede">The eight viewpoints of the policy engineering reference architecture, and what exists for the renters pilot.</p>
+    </header>
   <section id="architecture" class="pd-card" data-embeddable>
     <h2>Architecture build status for renters</h2>
     <p class="pd-sub">The eight viewpoints of the reference architecture and what exists for the renters pilot.</p>
     <div class="pd-arch" data-draw="arch" data-source="architecture"></div>
   </section>
 
-  <details id="notes">
-    <summary>Definitions and caveats</summary>
-    <ul>
-      <li>Current state: today's federal, state and local instruments, from the rental-housing coverage matrix. SEPA core: Articles 1–3 and the substance-over-form rule, with eight economy-wide or rent-level laws retained alongside.</li>
-      <li>The two modeled patterns are rent recommendations built on competitors' nonpublic data, and high-cost rent-splitting credit with portal fees. Portal junk fees and supply effects are not in the model.</li>
-      <li>The main driver of rents is the shortage of low-cost housing, which lies outside the SEPA core; cost burden falls only slightly under it.</li>
-      <li>Coverage strengths, dimension directions and confidence are analyst judgments for the pilot. EHI scores have not had human review.</li>
-    </ul>
-  </details>
+    <section class="pd-card" id="arch-links">
+      <h2>Policy architecture and SEPA</h2>
+      <p class="pd-sub">The reference documents behind this dashboard, as PDFs that open here in the dashboard. They are also in the sidebar under 04.</p>
+      <div class="pd-ov-grid" data-draw="arch-links"></div>
+    </section>
+  </div>
+  <div class="pd-page" id="page-doc" hidden aria-label="Document viewer">
+    <div data-draw="doc-viewer"></div>
+  </div>
+  <div class="pd-page" id="page-releases" hidden aria-labelledby="releases-h">
+    <header class="pd-page-h">
+      <div class="pd-eyebrow">03 · Reference</div>
+      <h1 id="releases-h">Release notes</h1>
+      <p class="pd-lede">What changed in each release of this dashboard. The newest release is first.</p>
+    </header>
+    <div data-draw="releases"></div>
+  </div>
+  </main>
+</div>
 </div>
 
 <script>
-// Mode toggle: listens and sets class/aria only.
+// Policy-state switch and the narrow-screen menu: listeners set classes and attributes only.
 window.pdMode = 'current';
 (function () {
   const root = document.getElementById('policy-dashboard');
@@ -234,8 +340,11 @@ window.pdMode = 'current';
     btns.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
     dash.draw('stack'); dash.draw('cost-chart');
   }));
+  const menu = document.querySelector('.pd-menu');
+  if (menu && root) menu.addEventListener('click', () => root.classList.toggle('nav-open'));
 })();
 </script>
+
 
 <script>
 dash.calc('law_count', { inputs: ['coverage'], title: 'Instruments in today\'s stack', description: 'Count of laws, rules, ordinances and decrees in the rental-housing coverage matrix.',
@@ -446,4 +555,28 @@ dash.calc('needs_outside_rule', { inputs: ['ucas'], title: 'Unsafe actions needi
 })();
 </script>
 
+
 <script src="impacts.js"></script>
+<script src="trust.js"></script>
+<script src="docs.js"></script>
+<script src="shell.js"></script>
+<script>
+// Overview figures and architecture links.
+(function () {
+  const val = (id) => { const d = dash.data(id); return d.status === 'ok' && d.data != null ? String(d.data) : null; };
+  const put = (name, id) => dash.draw(name, (el) => { const v = val(id); el.textContent = v == null ? '—' : v; el.classList.remove('dash-skeleton'); });
+  put('ov-laws', 'law_count'); put('ov-gaps', 'uncovered_today');
+  dash.draw('arch-links', (el) => {
+    const S = window.pdShell;
+    el.replaceChildren();
+    (window.SEPA_DOCS || []).forEach((d) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'pd-ov-card';
+      const c = document.createElement('span'); c.className = 'pd-code'; c.textContent = d.code;
+      const t = document.createElement('b'); t.textContent = d.title;
+      const x = document.createElement('span'); x.textContent = 'PDF · ' + d.pages.length + ' pages';
+      b.append(c, t, x); b.addEventListener('click', () => S.show('doc-' + d.code));
+      el.append(b);
+    });
+  });
+})();
+</script>

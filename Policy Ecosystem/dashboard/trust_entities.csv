@@ -1,0 +1,17 @@
+entity,type,sector,role,power
+Pricing software vendor,Institution,Technology,Sells rent-setting software built on pooled landlord data,88
+National corporate landlord,Institution,Landlord,Owns tens of thousands of units across many metros,82
+Regional property manager,Institution,Landlord,Manages several thousand units for investors,55
+Rent-splitting credit provider,Institution,Finance,Offers pay-over-time rent at high effective APR,60
+Tenant screening agency,Institution,Data broker,Sells screening reports and eviction histories,58
+Resident portal and payments platform,Institution,Technology,Collects rent and convenience fees online,50
+Public housing authority,Institution,Public,Runs public housing and vouchers for a large city,45
+State housing regulator,Institution,Public,Licenses and inspects rental housing statewide,40
+City housing department,Institution,Public,Enforces local tenant protections,30
+Community land trust,Institution,Nonprofit,Holds land in trust for permanently affordable rentals,12
+Nonprofit affordable housing developer,Institution,Nonprofit,Builds and runs income-restricted rentals,18
+"Small landlord, 4 units",Individual,Landlord,Owner-operator of a small building,4
+"Small landlord, 14 units",Individual,Landlord,Owns several small buildings,8
+Landlord company executive,Individual,Landlord,Senior executive setting pricing policy at a large landlord,70
+Licensed property manager,Individual,Landlord,Individual licensee managing buildings for owners,15
+Elected housing official,Individual,Public,Chairs a housing committee,35

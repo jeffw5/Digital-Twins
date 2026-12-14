@@ -1,0 +1,129 @@
+quarter,entity,transparency,harm_record,repair,substance,responsiveness
+Q1,Pricing software vendor,0,12,0,9,27
+Q2,Pricing software vendor,2,14,0,14,23
+Q3,Pricing software vendor,2,18,0,15,28
+Q4,Pricing software vendor,6,17,0,14,31
+Q5,Pricing software vendor,14,24,0,22,29
+Q6,Pricing software vendor,13,26,5,23,33
+Q7,Pricing software vendor,17,26,10,20,32
+Q8,Pricing software vendor,22,30,12,25,35
+Q1,National corporate landlord,9,22,0,18,27
+Q2,National corporate landlord,13,21,1,19,32
+Q3,National corporate landlord,18,27,5,19,32
+Q4,National corporate landlord,19,25,7,23,35
+Q5,National corporate landlord,23,29,12,25,37
+Q6,National corporate landlord,26,36,15,25,38
+Q7,National corporate landlord,30,38,20,30,40
+Q8,National corporate landlord,35,38,20,30,40
+Q1,Regional property manager,23,40,18,36,41
+Q2,Regional property manager,27,39,23,37,42
+Q3,Regional property manager,31,42,27,39,43
+Q4,Regional property manager,32,43,26,42,47
+Q5,Regional property manager,39,49,33,42,48
+Q6,Regional property manager,39,48,32,48,52
+Q7,Regional property manager,44,51,37,50,53
+Q8,Regional property manager,48,55,40,50,52
+Q1,Rent-splitting credit provider,6,11,0,9,36
+Q2,Rent-splitting credit provider,6,13,0,5,38
+Q3,Rent-splitting credit provider,12,18,1,10,40
+Q4,Rent-splitting credit provider,13,19,3,15,38
+Q5,Rent-splitting credit provider,22,20,3,12,40
+Q6,Rent-splitting credit provider,24,21,9,16,40
+Q7,Rent-splitting credit provider,26,27,10,17,41
+Q8,Rent-splitting credit provider,30,28,15,20,45
+Q1,Tenant screening agency,14,32,6,42,26
+Q2,Tenant screening agency,17,37,13,42,29
+Q3,Tenant screening agency,22,38,12,42,29
+Q4,Tenant screening agency,29,40,18,48,34
+Q5,Tenant screening agency,31,42,23,52,32
+Q6,Tenant screening agency,32,45,25,50,33
+Q7,Tenant screening agency,34,47,30,56,35
+Q8,Tenant screening agency,40,50,30,55,38
+Q1,Resident portal and payments platform,18,34,13,27,49
+Q2,Resident portal and payments platform,23,39,14,26,49
+Q3,Resident portal and payments platform,28,42,22,27,54
+Q4,Resident portal and payments platform,30,42,24,34,52
+Q5,Resident portal and payments platform,32,43,23,35,54
+Q6,Resident portal and payments platform,35,48,29,39,59
+Q7,Resident portal and payments platform,44,48,31,40,57
+Q8,Resident portal and payments platform,45,52,35,40,60
+Q1,Public housing authority,62,68,62,79,50
+Q2,Public housing authority,65,66,62,82,50
+Q3,Public housing authority,66,71,60,80,55
+Q4,Public housing authority,66,68,62,80,53
+Q5,Public housing authority,69,71,60,86,54
+Q6,Public housing authority,66,73,62,82,54
+Q7,Public housing authority,67,72,65,87,56
+Q8,Public housing authority,70,72,65,85,55
+Q1,State housing regulator,70,74,66,85,43
+Q2,State housing regulator,72,75,65,85,44
+Q3,State housing regulator,73,77,63,89,45
+Q4,State housing regulator,73,80,64,86,48
+Q5,State housing regulator,70,79,67,91,48
+Q6,State housing regulator,74,77,70,88,47
+Q7,State housing regulator,72,79,67,89,47
+Q8,State housing regulator,75,80,70,90,48
+Q1,City housing department,65,75,61,84,56
+Q2,City housing department,65,72,61,84,55
+Q3,City housing department,67,74,67,83,54
+Q4,City housing department,67,73,67,86,57
+Q5,City housing department,71,76,65,89,57
+Q6,City housing department,70,75,68,85,55
+Q7,City housing department,73,79,66,89,59
+Q8,City housing department,72,78,68,88,58
+Q1,Community land trust,87,90,87,91,82
+Q2,Community land trust,88,92,87,91,81
+Q3,Community land trust,85,89,84,95,85
+Q4,Community land trust,91,91,86,92,83
+Q5,Community land trust,91,92,87,92,84
+Q6,Community land trust,92,92,88,94,83
+Q7,Community land trust,89,91,90,94,85
+Q8,Community land trust,92,95,90,95,85
+Q1,Nonprofit affordable housing developer,82,84,76,85,71
+Q2,Nonprofit affordable housing developer,82,82,74,89,73
+Q3,Nonprofit affordable housing developer,81,88,79,89,74
+Q4,Nonprofit affordable housing developer,82,89,75,91,74
+Q5,Nonprofit affordable housing developer,80,87,77,88,76
+Q6,Nonprofit affordable housing developer,84,88,81,92,76
+Q7,Nonprofit affordable housing developer,82,88,79,88,74
+Q8,Nonprofit affordable housing developer,85,88,80,90,75
+Q1,"Small landlord, 4 units",66,76,71,82,76
+Q2,"Small landlord, 4 units",65,80,74,84,78
+Q3,"Small landlord, 4 units",67,77,70,82,73
+Q4,"Small landlord, 4 units",68,81,70,81,77
+Q5,"Small landlord, 4 units",69,81,74,82,79
+Q6,"Small landlord, 4 units",70,78,73,84,77
+Q7,"Small landlord, 4 units",69,81,73,82,78
+Q8,"Small landlord, 4 units",70,82,75,85,78
+Q1,"Small landlord, 14 units",51,64,42,66,58
+Q2,"Small landlord, 14 units",47,61,48,69,62
+Q3,"Small landlord, 14 units",49,63,48,66,60
+Q4,"Small landlord, 14 units",49,60,50,69,58
+Q5,"Small landlord, 14 units",51,61,45,71,63
+Q6,"Small landlord, 14 units",51,67,47,71,61
+Q7,"Small landlord, 14 units",57,62,50,68,63
+Q8,"Small landlord, 14 units",55,65,50,70,62
+Q1,Landlord company executive,0,21,0,18,23
+Q2,Landlord company executive,3,27,2,19,24
+Q3,Landlord company executive,7,29,3,22,27
+Q4,Landlord company executive,11,32,7,19,30
+Q5,Landlord company executive,14,34,7,25,29
+Q6,Landlord company executive,17,36,14,25,34
+Q7,Landlord company executive,20,39,17,26,32
+Q8,Landlord company executive,25,40,18,30,35
+Q1,Licensed property manager,61,67,54,74,65
+Q2,Licensed property manager,62,65,53,78,69
+Q3,Licensed property manager,60,68,54,77,71
+Q4,Licensed property manager,60,70,58,76,68
+Q5,Licensed property manager,63,70,59,80,72
+Q6,Licensed property manager,65,67,56,78,69
+Q7,Licensed property manager,64,71,61,80,68
+Q8,Licensed property manager,65,70,60,80,70
+Q1,Elected housing official,52,71,48,68,50
+Q2,Elected housing official,54,70,53,68,47
+Q3,Elected housing official,53,71,50,67,45
+Q4,Elected housing official,55,70,50,71,50
+Q5,Elected housing official,56,72,51,68,51
+Q6,Elected housing official,56,73,57,69,49
+Q7,Elected housing official,59,73,57,71,51
+Q8,Elected housing official,60,75,55,70,50

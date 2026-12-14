@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build a self-contained index.html for the SEPA renter policy dashboard.
 
-Reads the CSV files in this folder, page.html (the dashboard layout and
-drawing code) and impacts.js (the impact explorer), embeds the data, the d3 v7 library and a small runtime, and
+Reads the CSV files in this folder, page.html (the page layout), styles.css,
+and the scripts it names (registry.js, releases.js, impacts.js, trust.js, shell.js), embeds the data, the d3 v7 library and a small runtime, and
 writes index.html. The result has no network or external file dependencies
 and opens directly in a browser.
 
@@ -15,8 +15,9 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DATASETS = ["headline", "scenarios", "coverage", "ucas", "baseline", "dimensions", "architecture", "impact_nodes", "impact_edges"]
-PARAM_DEFAULTS = {"a1": 100, "a2": 100, "a3": 100, "sof": 100, "knock": 100, "start": 1, "focus": "All", "node": ""}
+DATASETS = ["headline", "scenarios", "coverage", "ucas", "baseline", "dimensions", "architecture", "impact_nodes", "impact_edges", "trust_entities", "trust_history"]
+PARAM_DEFAULTS = {"a1": 100, "a2": 100, "a3": 100, "sof": 100, "knock": 100, "start": 1, "focus": "All", "node": "",
+                  "tw_t": 25, "tw_h": 25, "tw_r": 20, "tw_s": 15, "tw_p": 15, "ttype": "All", "tsector": "All", "tentity": ""}
 
 THEME = """
 :root {
@@ -72,6 +73,7 @@ RUNTIME = """
       document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => f(el));
     },
     onData(fn) { fn(); },
+    setLink(name) { try { history.replaceState(null, '', '#' + name); } catch (e) {} },
     params() { return Object.assign({}, params); },
     setParams(v) { params = Object.assign({}, params, v); redraw(); },
     resetParams() { params = Object.assign({}, DEFAULTS); redraw(); },
@@ -92,8 +94,11 @@ def main():
     d3_path = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "d3.min.js"
     d3 = d3_path.read_text(encoding="utf-8")
     page = (HERE / "page.html").read_text(encoding="utf-8")
-    impacts = (HERE / "impacts.js").read_text(encoding="utf-8")
-    page = page.replace('<script src="impacts.js"></script>', f"<script>{impacts}</script>")
+    for js in ["registry.js", "releases.js", "impacts.js", "trust.js", "docs.js", "shell.js"]:
+        code = (HERE / js).read_text(encoding="utf-8")
+        page = page.replace(f'<script src="{js}"></script>', f"<script>{code}</script>")
+    css = (HERE / "styles.css").read_text(encoding="utf-8")
+    page = page.replace('<link rel="stylesheet" href="styles.css">', f"<style>{css}</style>")
     data = {name: read_rows(name) for name in DATASETS}
     data_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     html = (
@@ -105,6 +110,7 @@ def main():
         "</head>\n<body>\n"
         f"<script type=\"application/json\" id=\"pd-data\">{data_json}</script>\n"
         f"<script type=\"application/json\" id=\"pd-params\">{json.dumps(PARAM_DEFAULTS)}</script>\n"
+        "<script>window.PD_OFFLINE = true;</script>\n"
         f"<script>{RUNTIME}</script>\n"
         f"<div class=\"pd-shell\">\n{page}\n</div>\n"
         "</body>\n</html>\n"
