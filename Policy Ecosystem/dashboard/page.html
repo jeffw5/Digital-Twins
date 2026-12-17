@@ -316,6 +316,44 @@
   <div class="pd-page" id="page-doc" hidden aria-label="Document viewer">
     <div data-draw="doc-viewer"></div>
   </div>
+  <div class="pd-page" id="page-vmodel" hidden aria-labelledby="vmodel-h">
+    <header class="pd-page-h">
+      <div class="pd-eyebrow">02 · Architecture</div>
+      <h1 id="vmodel-h">Law lifecycle (V-model)</h1>
+      <p class="pd-lede">The systems engineering V-model from ISO/IEC 15288 and the INCOSE SE Handbook, applied to a law. Down the left, the problem is defined and the law is designed; at the bottom it is enacted; up the right, it is verified against its requirements and validated against its purpose. Each artifact below is traced to evidence from the renters pilot.</p>
+    </header>
+    <section class="pd-tiles4" id="vm-tiles" aria-label="Artifact status">
+      <div class="pd-tile4"><h3>Lifecycle artifacts</h3><span class="big" data-draw="vm-total" data-source="vm_summary" data-field="total" data-where="view=all">—</span></div>
+      <div class="pd-tile4"><h3>Built</h3><span class="big" data-draw="vm-built" data-source="vm_summary" data-field="built" data-where="view=all">—</span></div>
+      <div class="pd-tile4"><h3>Partial or prototype</h3><span class="big" data-draw="vm-prog" data-source="vm_summary" data-field="in_progress" data-where="view=all">—</span></div>
+      <div class="pd-tile4"><h3>Not started</h3><span class="big" data-draw="vm-not" data-source="vm_summary" data-field="not_started" data-where="view=all">—</span></div>
+    </section>
+    <section class="pd-card" id="vm-v" data-embeddable>
+      <h2>The V for a law</h2>
+      <p class="pd-sub">Each stage on the left is checked by its partner on the right. The bar shows how much of each stage the renters pilot has built (green), started (amber) or not begun (grey). Click a stage to list its artifacts.</p>
+      <div class="imp-scroll"><div class="imp-chart" data-draw="vm-diagram" data-source="vm_stages" style="min-height:450px"></div></div>
+    </section>
+    <section class="pd-card" id="vm-selaw" data-embeddable>
+      <h2>Coverage of the SELAW law design manual topics</h2>
+      <p class="pd-sub">The topics the INCOSE Systems Engineering and Lawmaking working group plans for its law design manual, and how many artifacts here serve each.</p>
+      <div class="pd-legend"><span><i style="background: var(--color-ok)"></i>Built</span><span><i style="background: var(--color-warn)"></i>Partial or prototype</span><span><i style="background: var(--cds-chart-muted)"></i>Not started</span></div>
+      <div class="imp-chart" data-draw="vm-topics" data-source="vm_topics" style="min-height:240px"></div>
+    </section>
+    <section class="pd-card" id="vm-map" data-embeddable>
+      <h2>Artifact map</h2>
+      <p class="pd-sub">Lawmaking artifacts by phase, with their systems engineering analog, ISO/IEC 15288 process, SELAW topic, the evidence in this dashboard and the next step. Gates close each phase.</p>
+      <div class="imp-focusbar" data-draw="vm-filter"></div>
+      <div class="pd-twrap">
+        <table class="vm-table" data-source="vmodel" data-row-key="id" aria-label="Law lifecycle artifacts">
+          <thead><tr>
+            <th data-field="id">ID</th><th data-field="policy_artifact">Artifact</th><th data-field="iso_process">ISO/IEC 15288 process</th>
+            <th data-field="selaw_topic">SELAW topic</th><th data-field="evidence">Evidence here</th><th data-field="status">Status</th><th data-field="next_step">Next step</th>
+          </tr></thead>
+          <tbody data-draw="vm-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
   <div class="pd-page" id="page-releases" hidden aria-labelledby="releases-h">
     <header class="pd-page-h">
       <div class="pd-eyebrow">03 · Reference</div>
@@ -559,6 +597,7 @@ dash.calc('needs_outside_rule', { inputs: ['ucas'], title: 'Unsafe actions needi
 <script src="impacts.js"></script>
 <script src="trust.js"></script>
 <script src="docs.js"></script>
+<script src="vmodel.js"></script>
 <script src="shell.js"></script>
 <script>
 // Overview figures and architecture links.

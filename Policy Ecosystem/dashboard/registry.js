@@ -1,7 +1,7 @@
 /* SEPA Policy Dashboard: page registry (shared by the sidebar and the overview page).
    Bump `version` here to match the newest entry in releases.js for every release. */
 window.SEPA_REGISTRY = {
-  version: '1.3.0',
+  version: '1.4.0',
   name: 'SEPA Policy Dashboard',
   scope: 'Renters pilot · Policy Ecosystem',
   groups: [
@@ -14,10 +14,11 @@ window.SEPA_REGISTRY = {
       { id: 'stack', code: 'PS', title: 'Policy stack', desc: 'The 29 laws, rules and decrees in force today and what SEPA does with each.' },
       { id: 'impacts', code: 'IM', title: 'Impact explorer', desc: 'Direct and indirect effects of each SEPA rule across people, planet, power, economy and governance.' },
       { id: 'society', code: 'DS', title: 'Dimensions of society', desc: 'Scorecard of societal dimensions and baseline renter indicators.' },
-      { id: 'trust', code: 'TM', title: 'Trust measure', desc: 'Trust in individuals and institutions, weighted by the power they hold.', isNew: true },
+      { id: 'trust', code: 'TM', title: 'Trust measure', desc: 'Trust in individuals and institutions, weighted by the power they hold.' },
     ] },
     { label: 'Architecture', pages: [
       { id: 'architecture', code: 'AR', title: 'Build status', desc: 'Status of the eight architecture viewpoints for the renters pilot.' },
+      { id: 'vmodel', code: 'VM', title: 'Law lifecycle (V-model)', desc: 'The ISO/IEC 15288 V-model applied to designing, enacting and validating a law, with every artifact traced to evidence.', isNew: true },
     ] },
     { label: 'Reference', pages: [
       { id: 'releases', code: 'RN', title: 'Release notes', desc: 'What changed in each release of this dashboard.' },

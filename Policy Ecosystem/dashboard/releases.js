@@ -2,6 +2,18 @@
    Add a new entry at the top for every release and bump `version` in registry.js to match. */
 window.SEPA_RELEASES = [
   {
+    version: '1.4.0', date: '2026-12-17', title: 'Law lifecycle (V-model)',
+    groups: [
+      { kind: 'new', items: [
+        'Law lifecycle page: the systems engineering V-model (ISO/IEC 15288, INCOSE SE Handbook) adapted to lawmaking, from problem definition and purpose through requirements, policy architecture and legal design, to verification, validation, operation and scheduled review.',
+        'Artifact map of 36 lawmaking artifacts, each with its SE analog, ISO/IEC 15288 process, the SELAW law design manual topic it serves, the evidence in this dashboard and its status.',
+        'Decision gates for laws modelled on acquisition milestones: problem accepted, design commitment, drafting review, enactment decision and scheduled review.',
+        'Coverage of the SELAW manual topics, showing where the renters pilot is strong (problem definition, review of existing laws) and where it is not yet started (sanctions, drafter credentials, follow-up validation plan).',
+      ] },
+    ],
+    links: [ { label: 'Policy engineering reference architecture', ref: 'PA' } ],
+  },
+  {
     version: '1.3.0', date: '2026-12-14', title: 'Documents open inside the dashboard',
     groups: [
       { kind: 'new', items: [

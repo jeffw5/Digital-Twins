@@ -15,9 +15,9 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DATASETS = ["headline", "scenarios", "coverage", "ucas", "baseline", "dimensions", "architecture", "impact_nodes", "impact_edges", "trust_entities", "trust_history"]
+DATASETS = ["headline", "scenarios", "coverage", "ucas", "baseline", "dimensions", "architecture", "impact_nodes", "impact_edges", "trust_entities", "trust_history", "vmodel"]
 PARAM_DEFAULTS = {"a1": 100, "a2": 100, "a3": 100, "sof": 100, "knock": 100, "start": 1, "focus": "All", "node": "",
-                  "tw_t": 25, "tw_h": 25, "tw_r": 20, "tw_s": 15, "tw_p": 15, "ttype": "All", "tsector": "All", "tentity": ""}
+                  "tw_t": 25, "tw_h": 25, "tw_r": 20, "tw_s": 15, "tw_p": 15, "ttype": "All", "tsector": "All", "tentity": "", "vstage": ""}
 
 THEME = """
 :root {
@@ -94,7 +94,7 @@ def main():
     d3_path = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "d3.min.js"
     d3 = d3_path.read_text(encoding="utf-8")
     page = (HERE / "page.html").read_text(encoding="utf-8")
-    for js in ["registry.js", "releases.js", "impacts.js", "trust.js", "docs.js", "shell.js"]:
+    for js in ["registry.js", "releases.js", "impacts.js", "trust.js", "docs.js", "vmodel.js", "shell.js"]:
         code = (HERE / js).read_text(encoding="utf-8")
         page = page.replace(f'<script src="{js}"></script>', f"<script>{code}</script>")
     css = (HERE / "styles.css").read_text(encoding="utf-8")

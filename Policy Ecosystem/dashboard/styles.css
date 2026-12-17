@@ -151,6 +151,14 @@
 .pd-prof-trend svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
 .pd-guard { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); border-left: 3px solid var(--color-warn); padding: 6px 12px; background: var(--color-panel); border-radius: 0 var(--cds-radius) var(--cds-radius) 0; }
 .pd-guard ul { margin: 4px 0 0; padding-left: 18px; }
+.vm-table td { font-size: var(--cds-font-size-caption); }
+.vm-table .vm-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--color-fg-muted); white-space: nowrap; }
+.vm-table .vm-name { font-weight: 600; color: var(--color-fg); }
+.vm-table .vm-se { font-size: 11px; color: var(--dash-color-1, currentColor); }
+.vm-table .vm-desc { font-size: 11px; color: var(--color-fg-muted); margin-top: 2px; }
+.vm-table tr.vm-phase-row td { background: var(--color-bg); font-weight: 700; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--dash-color-1, currentColor); }
+.vm-table tr.vm-gate-row td { border-top: 1.5px dashed var(--color-border-line); color: var(--color-fg-muted); font-style: italic; }
+.vm-table tr.vm-gate-row b { font-style: normal; color: var(--color-fg); }
 /* document viewer */
 .pd-doc-head h1 { margin: 0; }
 .pd-doc-head .pd-toc { margin-top: var(--cds-gap-md); }
