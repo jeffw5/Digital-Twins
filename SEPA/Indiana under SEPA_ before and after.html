@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indiana under SEPA: before and after</title>
+<meta name="claude:search" content="An interactive scenario simulator showing how a four-part anti-exploitation legal core could change Indiana outcomes such as hospital prices, payday lending, evictions and coal power. Users adjust sliders for each provision, enforcement and capture risk and compare before-and-after trajectories. It includes a layered causal graph, causal path analysis and an editable property graph with JSON and RDF Turtle export.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+:root{--bg:#fbfaf7;--panel:#ffffff;--fg:#1f1e1b;--muted:#6b675f;--line:#e4e0d8;--accent:#2f6f8f;--before:#b5543c;--after:#2e7d5b;--warn:#b7791f;--prov:#2f6f8f;--mech:#b5543c;--out:#6b4fa0;--enab:#8a7a2a;--chip:#f1eee7}
+@media (prefers-color-scheme:dark){:root{--bg:#171614;--panel:#201f1c;--fg:#ece9e2;--muted:#a19c92;--line:#3a3833;--accent:#6fb1d1;--before:#e08a72;--after:#6cc49a;--warn:#e0b25b;--prov:#6fb1d1;--mech:#e08a72;--out:#b49be0;--enab:#d1c06f;--chip:#2a2925}}
+:root[data-theme=dark]{--bg:#171614;--panel:#201f1c;--fg:#ece9e2;--muted:#a19c92;--line:#3a3833;--accent:#6fb1d1;--before:#e08a72;--after:#6cc49a;--warn:#e0b25b;--prov:#6fb1d1;--mech:#e08a72;--out:#b49be0;--enab:#d1c06f;--chip:#2a2925;color-scheme:dark}
+:root[data-theme=light]{--bg:#fbfaf7;--panel:#ffffff;--fg:#1f1e1b;--muted:#6b675f;--line:#e4e0d8;--accent:#2f6f8f;--before:#b5543c;--after:#2e7d5b;--warn:#b7791f;--prov:#2f6f8f;--mech:#b5543c;--out:#6b4fa0;--enab:#8a7a2a;--chip:#f1eee7;color-scheme:light}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:20px 24px 8px}
+h1{font:400 26px/1.2 Georgia,"Times New Roman",serif;margin:0 0 6px}
+h2{font-size:16px;margin:0 0 8px}
+h3{font-size:14px;margin:0 0 6px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.lede{max-width:80ch;margin:0 0 6px}
+.warnbox{border-left:3px solid var(--warn);padding:6px 10px;background:var(--chip);border-radius:4px;max-width:90ch;font-size:13px}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:16px;padding:12px 24px 40px}
+@media (max-width:900px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+aside.panel{align-self:start;position:sticky;top:10px}
+@media (max-width:900px){aside.panel{position:static}}
+.ctl{margin:10px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:13px;gap:8px}
+.ctl label b{font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%}
+.ctl .help{font-size:11.5px;color:var(--muted);line-height:1.35}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--chip);color:var(--fg);border-radius:6px;padding:5px 9px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true],button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select,textarea,input[type=number]{font:inherit;font-size:13px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+textarea{width:100%;min-height:180px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi .v{font:400 26px/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:var(--chip);position:sticky;top:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sel td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+tbody tr{cursor:pointer}
+.tablewrap{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:8px}
+.bar{height:8px;border-radius:4px;background:var(--after)}
+.barbg{background:var(--chip);border-radius:4px;width:100%;min-width:60px}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;overflow:visible}
+.axis text{fill:var(--muted);font-size:11px}
+.axis path,.axis line{stroke:var(--line)}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.15);border-radius:6px;padding:6px 8px;font-size:12px;max-width:280px;z-index:5}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:6px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#graph{height:640px;border:1px solid var(--line);border-radius:10px;background:var(--panel);position:relative;overflow:hidden}
+#graph svg{width:100%;height:100%}
+.inspector{font-size:13px}
+.inspector ul{margin:4px 0 8px;padding-left:18px}
+.pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;border:1px solid var(--line);margin-right:4px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+details summary{cursor:pointer;font-weight:600}
+.hidden{display:none}
+.note{font-size:12px;color:var(--muted);margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Indiana under SEPA: before and after</h1>
+  <p class="lede">A scenario model of how the four parts of the S.E.P.A. core could reverse the extraction mechanisms found in Indiana's 1920–2026 assessment. All mechanisms, provisions and outcomes are stored in one in-memory causal graph that you can explore, edit and export for further analysis.</p>
+  <p class="warnbox"><b>This is a scenario model, not a forecast.</b> The "Before" values and comparison benchmarks are published figures (sources in each tooltip and in Graph data). How strongly each provision weakens each mechanism, and how much of each outcome a mechanism drives, are analyst assumptions for exploring scenarios. Every one of them can be edited.</p>
+</header>
+
+<div class="layout">
+<aside class="panel" aria-label="Scenario controls">
+  <h2>Scenario</h2>
+  <div class="presets" id="presets">
+    <button data-preset="current">Current law</button>
+    <button data-preset="transparency">Transparency only</button>
+    <button data-preset="full">Full SEPA core</button>
+    <button data-preset="weak">SEPA, weak enforcement</button>
+  </div>
+  <div class="ctl"><label for="s-P1">Art. 1 · No exploitation <b id="v-P1"></b></label><input type="range" id="s-P1" min="0" max="100" step="5"><div class="help">Strict liability for extracting value through a power asymmetry that causes measurable harm.</div></div>
+  <div class="ctl"><label for="s-P2">Art. 2 · Power transparency <b id="v-P2"></b></label><input type="range" id="s-P2" min="0" max="100" step="5"><div class="help">Actors above a power threshold publish money flows, ownership, lobbying and decisions.</div></div>
+  <div class="ctl"><label for="s-P3">Art. 3 · Repair comes first <b id="v-P3"></b></label><input type="range" id="s-P3" min="0" max="100" step="5"><div class="help">Whoever causes harm restores people and natural systems, with long-term harm counted in full.</div></div>
+  <div class="ctl"><label for="s-P4">Substance over form <b id="v-P4"></b></label><input type="range" id="s-P4" min="0" max="100" step="5"><div class="help">Any arrangement whose main effect is to avoid Article 1 counts as the exploitation itself.</div></div>
+  <hr style="border:0;border-top:1px solid var(--line)">
+  <div class="ctl"><label for="s-enf">Enforcement capacity (EHI, Addendum H) <b id="v-enf"></b></label><input type="range" id="s-enf" min="0" max="100" step="5"><div class="help">Measurement, staffing and courts that make the articles bite.</div></div>
+  <div class="ctl"><label for="s-cap">Capture and evasion risk <b id="v-cap"></b></label><input type="range" id="s-cap" min="0" max="60" step="5"><div class="help">The share of enforcement lost to regulatory capture and restructuring.</div></div>
+  <div class="ctl"><label for="s-start">Enacted in <b id="v-start"></b></label><input type="range" id="s-start" min="2027" max="2036" step="1"></div>
+  <div class="ctl"><label for="s-year">Show results for <b id="v-year"></b></label><input type="range" id="s-year" min="2027" max="2046" step="1"></div>
+  <p class="note">Your settings and edits are saved in this browser when it allows storage.</p>
+</aside>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="beforeafter" aria-selected="true" class="on">Before and after</button>
+    <button role="tab" data-tab="graphview">Causal graph</button>
+    <button role="tab" data-tab="analysis">Causal analysis</button>
+    <button role="tab" data-tab="data">Graph data</button>
+  </div>
+
+  <!-- BEFORE / AFTER -->
+  <section id="tab-beforeafter">
+    <div class="kpis">
+      <div class="kpi"><div class="muted small">Average gap closed</div><div class="v" id="k-gap">—</div><div class="small muted" id="k-gap-sub"></div></div>
+      <div class="kpi"><div class="muted small">Mechanisms cut by half or more</div><div class="v" id="k-mech">—</div><div class="small muted">out of <span id="k-mech-n"></span> extraction mechanisms</div></div>
+      <div class="kpi"><div class="muted small">Effective enforcement</div><div class="v" id="k-enf">—</div><div class="small muted">capacity × (1 − capture)</div></div>
+      <div class="kpi"><div class="muted small">Outcomes mostly outside SEPA's reach</div><div class="v" id="k-unc">—</div><div class="small muted">more than half of the gap comes from other causes</div></div>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <h2>Outcomes: current trajectory vs SEPA</h2>
+        <p class="small muted">"Before" is the latest published value, held flat as the no-change path. Benchmark is the comparison we aim to close the gap to. Click a row to chart it.</p>
+        <div class="tablewrap"><table id="score"><thead><tr><th>Outcome</th><th class="n">Before</th><th class="n">Benchmark</th><th class="n">SEPA, <span class="yr"></span></th><th>Gap closed</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="panel">
+        <h2 id="traj-title">Trajectory</h2>
+        <p class="small muted" id="traj-sub"></p>
+        <div class="chart" id="traj"></div>
+        <div class="legend"><span><i class="sw" style="background:var(--muted)"></i>Published history</span><span><i class="sw" style="background:var(--before)"></i>Before: no change</span><span><i class="sw" style="background:var(--after)"></i>After: SEPA scenario</span><span><i class="sw" style="background:var(--accent);border-radius:2px"></i>Benchmark</span></div>
+        <h3 style="margin-top:14px">Extraction mechanisms, before and after</h3>
+        <div class="chart" id="mechbars"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRAPH VIEW -->
+  <section id="tab-graphview" class="hidden">
+    <div class="row" style="margin-bottom:8px">
+      <span class="small muted">Show</span>
+      <button id="g-before">Before</button><button id="g-after" class="on">After</button>
+      <span class="small muted" style="margin-left:10px">Sector</span>
+      <select id="g-sector" aria-label="Sector filter"></select>
+      <button id="g-reset">Clear selection</button>
+    </div>
+    <div class="grid2" style="grid-template-columns:minmax(0,2.2fr) minmax(240px,1fr)">
+      <div id="graph"><div class="tip" hidden></div></div>
+      <div class="panel inspector" id="inspector"><h3>Select a node</h3><p class="muted">Click a provision, mechanism or outcome to see its evidence and its causes and effects, and to highlight every causal path through it.</p></div>
+    </div>
+    <div class="legend"><span><i class="sw" style="background:var(--prov)"></i>SEPA provision</span><span><i class="sw" style="background:var(--enab)"></i>Enforcement enabler</span><span><i class="sw" style="background:var(--mech)"></i>Extraction mechanism (size and color show how active it is)</span><span><i class="sw" style="background:var(--out)"></i>Outcome</span><span>Blue edge: mitigates · Red: drives · Dashed: enables</span></div>
+  </section>
+
+  <!-- ANALYSIS -->
+  <section id="tab-analysis" class="hidden">
+    <div class="row" style="margin-bottom:10px"><span class="small muted">Outcome</span><select id="a-outcome" aria-label="Outcome to analyze"></select></div>
+    <div class="grid2">
+      <div class="panel"><h2>Where the gap closes</h2><p class="small muted">The share of the gap to the benchmark closed by each mechanism's reduction, plus the share no SEPA provision reaches.</p><div class="chart" id="a-mech"></div></div>
+      <div class="panel"><h2>Which provision matters</h2><p class="small muted">How much of the gap is lost if each provision is removed while the others stay as set. Provisions overlap, so these losses don't add up to the total.</p><div class="chart" id="a-prov"></div></div>
+      <div class="panel"><h2>Sensitivity to enforcement</h2><p class="small muted">The gap closed at different enforcement levels, with your provision settings and capture risk.</p><div class="chart" id="a-sens"></div></div>
+      <div class="panel"><h2>Causal paths</h2><p class="small muted">Every path from a SEPA provision to this outcome, ranked by the strength it carries under your current settings.</p><div id="a-paths" class="small"></div></div>
+    </div>
+  </section>
+
+  <!-- DATA -->
+  <section id="tab-data" class="hidden">
+    <div class="grid2">
+      <div class="panel">
+        <h2>Virtual graph</h2>
+        <p class="small muted">An in-memory property graph. Nodes carry type, sector, values and sources; edges carry a relation, weight, confidence and basis. In the browser console you can query it with <code>SEPAGraph</code>, for example <code>SEPAGraph.in('O_price')</code> or <code>SEPAGraph.paths('P2','O_price')</code>.</p>
+        <div id="d-stats" class="small"></div>
+        <h3 style="margin-top:12px">Edit edge weights</h3>
+        <div class="row" style="margin-bottom:6px"><span class="small muted">Relation</span><select id="d-rel" aria-label="Relation filter"></select><button id="d-resetw">Reset to defaults</button></div>
+        <div class="tablewrap" style="max-height:420px"><table id="d-edges"><thead><tr><th>From</th><th>Relation</th><th>To</th><th class="n">Weight</th><th>Basis</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="panel">
+        <h2>Export and import</h2>
+        <div class="row"><button id="d-json" class="on">JSON</button><button id="d-ttl">Turtle (RDF)</button><button id="d-copy">Copy</button><span class="small muted" id="d-copied"></span></div>
+        <textarea id="d-out" readonly aria-label="Graph export"></textarea>
+        <h3 style="margin-top:12px">Import a graph</h3>
+        <p class="small muted">Paste JSON in the same shape as the export to replace the graph. Nodes need id, type and label; edges need source, target, rel and w.</p>
+        <textarea id="d-in" style="min-height:110px" aria-label="Graph JSON to import"></textarea>
+        <div class="row"><button id="d-import">Load graph</button><span class="small" id="d-msg"></span></div>
+      </div>
+    </div>
+    <details style="margin-top:14px" class="panel"><summary>How the model works</summary>
+      <p class="small"><b>Mechanism activation.</b> Each extraction mechanism starts with an activation from 0 to 1, judged from the Indiana evidence. Each provision p weakens mechanism m by its strength s<sub>p</sub> × efficacy e<sub>pm</sub> × effective enforcement E, where E = capacity × (1 − capture). Provisions combine as independent hazards: remaining = Π(1 − s·e·E). Opaque concentrated power is itself a mechanism that <i>enables</i> others, so cutting it (mostly through Article 2) also weakens the mechanisms it feeds.</p>
+      <p class="small"><b>Outcomes.</b> Each outcome's gap to its benchmark is split among the mechanisms that drive it (the "drives" weights). Whatever is left over comes from causes SEPA doesn't touch, such as opioids, national trade or weather. Gap closed = Σ drive weight × mechanism reduction. Effects begin after a lag and approach their full size gradually: 1 − e<sup>−(t − start − lag)/τ</sup>.</p>
+      <p class="small"><b>Limits.</b> The model is linear and has no feedback loops. It assumes the provisions are enforced as written. Benchmarks are comparisons, not guaranteed targets. Contested policy areas with no clear SEPA mechanism, such as school vouchers, are left out. Use the graph as a scaffold for a full causal model: replace the assumed weights with estimates from difference-in-differences studies, comparisons with other states or synthetic controls.</p>
+    </details>
+  </section>
+</main>
+</div>
+
+<script>
+/* ============================================================
+   1. VIRTUAL GRAPH STORE
+   ============================================================ */
+class VGraph {
+  constructor(){ this.nodes = new Map(); this.edges = []; }
+  addNode(n){ this.nodes.set(n.id, Object.assign({props:{}}, n)); return this; }
+  addEdge(e){ this.edges.push(Object.assign({conf:'assumed', basis:''}, e)); return this; }
+  node(id){ return this.nodes.get(id); }
+  byType(t){ return [...this.nodes.values()].filter(n => n.type === t); }
+  out(id, rel){ return this.edges.filter(e => e.source === id && (!rel || e.rel === rel)); }
+  in(id, rel){ return this.edges.filter(e => e.target === id && (!rel || e.rel === rel)); }
+  paths(from, to, maxDepth = 5){
+    const res = [];
+    const walk = (cur, path, seen) => {
+      if (path.length > maxDepth) return;
+      if (cur === to && path.length) { res.push(path.slice()); return; }
+      for (const e of this.out(cur)) { if (seen.has(e.target)) continue; seen.add(e.target); path.push(e); walk(e.target, path, seen); path.pop(); seen.delete(e.target); }
+    };
+    walk(from, [], new Set([from]));
+    return res;
+  }
+  toJSON(){ return {meta:{name:'Indiana × SEPA causal graph', version:'0.1.0', created:'2026-12-20'}, nodes:[...this.nodes.values()], edges:this.edges}; }
+  static fromJSON(o){
+    const g = new VGraph();
+    if (!o || !Array.isArray(o.nodes) || !Array.isArray(o.edges)) throw new Error('Expected {nodes:[...], edges:[...]}');
+    o.nodes.forEach(n => { if (!n.id || !n.type || !n.label) throw new Error('Node missing id, type or label'); g.addNode(n); });
+    o.edges.forEach(e => { if (!g.node(e.source) || !g.node(e.target)) throw new Error('Edge refers to unknown node: ' + e.source + ' → ' + e.target); if (typeof e.w !== 'number') throw new Error('Edge weight w must be a number'); g.addEdge(e); });
+    return g;
+  }
+  toTurtle(){
+    const esc = s => String(s ?? '').replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,' ');
+    const L = ['@prefix ex: <http://example.org/sepa-in/id/> .','@prefix sepa: <http://example.org/sepa-in/ont#> .','@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .','@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .',''];
+    for (const n of this.nodes.values()) {
+      const p = [`ex:${n.id} a sepa:${n.type}`, `rdfs:label "${esc(n.label)}"`];
+      if (n.sector) p.push(`sepa:sector "${esc(n.sector)}"`);
+      if (n.base != null) p.push(`sepa:baseValue "${n.base}"^^xsd:decimal`);
+      if (n.bench != null) p.push(`sepa:benchmark "${n.bench}"^^xsd:decimal`);
+      if (n.unit) p.push(`sepa:unit "${esc(n.unit)}"`);
+      if (n.source) p.push(`sepa:source "${esc(n.source)}"`);
+      L.push(p.join(' ;\n  ') + ' .');
+    }
+    L.push('');
+    this.edges.forEach((e, i) => {
+      L.push(`ex:${e.source} sepa:${e.rel.toLowerCase()} ex:${e.target} .`);
+      L.push(`ex:link${i} a sepa:CausalLink ;\n  sepa:from ex:${e.source} ;\n  sepa:to ex:${e.target} ;\n  sepa:relation "${e.rel}" ;\n  sepa:weight "${e.w}"^^xsd:decimal ;\n  sepa:confidence "${esc(e.conf)}" ;\n  sepa:basis "${esc(e.basis)}" .`);
+    });
+    return L.join('\n');
+  }
+}
+
+/* ============================================================
+   2. SEED DATA  (values: published; weights: assumptions)
+   ============================================================ */
+function seedGraph(){
+  const g = new VGraph();
+  // SEPA provisions
+  [['P1','Art. 1 · No exploitation','Strict liability for extracting value through a power asymmetry that causes measurable harm, now or later.'],
+   ['P2','Art. 2 · Power transparency','Actors above a power threshold publish money flows, ownership, lobbying, trades and decisions (sousveillance).'],
+   ['P3','Art. 3 · Repair comes first','Whoever causes harm restores people and natural systems; long-term and intergenerational harm counts in full.'],
+   ['P4','Substance over form','Any arrangement whose main effect is to avoid Article 1 is treated as the exploitation itself.']
+  ].forEach(([id,label,desc]) => g.addNode({id,type:'Provision',label,desc,sector:'SEPA core'}));
+  g.addNode({id:'E1',type:'Enabler',label:'EHI measurement & enforcement',desc:'Exploitation Harm Index, monitoring and adjudication (Addendum H). Set by the enforcement and capture controls.',sector:'SEPA core'});
+
+  // Mechanisms: base = activation today (0–1), analyst judgment from evidence
+  const M = [
+   ['M_hosp','Hospital consolidation & monopoly pricing','Healthcare',.85,'Private prices ~297% of Medicare; state COPA approved a ≈74% Vigo County merger over FTC and AG objections.','RAND 5.0; FTC; Healthcare Dive'],
+   ['M_nh','Nursing-home Medicaid diversion','Healthcare',.80,'County hospitals hold nearly all nursing-home licenses; ~$2.6B diverted 2018–23; a disclosure bill was killed.','IndyStar via Skilled Nursing News; HHS OIG'],
+   ['M_payday','Triple-digit lending carve-out','Finance',.90,'Payday lenders exempt from 72% loan-shark cap since 2002; up to 391% APR; 60% re-borrow same day.','Indiana Institute for Working Families'],
+   ['M_bank','Bank consolidation & branch loss','Finance',.50,'Branches 2,093 (2009) → 1,562 (2022); 79 bank mergers and no new banks 2010–25.','FDIC via IBJ; Banksparency'],
+   ['M_labor','Weakened labor law','Labor',.75,'Right-to-work 2012; prevailing wage repealed 2015; union membership 8.3% (2025).','BLS; IN DOL'],
+   ['M_layoff','Closures & layoffs without obligation','Labor',.60,'580,000 layoffs & discharges in 2025 (+39.1%); Studebaker pension default precedent.','BLS JOLTS via USAFacts; PBGC'],
+   ['M_rent','Investor capture of homes & fast eviction','Housing',.70,'Investors own 48% of Marion County single-family rentals; 14.2 eviction filings per 100 renter households (2025).','Fair Housing Center; Eviction Lab'],
+   ['M_util','Ratepayer-funded overruns & coal lock-in','Energy',.70,'Edwardsport $1.99B → $3.5B with a 16% rate hike; coal still 42% of generation.','IURC; OUCC; EIA'],
+   ['M_dc','Data-center tax breaks & cost shifting','Technology',.80,'Sales-tax exemption since 2019; $825M in breaks counted; special power contracts kept secret.','Indiana Capital Chronicle; IBJ'],
+   ['M_priv','Privatization of public assets & services','Public sector',.50,'Toll Road leased 75 years (bankrupt 2014); IBM welfare contract breached.','FHWA; WFYI'],
+   ['M_ag','Farm consolidation & confined feeding','Food system',.70,'Farms 195,786 (1925) → 53,599 (2022); about 2,000 confined feeding operations.','USDA NASS; WFYI'],
+   ['M_toxic','Industrial toxic releases','Planet',.70,'~101M lbs TRI releases (2023); #1 in waterway discharges 2013–22.','EPA TRI; CEHN'],
+   ['M_childcare','Child-care market failure','Families',.70,'Infant center care ~14.4% of married-couple income (40th); 55.5% live in child-care deserts.','Child Care Aware via AHR; Purdue'],
+   ['M_exempt','Tax exemptions with low community return','Civil society',.60,'Nonprofit hospitals get $1.3B/yr in tax benefits; 66% have a fair-share deficit; religious-use property fully exempt above 51% use.','Lown Institute; IN DLGF'],
+   ['M_opacity','Opaque concentrated power','Governance',.80,'Secret utility deals, killed disclosure bills, hidden LLC ownership and confidential incentive terms.','IBJ; IndyStar; Fair Housing Center'],
+   ['M_food','Food-access concentration','Food system',.50,'Food insecurity 15.8% (2024), up from 13.9% (2022); deserts in low-income areas.','Feeding America']
+  ];
+  M.forEach(([id,label,sector,base,evidence,source]) => g.addNode({id,type:'Mechanism',label,sector,base,evidence,source}));
+
+  // Outcomes: base = latest published; bench = comparison; dir: -1 lower is better, +1 higher is better
+  const O = [
+   ['O_life','Life expectancy','Healthcare','years',75.6,'2019–21',77.3,'US average, same period',+1,5,15,'Purdue (CDC data)',[[2010,77.5],[2018,77.1],[2020,75.6]]],
+   ['O_imr','Infant mortality','Healthcare','per 1,000 births',6.3,'2024',5.5,'US rate',-1,3,8,'Indiana Dept. of Health',[[2015,7.3],[2017,7.3],[2019,6.5],[2021,6.7],[2022,7.2],[2023,6.6],[2024,6.3]]],
+   ['O_price','Hospital prices (private)','Healthcare','% of Medicare',297,'RAND 5.0',241,'25-state average, RAND 2.0',-1,1,3,'RAND',[[2020,304],[2022,292],[2024,297]]],
+   ['O_nh','Nursing-home Medicaid diverted','Healthcare','$M per year',520,'2018–23 avg',0,'none diverted',-1,0,2,'IndyStar ($2.6B over 5 years)',[]],
+   ['O_apr','Maximum payday-loan APR','Finance','%',391,'2025',36,'36% cap proposed in Indiana bills',-1,0,1,'Indiana Institute for Working Families',[]],
+   ['O_union','Union membership','Labor','% of workers',8.3,'2025',10.0,'US rate',+1,2,6,'BLS',[[2015,10.0],[2017,8.9],[2022,7.4],[2023,8.0],[2024,9.0],[2025,8.3]]],
+   ['O_layoffs','Layoffs & discharges','Labor','thousands per year',580,'2025',521.4,'Indiana 2001–19 average',-1,1,4,'BLS JOLTS via USAFacts',[[2024,417],[2025,580]]],
+   ['O_income','Median household income vs US','Labor','% of US',89.1,'2025',100,'US median',+1,3,10,'Census CPS via Axios ($77,960 vs $87,460)',[]],
+   ['O_evict','Eviction filing rate (Indianapolis)','Housing','per 100 renter households',14.2,'2025',7.9,'Average of Eviction Lab sites',-1,1,3,'Eviction Lab',[]],
+   ['O_food','Food insecurity','Food system','% of people',15.8,'2024',14.3,'US (47.9M people; derived)',-1,2,5,'Feeding America',[[2022,13.9],[2024,15.8]]],
+   ['O_coal','Coal share of electricity','Energy','% of generation',42,'2024',15,'US share, 2024',-1,2,8,'EIA',[[2014,85],[2024,42]]],
+   ['O_dc','Data-center tax breaks','Technology','$M per year',561,'2025 (Amazon alone)',0,'no special exemption',-1,0,2,'Indiana Capital Chronicle; IBJ',[]],
+   ['O_child','Infant care cost','Families','% of income',14.4,'2026 report',7,'HHS 7% affordability benchmark',-1,2,6,'Child Care Aware via AHR; HHS',[]],
+   ['O_toxic','Toxic releases','Planet','million lbs',101,'2023',79.8,'2014–23 national rate of decline applied',-1,1,5,'EPA TRI; CEHN',[]]
+  ];
+  O.forEach(([id,label,sector,unit,base,baseYear,bench,benchLabel,dir,lag,tau,source,hist]) => g.addNode({id,type:'Outcome',label,sector,unit,base,baseYear,bench,benchLabel,dir,lag,tau,source,hist}));
+
+  // Provision → mechanism (MITIGATES): efficacy assumptions
+  const mit = {
+    M_hosp:{P1:.5,P2:.3,P3:.1,P4:.4}, M_nh:{P1:.5,P2:.6,P3:.5,P4:.5}, M_payday:{P1:.8,P4:.3},
+    M_bank:{P1:.2,P2:.3}, M_labor:{P1:.4,P2:.2}, M_layoff:{P1:.3,P3:.5}, M_rent:{P1:.5,P2:.5,P4:.3},
+    M_util:{P1:.4,P2:.4,P3:.3}, M_dc:{P1:.3,P2:.6,P4:.4}, M_priv:{P1:.3,P2:.4,P3:.3},
+    M_ag:{P1:.3,P3:.4}, M_toxic:{P1:.5,P3:.5}, M_childcare:{P1:.2,P3:.2}, M_exempt:{P2:.5,P4:.5},
+    M_opacity:{P2:.8,P4:.3}, M_food:{P1:.3}
+  };
+  const why = {P1:'Strict liability removes the profit from the practice',P2:'Disclosure exposes the practice to markets, voters and courts',P3:'Repair duty makes the harm costly to the actor',P4:'Closes the structural workaround'};
+  for (const [m, ps] of Object.entries(mit)) for (const [p, w] of Object.entries(ps)) g.addEdge({source:p,target:m,rel:'MITIGATES',w,conf:'assumed',basis:why[p]});
+  ['P1','P2','P3','P4'].forEach(p => g.addEdge({source:'E1',target:p,rel:'ENFORCES',w:1,conf:'structural',basis:'Provisions bite only as far as they are measured and enforced'}));
+
+  // Mechanism → mechanism (ENABLES)
+  Object.entries({M_hosp:.3,M_nh:.4,M_dc:.4,M_util:.3,M_rent:.3,M_payday:.2,M_priv:.3,M_exempt:.3}).forEach(([m,w]) =>
+    g.addEdge({source:'M_opacity',target:m,rel:'ENABLES',w,conf:'assumed',basis:'Secrecy shields the practice from challenge'}));
+
+  // Mechanism → outcome (DRIVES): share of the gap explained (assumption; remainder = other causes)
+  const drv = {
+    O_life:{M_hosp:.10,M_nh:.05,M_food:.05,M_toxic:.05,M_labor:.05,M_payday:.03,M_rent:.05},
+    O_imr:{M_hosp:.10,M_childcare:.10,M_food:.10,M_rent:.10,M_toxic:.05},
+    O_price:{M_hosp:.65,M_exempt:.10},
+    O_nh:{M_nh:1.0},
+    O_apr:{M_payday:.95},
+    O_union:{M_labor:.60},
+    O_layoffs:{M_layoff:.50,M_labor:.10},
+    O_income:{M_labor:.30,M_layoff:.15,M_hosp:.10,M_payday:.05,M_bank:.05},
+    O_evict:{M_rent:.70,M_layoff:.05},
+    O_food:{M_food:.30,M_layoff:.10,M_labor:.10,M_payday:.05,M_rent:.10},
+    O_coal:{M_util:.60,M_dc:.20},
+    O_dc:{M_dc:.90},
+    O_child:{M_childcare:.50},
+    O_toxic:{M_toxic:.70,M_ag:.10}
+  };
+  for (const [o, ms] of Object.entries(drv)) for (const [m, w] of Object.entries(ms)) g.addEdge({source:m,target:o,rel:'DRIVES',w,conf:'assumed',basis:'Share of the gap to the benchmark this mechanism explains'});
+  return g;
+}
+
+/* ============================================================
+   3. STATE & PERSISTENCE
+   ============================================================ */
+const PRESETS = {
+  current:{P1:0,P2:0,P3:0,P4:0,enf:0,cap:0},
+  transparency:{P1:0,P2:100,P3:0,P4:0,enf:70,cap:20},
+  full:{P1:100,P2:100,P3:100,P4:100,enf:80,cap:15},
+  weak:{P1:100,P2:100,P3:100,P4:100,enf:35,cap:45}
+};
+const store = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
+let G = (() => { const saved = store.get('sepa-in-graph'); if (saved) { try { return VGraph.fromJSON(saved); } catch(e){} } return seedGraph(); })();
+window.SEPAGraph = G;
+const S = Object.assign({P1:100,P2:100,P3:100,P4:100,enf:80,cap:15,start:2028,year:2036,sel:'O_price',graphMode:'after',sector:'',focus:null,rel:'',exp:'json'}, store.get('sepa-in-state') || {});
+const save = () => { store.set('sepa-in-state', {P1:S.P1,P2:S.P2,P3:S.P3,P4:S.P4,enf:S.enf,cap:S.cap,start:S.start,year:S.year,sel:S.sel}); };
+const saveGraph = () => store.set('sepa-in-graph', G.toJSON());
+
+/* ============================================================
+   4. CAUSAL MODEL
+   ============================================================ */
+function run(over = {}){
+  const s = Object.assign({}, S, over);
+  const E = (s.enf/100) * (1 - s.cap/100);
+  const act = {}, red = {};
+  for (const m of G.byType('Mechanism')) {
+    let rem = 1;
+    for (const e of G.in(m.id, 'MITIGATES')) rem *= 1 - (s[e.source] ?? 0)/100 * e.w * E;
+    act[m.id] = m.base * rem;
+  }
+  for (const en of G.edges.filter(e => e.rel === 'ENABLES')) {
+    const src = G.node(en.source); const r = 1 - act[src.id]/src.base;
+    act[en.target] *= 1 - en.w * r;
+  }
+  for (const m of G.byType('Mechanism')) red[m.id] = m.base ? 1 - act[m.id]/m.base : 0;
+  const out = {};
+  for (const o of G.byType('Outcome')) {
+    const drivers = G.in(o.id, 'DRIVES');
+    const covered = Math.min(1, d3.sum(drivers, e => e.w));
+    const parts = drivers.map(e => ({m:e.source, share:e.w, red:red[e.source], c:e.w*red[e.source]}));
+    const closure = Math.min(1, d3.sum(parts, p => p.c));
+    out[o.id] = {closure, covered, parts};
+  }
+  return {E, act, red, out};
+}
+const ramp = (o, t, start) => { const x = t - start - o.lag; return x <= 0 ? 0 : 1 - Math.exp(-x / Math.max(.5, o.tau)); };
+const valueAt = (o, R, t) => o.base - (o.base - o.bench) * R.out[o.id].closure * ramp(o, t, S.start);
+const fmt = (v, o) => { if (v == null || isNaN(v)) return '—'; const a = Math.abs(v); const d = a >= 100 ? 0 : a >= 10 ? 1 : 1; return d3.format(',.' + d + 'f')(v); };
+const unitShort = o => o.unit;
+
+/* ============================================================
+   5. CONTROLS
+   ============================================================ */
+const ctlIds = ['P1','P2','P3','P4','enf','cap','start','year'];
+function syncControls(){
+  ctlIds.forEach(k => { const el = document.getElementById('s-' + k); el.value = S[k]; document.getElementById('v-' + k).textContent = (k === 'start' || k === 'year') ? S[k] : S[k] + '%'; });
+  document.getElementById('s-year').min = S.start;
+  if (S.year < S.start) S.year = S.start;
+  document.querySelectorAll('#presets button').forEach(b => { const p = PRESETS[b.dataset.preset]; b.setAttribute('aria-pressed', Object.keys(p).every(k => S[k] === p[k])); });
+}
+ctlIds.forEach(k => document.getElementById('s-' + k).addEventListener('input', e => { S[k] = +e.target.value; if (k === 'start' && S.year < S.start) S.year = S.start; renderAll(); }));
+document.querySelectorAll('#presets button').forEach(b => b.addEventListener('click', () => { Object.assign(S, PRESETS[b.dataset.preset]); renderAll(); }));
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tabs button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+  ['beforeafter','graphview','analysis','data'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== b.dataset.tab));
+  S.tab = b.dataset.tab; renderAll();
+}));
+
+/* ============================================================
+   6. BEFORE / AFTER VIEW
+   ============================================================ */
+function renderBeforeAfter(R){
+  const outs = G.byType('Outcome');
+  const closures = outs.map(o => R.out[o.id].closure * ramp(o, S.year, S.start));
+  document.getElementById('k-gap').textContent = d3.format('.0%')(d3.mean(closures));
+  document.getElementById('k-gap-sub').textContent = 'across ' + outs.length + ' outcomes by ' + S.year;
+  const mech = G.byType('Mechanism');
+  document.getElementById('k-mech').textContent = mech.filter(m => R.red[m.id] >= .5).length;
+  document.getElementById('k-mech-n').textContent = mech.length;
+  document.getElementById('k-enf').textContent = d3.format('.0%')(R.E);
+  document.getElementById('k-unc').textContent = outs.filter(o => R.out[o.id].covered < .5).length + ' of ' + outs.length;
+  document.querySelectorAll('.yr').forEach(e => e.textContent = S.year);
+
+  const tb = document.querySelector('#score tbody'); tb.replaceChildren();
+  outs.forEach((o, i) => {
+    const tr = tb.insertRow(); if (o.id === S.sel) tr.className = 'sel';
+    tr.tabIndex = 0;
+    const c0 = tr.insertCell(); c0.textContent = o.label; const sm = document.createElement('div'); sm.className = 'small muted'; sm.textContent = o.unit + ' · ' + o.sector; c0.appendChild(sm);
+    const c1 = tr.insertCell(); c1.className = 'n'; c1.textContent = fmt(o.base, o); c1.title = o.baseYear + ' · ' + o.source;
+    const c2 = tr.insertCell(); c2.className = 'n'; c2.textContent = fmt(o.bench, o); c2.title = o.benchLabel;
+    const c3 = tr.insertCell(); c3.className = 'n'; c3.textContent = fmt(valueAt(o, R, S.year), o);
+    const c4 = tr.insertCell(); const bg = document.createElement('div'); bg.className = 'barbg'; const b = document.createElement('div'); b.className = 'bar'; b.style.width = (closures[i]*100).toFixed(0) + '%'; bg.appendChild(b); c4.appendChild(bg);
+    const lab = document.createElement('div'); lab.className = 'small muted'; lab.textContent = d3.format('.0%')(closures[i]) + ' of gap · ' + d3.format('.0%')(R.out[o.id].covered) + ' reachable'; c4.appendChild(lab);
+    const pick = () => { S.sel = o.id; renderAll(); };
+    tr.addEventListener('click', pick); tr.addEventListener('keydown', e => { if (e.key === 'Enter') pick(); });
+  });
+  drawTrajectory(R);
+  drawMechBars(R);
+}
+
+function drawTrajectory(R){
+  const o = G.node(S.sel); const el = document.getElementById('traj'); el.replaceChildren();
+  document.getElementById('traj-title').textContent = o.label + ' (' + o.unit + ')';
+  document.getElementById('traj-sub').textContent = 'Before: ' + fmt(o.base,o) + ' (' + o.baseYear + ', ' + o.source + '). Benchmark: ' + fmt(o.bench,o) + ' (' + o.benchLabel + '). Effects start ' + o.lag + ' yr after enactment.';
+  const W = Math.max(300, el.clientWidth || 500), H = 240, m = {l:48,r:16,t:12,b:26};
+  const years = d3.range(2026, 2047);
+  const hist = (o.hist || []).map(([x,y]) => ({x,y}));
+  const after = years.map(t => ({x:t, y: valueAt(o, R, t)}));
+  const allY = [o.base, o.bench, ...hist.map(d=>d.y), ...after.map(d=>d.y)];
+  const x0 = hist.length ? Math.min(d3.min(hist,d=>d.x), 2026) : 2024;
+  const x = d3.scaleLinear().domain([x0, 2046]).range([m.l, W-m.r]);
+  const lo = d3.min(allY), hi = d3.max(allY), pad = (hi-lo)*.12 || 1;
+  const y = d3.scaleLinear().domain([Math.max(0, lo-pad), hi+pad]).nice().range([H-m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role','img')
+    .attr('aria-label', `${o.label}: ${fmt(o.base,o)} before; ${fmt(valueAt(o,R,2046),o)} by 2046 under the SEPA scenario; benchmark ${fmt(o.bench,o)}`);
+  svg.append('g').attr('class','axis').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).ticks(Math.min(8, W/70)).tickFormat(d3.format('d')));
+  svg.append('g').attr('class','axis').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('~s')));
+  svg.append('line').attr('x1',x(x0)).attr('x2',x(2046)).attr('y1',y(o.bench)).attr('y2',y(o.bench)).style('stroke','var(--accent)').attr('stroke-dasharray','4 3');
+  svg.append('line').attr('x1',x(S.start)).attr('x2',x(S.start)).attr('y1',m.t).attr('y2',H-m.b).style('stroke','var(--line)');
+  svg.append('text').attr('x',x(S.start)+4).attr('y',m.t+10).style('fill','var(--muted)').style('font-size','11px').text('SEPA enacted ' + S.start);
+  svg.append('line').attr('x1',x(2026)).attr('x2',x(2046)).attr('y1',y(o.base)).attr('y2',y(o.base)).style('stroke','var(--before)').attr('stroke-width',2);
+  svg.append('path').datum(after).attr('fill','none').style('stroke','var(--after)').attr('stroke-width',2.5).attr('d', d3.line().x(d=>x(d.x)).y(d=>y(d.y)));
+  if (hist.length > 1) svg.append('path').datum(hist).attr('fill','none').style('stroke','var(--muted)').attr('stroke-width',1.5).attr('d', d3.line().x(d=>x(d.x)).y(d=>y(d.y)));
+  svg.selectAll('.h').data(hist).join('circle').attr('cx',d=>x(d.x)).attr('cy',d=>y(d.y)).attr('r',3).style('fill','var(--muted)');
+  const yv = valueAt(o, R, S.year);
+  svg.append('circle').attr('cx',x(S.year)).attr('cy',y(yv)).attr('r',5).style('fill','var(--after)');
+  svg.append('text').attr('x',x(S.year)).attr('y',y(yv)-9).attr('text-anchor','middle').style('fill','var(--fg)').style('font-size','11px').style('font-weight','600').text(fmt(yv,o));
+  // tooltip
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.appendChild(tip);
+  svg.append('rect').attr('x',m.l).attr('y',m.t).attr('width',W-m.l-m.r).attr('height',H-m.t-m.b).style('fill','transparent')
+    .on('pointermove', ev => { const [px] = d3.pointer(ev); const t = Math.round(x.invert(px)); const h = hist.find(d => d.x === t);
+      tip.hidden = false; tip.textContent = t + ': ' + (h ? 'published ' + fmt(h.y,o) + ' · ' : '') + (t >= 2026 ? 'before ' + fmt(o.base,o) + ' · SEPA ' + fmt(valueAt(o,R,t),o) : '');
+      tip.style.left = Math.min(px + 8, W - 220) + 'px'; tip.style.top = '4px'; })
+    .on('pointerleave', () => tip.hidden = true);
+}
+
+function drawMechBars(R){
+  const el = document.getElementById('mechbars'); el.replaceChildren();
+  const ms = G.byType('Mechanism').slice().sort((a,b) => b.base - a.base);
+  const W = Math.max(300, el.clientWidth || 500), rowH = 20, H = ms.length*rowH + 24;
+  const svg = d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H).attr('role','img').attr('aria-label','Activation of each extraction mechanism before and after the SEPA scenario');
+  const labW = Math.min(230, W*.45);
+  const x = d3.scaleLinear().domain([0,1]).range([labW, W-40]);
+  ms.forEach((m,i) => {
+    const yy = i*rowH + 4;
+    svg.append('text').attr('x',labW-6).attr('y',yy+11).attr('text-anchor','end').style('fill','var(--fg)').style('font-size','11px').text((mx => m.label.length > mx ? m.label.slice(0,mx-1)+'…' : m.label)(Math.floor(labW/6.2))).append('title').text(m.label);
+    svg.append('rect').attr('x',x(0)).attr('y',yy+1).attr('width',x(m.base)-x(0)).attr('height',6).style('fill','var(--before)').attr('rx',2);
+    svg.append('rect').attr('x',x(0)).attr('y',yy+8).attr('width',Math.max(0,x(R.act[m.id])-x(0))).attr('height',6).style('fill','var(--after)').attr('rx',2);
+    svg.append('text').attr('x',x(Math.max(m.base,R.act[m.id]))+4).attr('y',yy+12).style('fill','var(--muted)').style('font-size','10.5px').text('−' + d3.format('.0%')(R.red[m.id]));
+  });
+  svg.append('g').attr('class','axis').attr('transform',`translate(0,${H-18})`).call(d3.axisBottom(x).ticks(4).tickFormat(d3.format('.0%')));
+}
+
+/* ============================================================
+   7. GRAPH VIEW (force layout, layered)
+   ============================================================ */
+const typeColor = {Provision:'var(--prov)',Enabler:'var(--enab)',Mechanism:'var(--mech)',Outcome:'var(--out)'};
+const layerX = {Enabler:.07,Provision:.25,Mechanism:.42,Outcome:.74};
+function renderGraph(R){
+  const host = document.getElementById('graph'); const tip = host.querySelector('.tip');
+  host.querySelectorAll('svg').forEach(s => s.remove());
+  const W = host.clientWidth || 800, H = host.clientHeight || 640;
+  const sectorOk = n => !S.sector || n.sector === S.sector || n.type === 'Provision' || n.type === 'Enabler';
+  let nodes = [...G.nodes.values()].filter(sectorOk).map(n => Object.assign({}, n));
+  if (S.sector) { // keep outcomes/mechanisms linked to sector
+    const keep = new Set(nodes.map(n => n.id));
+    G.edges.forEach(e => { if (keep.has(e.source) && G.node(e.target).type === 'Outcome') keep.add(e.target); });
+    nodes = [...G.nodes.values()].filter(n => keep.has(n.id)).map(n => Object.assign({}, n));
+  }
+  const ids = new Set(nodes.map(n => n.id));
+  const links = G.edges.filter(e => ids.has(e.source) && ids.has(e.target)).map(e => Object.assign({}, e));
+  const after = S.graphMode === 'after';
+  const strength = e => {
+    if (e.rel === 'MITIGATES') return after ? (S[e.source]/100) * e.w * R.E : 0;
+    if (e.rel === 'DRIVES') { const m = G.node(e.source); return e.w * (after ? R.act[m.id]/m.base : 1); }
+    if (e.rel === 'ENABLES') { const m = G.node(e.source); return e.w * (after ? R.act[m.id]/m.base : 1); }
+    if (e.rel === 'ENFORCES') return after ? R.E : 0;
+    return e.w;
+  };
+  // focus: nodes on any path through S.focus
+  let hl = null;
+  if (S.focus && ids.has(S.focus)) {
+    hl = new Set([S.focus]); const up = [S.focus], down = [S.focus];
+    while (up.length) { const c = up.pop(); G.in(c).forEach(e => { const k = e.source + '>' + e.target; if (!hl.has(k)) { hl.add(k); hl.add(e.source); up.push(e.source); } }); }
+    while (down.length) { const c = down.pop(); G.out(c).forEach(e => { const k = e.source + '>' + e.target; if (!hl.has(k)) { hl.add(k); hl.add(e.target); down.push(e.target); } }); }
+  }
+  const svg = d3.select(host).append('svg').attr('role','img').attr('aria-label', `Causal graph, ${after ? 'after SEPA' : 'before SEPA'}: ${nodes.length} nodes and ${links.length} links`);
+  svg.append('defs').selectAll('marker').data(['mit','drv','en']).join('marker').attr('id',d=>'ar-'+d).attr('viewBox','0 -4 8 8').attr('refX',14).attr('markerWidth',6).attr('markerHeight',6).attr('orient','auto')
+    .append('path').attr('d','M0,-4L8,0L0,4').style('fill', d => d==='mit' ? 'var(--prov)' : d==='drv' ? 'var(--mech)' : 'var(--muted)');
+  const g = svg.append('g');
+  svg.call(d3.zoom().scaleExtent([.4,3]).on('zoom', ev => g.attr('transform', ev.transform)));
+  const link = g.append('g').selectAll('line').data(links).join('line')
+    .style('stroke', e => e.rel==='MITIGATES'||e.rel==='ENFORCES' ? 'var(--prov)' : e.rel==='DRIVES' ? 'var(--mech)' : 'var(--muted)')
+    .attr('stroke-dasharray', e => e.rel==='ENABLES' ? '4 3' : null)
+    .attr('stroke-width', e => .6 + 4*strength(e))
+    .style('opacity', e => hl ? (hl.has(e.source + '>' + e.target) ? .9 : .05) : (.15 + .6*Math.min(1, strength(e)+.05)))
+    .attr('marker-end', e => `url(#ar-${e.rel==='MITIGATES'||e.rel==='ENFORCES'?'mit':e.rel==='DRIVES'?'drv':'en'})`);
+  const rad = n => n.type==='Outcome' ? 9 : n.type==='Mechanism' ? 5 + 9*(after ? R.act[n.id] : n.base) : 11;
+  const node = g.append('g').selectAll('g').data(nodes).join('g').attr('tabindex',0).attr('role','button').attr('aria-label', n => n.type + ': ' + n.label).style('cursor','pointer')
+    .style('opacity', n => hl ? (hl.has(n.id) ? 1 : .15) : 1);
+  node.append('circle').attr('r', rad).style('fill', n => typeColor[n.type]).style('fill-opacity', n => n.type==='Mechanism' ? .35 + .65*((after ? R.act[n.id] : n.base)) : .9).style('stroke', n => n.id === S.focus ? 'var(--fg)' : 'var(--panel)').attr('stroke-width', n => n.id === S.focus ? 2.5 : 1.5);
+  node.append('text').text(n => n.type==='Enabler' ? 'Enforcement' : n.label.length > 34 ? n.label.slice(0,32) + '…' : n.label).attr('x', n => n.type==='Outcome'||n.type==='Mechanism' ? rad(n)+5 : n.type==='Provision' ? -14 : 0).attr('y', n => n.type==='Enabler' ? 24 : 4)
+    .attr('text-anchor', n => n.type==='Outcome'||n.type==='Mechanism' ? 'start' : n.type==='Provision' ? 'end' : 'middle').style('fill','var(--fg)').style('font-size','10.5px').style('pointer-events','none');
+  node.on('click', (ev, n) => { S.focus = S.focus === n.id ? null : n.id; renderAll(); })
+      .on('keydown', (ev, n) => { if (ev.key === 'Enter') { S.focus = n.id; renderAll(); } })
+      .on('pointerenter', (ev, n) => { tip.hidden = false; tip.textContent = n.label + (n.type==='Mechanism' ? ` · activation ${d3.format('.0%')(n.base)} → ${d3.format('.0%')(R.act[n.id])}` : n.type==='Outcome' ? ` · ${fmt(n.base,n)} → ${fmt(valueAt(n,R,S.year),n)} ${n.unit} by ${S.year}` : ''); const [px,py] = d3.pointer(ev, host); tip.style.left = Math.min(px+10, W-290) + 'px'; tip.style.top = (py+10) + 'px'; })
+      .on('pointerleave', () => tip.hidden = true);
+  // deterministic layered layout: columns by type, rows ordered to reduce crossings
+  const cols = {Enabler:[],Provision:[],Mechanism:[],Outcome:[]};
+  nodes.forEach(n => cols[n.type].push(n));
+  cols.Provision.sort((a,b) => a.id.localeCompare(b.id));
+  cols.Mechanism.sort((a,b) => (a.sector||'').localeCompare(b.sector||'') || a.label.localeCompare(b.label));
+  const place = (arr, xf) => { const n = arr.length; arr.forEach((d,i) => { d.x = W*xf; d.y = n === 1 ? H/2 : 24 + i*(H-48)/(n-1); }); };
+  place(cols.Mechanism, layerX.Mechanism);
+  const yOf = new Map(cols.Mechanism.map(m => [m.id, m.y]));
+  cols.Outcome.forEach(o => { const ys = G.in(o.id,'DRIVES').map(e => yOf.get(e.source)).filter(v => v != null); o._b = ys.length ? d3.mean(ys) : H/2; });
+  cols.Outcome.sort((a,b) => a._b - b._b);
+  place(cols.Outcome, layerX.Outcome);
+  const provSpan = Math.min(H-48, 70*cols.Provision.length);
+  cols.Provision.forEach((d,i) => { d.x = W*layerX.Provision; d.y = H/2 - provSpan/2 + (i+.5)*provSpan/cols.Provision.length; });
+  cols.Enabler.forEach(d => { d.x = W*layerX.Enabler; d.y = H/2; });
+  const byId = new Map(nodes.map(n => [n.id, n]));
+  links.forEach(l => { l.source = byId.get(l.source); l.target = byId.get(l.target); });
+  const draw = () => {
+    link.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);
+    node.attr('transform', d => `translate(${d.x},${d.y})`);
+  };
+  draw();
+  node.call(d3.drag().on('drag', (ev,d) => { d.x = ev.x; d.y = ev.y; draw(); }));
+  renderInspector(R);
+}
+function renderInspector(R){
+  const el = document.getElementById('inspector'); el.replaceChildren();
+  const n = S.focus && G.node(S.focus);
+  const h = document.createElement('h3');
+  if (!n) { h.textContent = 'Select a node'; const p = document.createElement('p'); p.className='muted'; p.textContent = 'Click a provision, mechanism or outcome to see its evidence and its causes and effects, and to highlight every causal path through it.'; el.append(h,p); return; }
+  h.textContent = n.label; el.appendChild(h);
+  const pill = document.createElement('span'); pill.className='pill'; pill.textContent = n.type; const sp = document.createElement('span'); sp.className='pill'; sp.textContent = n.sector || ''; el.append(pill, sp);
+  const add = (label, text) => { const p = document.createElement('p'); p.style.margin='6px 0'; const b = document.createElement('b'); b.textContent = label + ': '; p.append(b, document.createTextNode(text)); el.appendChild(p); };
+  if (n.desc) add('Rule', n.desc);
+  if (n.type === 'Mechanism') { add('Evidence', n.evidence); add('Source', n.source); add('Activation', `${d3.format('.0%')(n.base)} before → ${d3.format('.0%')(R.act[n.id])} after (−${d3.format('.0%')(R.red[n.id])})`); }
+  if (n.type === 'Outcome') { add('Before', `${fmt(n.base,n)} ${n.unit} (${n.baseYear}; ${n.source})`); add('Benchmark', `${fmt(n.bench,n)} (${n.benchLabel})`); add(`SEPA by ${S.year}`, `${fmt(valueAt(n,R,S.year),n)} ${n.unit}`); add('Reachable by SEPA', d3.format('.0%')(R.out[n.id].covered) + ' of the gap; the rest has other causes'); }
+  const list = (title, edges, end) => { if (!edges.length) return; const t = document.createElement('b'); t.textContent = title; const ul = document.createElement('ul'); edges.forEach(e => { const li = document.createElement('li'); li.textContent = `${G.node(e[end]).label} (${e.rel.toLowerCase()}, w ${e.w})`; ul.appendChild(li); }); el.append(t, ul); };
+  list('Caused or shaped by', G.in(n.id), 'source');
+  list('Affects', G.out(n.id), 'target');
+}
+
+/* ============================================================
+   8. ANALYSIS VIEW
+   ============================================================ */
+function hbars(el, rows, opts){
+  el.replaceChildren();
+  const W = Math.max(300, el.clientWidth || 460), rowH = 22, H = rows.length*rowH + 26;
+  const labW = Math.min(220, W*.45); const max = opts.max ?? (d3.max(rows, r => r.v) || 1);
+  const x = d3.scaleLinear().domain([0, max]).range([labW, W-48]);
+  const svg = d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H).attr('role','img').attr('aria-label', opts.label + ': ' + rows.map(r => r.k + ' ' + d3.format('.0%')(r.v)).join(', '));
+  rows.forEach((r,i) => {
+    const yy = i*rowH + 2;
+    svg.append('text').attr('x',labW-6).attr('y',yy+13).attr('text-anchor','end').style('fill','var(--fg)').style('font-size','11px').text((mx => r.k.length > mx ? r.k.slice(0,mx-1)+'…' : r.k)(Math.floor(labW/6.2))).append('title').text(r.k);
+    svg.append('rect').attr('x',x(0)).attr('y',yy+3).attr('width',Math.max(0,x(r.v)-x(0))).attr('height',13).attr('rx',2).style('fill', r.c || 'var(--after)');
+    svg.append('text').attr('x',x(r.v)+4).attr('y',yy+13).style('fill','var(--muted)').style('font-size','11px').text(d3.format('.0%')(r.v));
+  });
+  svg.append('g').attr('class','axis').attr('transform',`translate(0,${H-20})`).call(d3.axisBottom(x).ticks(4).tickFormat(d3.format('.0%')));
+}
+function renderAnalysis(R){
+  const sel = document.getElementById('a-outcome');
+  if (!sel.options.length) { G.byType('Outcome').forEach(o => sel.add(new Option(o.label, o.id))); sel.onchange = () => { S.sel = sel.value; renderAll(); }; }
+  sel.value = S.sel;
+  const o = G.node(S.sel), res = R.out[o.id];
+  const rows = res.parts.map(p => ({k:G.node(p.m).label, v:p.c})).sort((a,b) => b.v - a.v);
+  rows.push({k:'Reachable but not closed', v:Math.max(0, res.covered - res.closure), c:'var(--warn)'});
+  rows.push({k:'Other causes (outside SEPA)', v:Math.max(0, 1 - res.covered), c:'var(--muted)'});
+  hbars(document.getElementById('a-mech'), rows, {max:1, label:'Share of the gap'});
+  const prov = ['P1','P2','P3','P4'].map(p => { const R2 = run({[p]:0}); return {k:G.node(p).label, v:Math.max(0, res.closure - R2.out[o.id].closure), c:'var(--prov)'}; });
+  hbars(document.getElementById('a-prov'), prov, {max:Math.max(.05, res.closure), label:'Gap lost without each provision'});
+  const sens = [0,25,50,75,100].map(v => ({k:'Enforcement ' + v + '%', v:run({enf:v}).out[o.id].closure, c: v === S.enf ? 'var(--after)' : 'var(--accent)'}));
+  hbars(document.getElementById('a-sens'), sens, {max:1, label:'Gap closed by enforcement level'});
+  // paths
+  const pe = document.getElementById('a-paths'); pe.replaceChildren();
+  const ps = [];
+  ['P1','P2','P3','P4'].forEach(p => G.paths(p, o.id, 4).forEach(path => {
+    let s = S[p]/100 * R.E; path.forEach(e => { s *= e.w; });
+    ps.push({path, s});
+  }));
+  ps.sort((a,b) => b.s - a.s);
+  if (!ps.length) { pe.textContent = 'No provision reaches this outcome in the graph.'; return; }
+  const ol = document.createElement('ol'); ol.style.paddingLeft = '18px';
+  ps.slice(0, 12).forEach(({path, s}) => { const li = document.createElement('li'); li.textContent = [G.node(path[0].source).label, ...path.map(e => '→ ' + e.rel.toLowerCase() + ' → ' + G.node(e.target).label)].join(' ') + '  (strength ' + d3.format('.3f')(s) + ')'; ol.appendChild(li); });
+  pe.appendChild(ol);
+  if (ps.length > 12) { const m = document.createElement('p'); m.className='muted'; m.textContent = (ps.length - 12) + ' weaker paths not shown.'; pe.appendChild(m); }
+}
+
+/* ============================================================
+   9. DATA VIEW
+   ============================================================ */
+function renderData(){
+  const types = d3.rollup([...G.nodes.values()], v => v.length, n => n.type);
+  const rels = d3.rollup(G.edges, v => v.length, e => e.rel);
+  document.getElementById('d-stats').textContent = `${G.nodes.size} nodes (${[...types].map(([k,v]) => v + ' ' + k.toLowerCase()).join(', ')}) · ${G.edges.length} edges (${[...rels].map(([k,v]) => v + ' ' + k.toLowerCase()).join(', ')})`;
+  const rs = document.getElementById('d-rel');
+  if (!rs.options.length) { rs.add(new Option('All relations','')); [...rels.keys()].forEach(r => rs.add(new Option(r, r))); rs.onchange = () => { S.rel = rs.value; renderData(); }; }
+  rs.value = S.rel;
+  const tb = document.querySelector('#d-edges tbody'); tb.replaceChildren();
+  G.edges.forEach((e, i) => {
+    if (S.rel && e.rel !== S.rel) return;
+    const tr = tb.insertRow(); tr.style.cursor = 'default';
+    tr.insertCell().textContent = G.node(e.source).label;
+    tr.insertCell().textContent = e.rel.toLowerCase();
+    tr.insertCell().textContent = G.node(e.target).label;
+    const c = tr.insertCell(); c.className = 'n'; const inp = document.createElement('input'); inp.type = 'number'; inp.min = 0; inp.max = 1; inp.step = .05; inp.value = e.w; inp.style.width = '64px'; inp.setAttribute('aria-label', 'Weight ' + e.source + ' to ' + e.target);
+    if (e.rel === 'ENFORCES') inp.disabled = true;
+    inp.addEventListener('change', () => { const v = Math.max(0, Math.min(1, +inp.value)); if (!isNaN(v)) { e.w = v; e.conf = 'edited'; saveGraph(); renderAll(); } });
+    c.appendChild(inp);
+    const b = tr.insertCell(); b.className = 'small muted'; b.textContent = e.basis + (e.conf === 'edited' ? ' (edited)' : '');
+  });
+  document.getElementById('d-out').value = S.exp === 'ttl' ? G.toTurtle() : JSON.stringify(G.toJSON(), null, 1);
+  document.getElementById('d-json').classList.toggle('on', S.exp !== 'ttl'); document.getElementById('d-ttl').classList.toggle('on', S.exp === 'ttl');
+}
+document.getElementById('d-json').onclick = () => { S.exp = 'json'; renderData(); };
+document.getElementById('d-ttl').onclick = () => { S.exp = 'ttl'; renderData(); };
+document.getElementById('d-copy').onclick = async () => { const t = document.getElementById('d-out'); try { await navigator.clipboard.writeText(t.value); document.getElementById('d-copied').textContent = 'Copied'; } catch(e) { t.select(); document.getElementById('d-copied').textContent = 'Selected: press Ctrl/Cmd+C'; } };
+document.getElementById('d-import').onclick = () => {
+  const msg = document.getElementById('d-msg');
+  try { const g = VGraph.fromJSON(JSON.parse(document.getElementById('d-in').value)); G = g; window.SEPAGraph = G; saveGraph(); S.sel = G.byType('Outcome')[0]?.id; document.getElementById('a-outcome').replaceChildren(); document.getElementById('d-rel').replaceChildren(); msg.textContent = 'Loaded ' + G.nodes.size + ' nodes and ' + G.edges.length + ' edges.'; renderAll(); }
+  catch(e) { msg.textContent = 'Not loaded: ' + e.message; }
+};
+document.getElementById('d-resetw').onclick = () => { G = seedGraph(); window.SEPAGraph = G; saveGraph(); document.getElementById('a-outcome').replaceChildren(); renderAll(); };
+
+/* graph controls */
+document.getElementById('g-before').onclick = () => { S.graphMode = 'before'; renderAll(); };
+document.getElementById('g-after').onclick = () => { S.graphMode = 'after'; renderAll(); };
+document.getElementById('g-reset').onclick = () => { S.focus = null; renderAll(); };
+(() => { const sel = document.getElementById('g-sector'); sel.add(new Option('All sectors','')); [...new Set(G.byType('Mechanism').map(m => m.sector))].sort().forEach(s => sel.add(new Option(s))); sel.onchange = () => { S.sector = sel.value; S.focus = null; renderAll(); }; })();
+
+/* ============================================================
+   10. RENDER LOOP
+   ============================================================ */
+function renderAll(){
+  if (!G.node(S.sel)) S.sel = G.byType('Outcome')[0]?.id;
+  syncControls(); save();
+  const R = run();
+  const tab = S.tab || 'beforeafter';
+  if (tab === 'beforeafter') renderBeforeAfter(R);
+  if (tab === 'graphview') { document.getElementById('g-before').classList.toggle('on', S.graphMode==='before'); document.getElementById('g-after').classList.toggle('on', S.graphMode==='after'); renderGraph(R); }
+  if (tab === 'analysis') renderAnalysis(R);
+  if (tab === 'data') renderData();
+}
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(renderAll, 150); });
+S.tab = 'beforeafter';
+renderAll();
+</script>
+</body>
+</html>
