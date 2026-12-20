@@ -8,9 +8,11 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <style>
 :root{--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:16px;--cds-gap-lg:24px;--cds-gap-xl:32px;--cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:20px;--cds-radius:8px;--cds-font-size-title:26px;--cds-font-size-heading:18px;--cds-font-size-body:15px;--cds-font-size-caption:13px;--serif:Georgia,'Times New Roman',serif;
---color-bg:#ffffff;--color-panel:#f7f6f3;--color-fg:#1f1e1c;--color-fg-muted:#6b6862;--color-border-line:#e3e0d9;--color-ok:#2e7d4f;--color-warn:#a8690b;--color-bad:#b3362b;--dash-color-1:#2f6fb3;--out:#6b4fa0;--enab:#8a7a2a;--cds-chart-grid:#ebe8e1;--cds-chart-axis:#b8b4ab;--cds-text-secondary:#6b6862;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--color-bg:#1c1b19;--color-panel:#262522;--color-fg:#f0eee9;--color-fg-muted:#a9a59c;--color-border-line:#3a3834;--color-ok:#5fbf85;--color-warn:#e0a23c;--color-bad:#e8695c;--dash-color-1:#6aa6e8;--out:#b49be0;--enab:#d1c06f;--cds-chart-grid:#33312d;--cds-chart-axis:#5c5952;--cds-text-secondary:#a9a59c;color-scheme:dark}}
-:root[data-theme=dark]{--color-bg:#1c1b19;--color-panel:#262522;--color-fg:#f0eee9;--color-fg-muted:#a9a59c;--color-border-line:#3a3834;--color-ok:#5fbf85;--color-warn:#e0a23c;--color-bad:#e8695c;--dash-color-1:#6aa6e8;--out:#b49be0;--enab:#d1c06f;--cds-chart-grid:#33312d;--cds-chart-axis:#5c5952;--cds-text-secondary:#a9a59c;color-scheme:dark}
+--color-bg:#ffffff;--color-panel:#f7f6f3;--color-fg:#1f1e1c;--color-fg-muted:#6b6862;--color-border-line:#e3e0d9;--color-ok:#2e7d4f;--color-warn:#a8690b;--color-bad:#b3362b;--dash-color-1:#2f6fb3;--out:#6b4fa0;--enab:#8a7a2a;--mdm:#a8690b;}
+tr.hl td{background:color-mix(in srgb,var(--mdm) 18%,transparent)}
+:root{--cds-chart-grid:#ebe8e1;--cds-chart-axis:#b8b4ab;--cds-text-secondary:#6b6862;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--color-bg:#1c1b19;--color-panel:#262522;--color-fg:#f0eee9;--color-fg-muted:#a9a59c;--color-border-line:#3a3834;--color-ok:#5fbf85;--color-warn:#e0a23c;--color-bad:#e8695c;--dash-color-1:#6aa6e8;--out:#b49be0;--mdm:#e0a23c;--enab:#d1c06f;--cds-chart-grid:#33312d;--cds-chart-axis:#5c5952;--cds-text-secondary:#a9a59c;color-scheme:dark}}
+:root[data-theme=dark]{--color-bg:#1c1b19;--color-panel:#262522;--color-fg:#f0eee9;--color-fg-muted:#a9a59c;--color-border-line:#3a3834;--color-ok:#5fbf85;--color-warn:#e0a23c;--color-bad:#e8695c;--dash-color-1:#6aa6e8;--out:#b49be0;--mdm:#e0a23c;--enab:#d1c06f;--cds-chart-grid:#33312d;--cds-chart-axis:#5c5952;--cds-text-secondary:#a9a59c;color-scheme:dark}
 :root{--bg:var(--color-bg);--panel:var(--color-panel);--fg:var(--color-fg);--muted:var(--color-fg-muted);--line:var(--color-border-line);--accent:var(--dash-color-1);--before:var(--color-bad);--after:var(--color-ok);--warn:var(--color-warn);--prov:var(--dash-color-1);--mech:var(--color-bad);--chip:var(--color-panel)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:var(--cds-font-size-body);overflow-x:clip}
@@ -105,6 +107,7 @@ tr.sel td{background:color-mix(in srgb,var(--dash-color-1) 12%,transparent)}
 #graph{height:640px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);position:relative;overflow:hidden}
 #graph svg{width:100%;height:100%}
 .inspector{font-size:var(--cds-font-size-caption)}.inspector ul{margin:4px 0 8px;padding-left:18px}
+.pd-callout{border:1px solid var(--color-warn);border-left-width:4px;border-radius:var(--cds-radius);padding:10px 14px;margin:0 0 16px;font-size:13px;background:color-mix(in srgb,var(--color-warn) 8%,transparent)}
 .note{font-size:12px;color:var(--color-fg-muted);margin:6px 0 0}
 .m code{background:var(--color-bg);border:1px solid var(--color-border-line);padding:1px 5px;border-radius:4px;font-size:12.5px}.m li{margin:6px 0}
 @media (max-width:760px){.pd-app{grid-template-columns:1fr}.pd-sb{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--color-border-line);display:none}.pd.nav-open .pd-sb{display:block}.pd-menu{display:inline-block}.pd-main{padding-left:0}#graph{height:520px}}
@@ -113,7 +116,7 @@ tr.sel td{background:color-mix(in srgb,var(--dash-color-1) 12%,transparent)}
 <div class="pd mode-sepa" id="pd">
 <div class="pd-app">
  <aside class="pd-sb" aria-label="Dashboard navigation">
-  <div class="pd-brand"><div class="pd-mark" aria-hidden="true">SEPA</div><div><div class="pd-brand-t">SEPA Indiana Pilot</div><div class="pd-brand-s">Extraction 1920–2026 · Policy Ecosystem</div><span class="pd-vchip">v0.3.0</span></div></div>
+  <div class="pd-brand"><div class="pd-mark" aria-hidden="true">SEPA</div><div><div class="pd-brand-t">SEPA Indiana Pilot</div><div class="pd-brand-s">Extraction 1920–2026 · Policy Ecosystem</div><span class="pd-vchip">v0.4.0</span></div></div>
   <nav id="nav"></nav>
  </aside>
  <main class="pd-main">
@@ -172,7 +175,7 @@ tr.sel td{background:color-mix(in srgb,var(--dash-color-1) 12%,transparent)}
  </header>
 
  <section class="pd-card"><h2>The problem: rules that move costs off the books</h2><div class="pd-prose">
-  <p>Indiana's 1920–2026 assessment found the same pattern in every sector. A law, a carve-out or a privatization lets a concentrated actor take value out, and someone else carries the cost: patients, borrowers, renters, ratepayers, workers or the land. Payday lenders were exempted from the state's loan-shark cap in 2002. County hospitals took over nursing-home licenses to capture Medicaid add-ons. The state let a merged hospital system hold about 74% of a county's inpatient market. Data centers skip the 7% sales tax on equipment and power for up to 50 years.</p>
+  <p>Indiana's 1920–2026 assessment found the same pattern in every sector. A law, a carve-out or a privatization lets a modern-day monarch (MDM) take value out, and someone else carries the cost: patients, borrowers, renters, ratepayers, workers or the land. Payday lenders were exempted from the state's loan-shark cap in 2002. County hospitals took over nursing-home licenses to capture Medicaid add-ons. The state let a merged hospital system hold about 74% of a county's inpatient market. Data centers skip the 7% sales tax on equipment and power for up to 50 years.</p>
   <p>Each fix so far has been one statute aimed at one practice, and each has left room for the next workaround.</p></div>
   <div class="pd-tiles4" style="margin-top:12px" id="ov-tiles"></div>
   <p class="note">Before values are published figures. See <a href="#sources">Sources</a>.</p>
@@ -203,6 +206,7 @@ tr.sel td{background:color-mix(in srgb,var(--dash-color-1) 12%,transparent)}
    <div class="ctl"><label for="s-P4">Substance over form <b id="v-P4"></b></label><input type="range" id="s-P4" min="0" max="100" step="5"><div class="help">Arrangements built to avoid Article 1 count as exploitation.</div></div>
    <div class="ctl"><label for="s-enf">Enforcement capacity <b id="v-enf"></b></label><input type="range" id="s-enf" min="0" max="100" step="5"><div class="help">EHI measurement, staff and courts (Addendum H).</div></div>
    <div class="ctl"><label for="s-cap">Capture and evasion risk <b id="v-cap"></b></label><input type="range" id="s-cap" min="0" max="60" step="5"><div class="help">Enforcement lost to capture and restructuring.</div></div>
+   <div class="ctl"><label for="s-mdm" style="justify-content:flex-start;gap:8px"><input type="checkbox" id="s-mdm"> Modern-day monarchs' paid influence raises capture</label><div class="help">Adds capture in proportion to the MDMs' indirect influence. Article 2 transparency cuts it. Current effect: <b id="v-press"></b>.</div></div>
    <div class="ctl"><label for="s-start">Enacted in <b id="v-start"></b></label><input type="range" id="s-start" min="2027" max="2036" step="1"></div>
    <div class="ctl"><label for="s-year">Show results for <b id="v-year"></b></label><input type="range" id="s-year" min="2027" max="2046" step="1"></div>
   </div>
@@ -224,14 +228,14 @@ tr.sel td{background:color-mix(in srgb,var(--dash-color-1) 12%,transparent)}
 
 <!-- ================= CAUSAL GRAPH ================= -->
 <div class="pd-page" id="page-graph" hidden>
- <header class="pd-page-h"><div class="pd-eyebrow">01 · Indiana pilot</div><h1>Causal graph</h1><p class="pd-lede">Provisions on the left, extraction mechanisms in the middle, outcomes on the right. Click a node to light up every causal path through it.</p></header>
+ <header class="pd-page-h"><div class="pd-eyebrow">01 · Indiana pilot</div><h1>Causal graph</h1><p class="pd-lede">Provisions on the left, extraction mechanisms in the middle, outcomes on the right. Switch the layer to put the modern-day monarchs who run each mechanism on the left. Click a node to light up every causal path through it.</p></header>
  <section class="pd-card">
-  <div class="row" style="margin-bottom:10px"><span class="cap muted">Show</span><button id="g-before">Before</button><button id="g-after" class="on">After</button><span class="cap muted" style="margin-left:10px">Sector</span><select id="g-sector" aria-label="Sector filter"></select><button id="g-reset">Clear selection</button></div>
+  <div class="row" style="margin-bottom:10px"><span class="cap muted">Show</span><button id="g-before">Before</button><button id="g-after" class="on">After</button><span class="cap muted" style="margin-left:10px">Layer</span><button id="g-lsepa" class="on">SEPA provisions</button><button id="g-lmdm">Modern-day monarchs</button><span class="cap muted" style="margin-left:10px">Sector</span><select id="g-sector" aria-label="Sector filter"></select><button id="g-reset">Clear selection</button></div>
   <div class="grid2" style="grid-template-columns:minmax(0,2.2fr) minmax(240px,1fr)">
    <div id="graph"><div class="tip" hidden></div></div>
    <div class="pd-card inspector" id="inspector" style="background:var(--color-bg)"></div>
   </div>
-  <div class="legend"><span><i class="sw" style="background:var(--prov)"></i>SEPA provision</span><span><i class="sw" style="background:var(--enab)"></i>Enforcement</span><span><i class="sw" style="background:var(--mech)"></i>Extraction mechanism (size shows activity)</span><span><i class="sw" style="background:var(--out)"></i>Outcome</span><span>Blue edge: mitigates · Red: drives · Dashed: enables</span></div>
+  <div class="legend"><span><i class="sw" style="background:var(--prov)"></i>SEPA provision</span><span><i class="sw" style="background:var(--enab)"></i>Enforcement</span><span><i class="sw" style="background:var(--mech)"></i>Extraction mechanism (size shows activity)</span><span><i class="sw" style="background:var(--out)"></i>Outcome</span><span><i class="sw" style="background:var(--mdm)"></i>Modern-day monarch (size shows power)</span><span>Blue edge: mitigates · Red: drives · Gold: operates · Dashed: enables</span></div>
  </section>
 </div>
 
@@ -254,6 +258,24 @@ tr.sel td{background:color-mix(in srgb,var(--dash-color-1) 12%,transparent)}
   <div class="pd-twrap"><table><thead><tr><th>Mechanism</th><th class="col-cur">Control today</th><th class="col-cur">Gap</th><th class="col-sepa">SEPA constraint</th><th class="col-sepa">Reduction now</th></tr></thead><tbody id="tr"></tbody></table></div></section>
 </div>
 
+<!-- ================= MODERN-DAY MONARCHS ================= -->
+<div class="pd-page" id="page-mdm" hidden>
+ <header class="pd-page-h"><div class="pd-eyebrow">01 · Indiana pilot</div><h1>Modern-day monarchs</h1><p class="pd-lede">Modern-day monarchs (MDMs) are individuals and institutions that hold power and control through their position, or through their ability to turn profit into payment for influence. This page shows who runs each extraction play, how much power each holds, and how much of it they disclose.</p></header>
+ <div class="pd-callout warn"><b>Archetypes, not named parties.</b> Every MDM here is an illustrative role, not a real person or company. Real names belong in the ledger only after a recorded finding with a right to reply.</div>
+ <section class="pd-card"><h2>Power and disclosure</h2>
+  <div class="kpis">
+   <div class="kpi"><div class="muted">Modern-day monarchs modeled</div><div class="v" id="mk-n">—</div><div class="cap muted" id="mk-n-sub"></div></div>
+   <div class="kpi"><div class="muted">Paid-influence capture</div><div class="v" id="mk-cap">—</div><div class="cap muted">added to the capture slider in this scenario</div></div>
+   <div class="kpi"><div class="muted">Average trust index</div><div class="v" id="mk-trust">—</div><div class="cap muted">before → after SEPA, of 100</div></div>
+   <div class="kpi"><div class="muted">Disclosure given against Article 2 due</div><div class="v" id="mk-disc">—</div><div class="cap muted">average, before → after SEPA</div></div>
+  </div></section>
+ <section class="pd-card"><h2>Position or payment: where each MDM's power comes from</h2><p class="pd-sub">Across: direct influence from position (market share, office, licenses, territory). Up: indirect influence from payment (campaign money, lobbying, revolving-door jobs). Circle size shows power; color shows the trust index after SEPA, from red for low to green for high. Click a circle to see its ledger row.</p><div id="mdm-scatter" class="pd-chart"></div></section>
+ <section class="pd-card"><h2>Power ledger</h2><p class="pd-sub">Article 2 asks for disclosure in proportion to power: expected disclosure = 20 + 0.8 × power. The trust index averages five parts: transparency (disclosure delivered against that due), harm record, repair, substance over form, and responsiveness. After SEPA, each part improves through its provision and effective enforcement, and the harm record improves as the mechanisms the MDM runs are cut.</p>
+  <div class="pd-twrap"><table><thead><tr><th>Modern-day monarch</th><th>Power</th><th>Through position</th><th>Through payment</th><th>Disclosure due / given</th><th class="col-cur">Trust before</th><th class="col-sepa">Trust after</th><th>Runs</th></tr></thead><tbody id="mdm-tb"></tbody></table></div></section>
+ <section class="pd-card"><h2>Who runs each mechanism</h2><p class="pd-sub">The share of each extraction mechanism controlled by MDMs in the graph, split by those whose power is mainly from position and mainly from payment.</p><div id="mdm-mech" class="pd-chart"></div></section>
+ <section class="pd-card"><h2>Private equity data feed: PESP State Risk Index</h2><p class="pd-sub">The <a href="https://privateequityrisk.org/" target="_blank" rel="noopener">Private Equity State Risk Index</a> by the Private Equity Stakeholder Project scores Indiana 62 of 100 (High Risk), 34th of 50 states. It feeds the private-equity MDM, the pension mechanism and the outcome "Private equity state risk score". Higher means more risk.</p><div id="mdm-pesp" class="pd-chart"></div><p class="cap muted">Substance over form takes this feed past the private-equity label: sale-leasebacks, management companies and continuation funds count as the same play when they extract the same way.</p></section>
+</div>
+
 <!-- ================= POLICY ARCHITECTURE ================= -->
 <div class="pd-page" id="page-architecture" hidden>
  <style>
@@ -273,7 +295,7 @@ tr.sel td{background:color-mix(in srgb,var(--dash-color-1) 12%,transparent)}
    <div><b>Control, not just compliance</b>Society is modeled as a control structure, so hazards are found before losses.</div>
    <div><b>Holonic and polycentric</b>Every level runs the full stack and checks its peers.</div>
    <div><b>Planet over People over Profit</b>Ecological ceilings are hard limits, social foundations are floors, and gains are never netted across them.</div>
-   <div><b>The architecture is an Actor</b>The system is subject to SEPA itself, including Article 2 transparency.</div>
+   <div><b>The architecture answers to SEPA too</b>The system itself is held to SEPA, including Article 2 transparency.</div>
   </div></section>
  <div class="grid2">
   <figure class="pa-fig"><img src="https://twins.enablingvalue.com/Policy%20Ecosystem/docs/diagrams/01-reference-architecture-viewpoints.png" alt="Reference architecture: the SEPA legal core sets the rules and seven viewpoints do the work" loading="lazy" onerror="this.outerHTML='<div class=&quot;fallback muted&quot;>Diagram hosted on GitHub Pages. <a href=&quot;https://twins.enablingvalue.com/Policy%20Ecosystem/docs/diagrams/01-reference-architecture-viewpoints.png&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Open the viewpoints diagram</a></div>'"><figcaption>The legal core sets the rules; seven viewpoints do the work.</figcaption></figure>
@@ -330,7 +352,10 @@ tr.sel td{background:color-mix(in srgb,var(--dash-color-1) 12%,transparent)}
 <div class="pd-page m" id="page-method" hidden>
  <header class="pd-page-h"><div class="pd-eyebrow">02 · Model</div><h1>Model and method</h1><p class="pd-lede">The exact rules the pilot runs. s is a provision's strength, e its efficacy against a mechanism, E effective enforcement.</p></header>
  <section class="pd-card"><h2>Formulas</h2><div class="pd-prose"><ul>
-  <li>Effective enforcement <code>E = capacity × (1 − capture)</code>.</li>
+  <li>Effective enforcement <code>E = capacity × (1 − capture′)</code>, where <code>capture′ = min(0.9, capture + 0.25 × p × (1 − Art. 2 × capacity))</code> when the paid-influence switch is on.</li>
+  <li>Paid-influence pressure <code>p</code> is the power-weighted average of the modern-day monarchs' indirect influence. Article 2 disclosure, backed by enforcement capacity, cancels it.</li>
+  <li>Modern-day monarch power <code>= 100 × min(1, 0.6 × influence through position + 0.4 × influence through payment)</code>. Disclosure due under Article 2 <code>= 20 + 0.8 × power</code>.</li>
+  <li>Trust index = mean of five parts on 0–100: transparency (disclosure given ÷ due), harm record, repair, substance over form, responsiveness. After SEPA: disclosure moves toward the due level by Art. 2 × E, harm record by the OPERATES-weighted reduction of the mechanisms the MDM runs, repair by Art. 3 × E, substance by Art. 4 × E, and responsiveness by 0.5 × E.</li>
   <li>Mechanism activation after SEPA <code>a′ = a × Π over provisions (1 − s × e × E)</code>. Provisions combine as independent hazards.</li>
   <li>Opaque concentrated power enables other mechanisms: each target's activation is multiplied by <code>(1 − w × r)</code>, where r is the reduction in opacity, mostly from Article 2.</li>
   <li>Reduction <code>r = 1 − a′ ÷ a</code>.</li>
@@ -338,7 +363,7 @@ tr.sel td{background:color-mix(in srgb,var(--dash-color-1) 12%,transparent)}
   <li>Value in year t <code>= before − (before − benchmark) × c × (1 − e^−(t − start − lag)/τ)</code>, or the before value until the lag has passed.</li>
   <li>Provision importance is a leave-one-out difference. Path strength is the provision's strength times E times the product of the edge weights along the path.</li>
  </ul></div></section>
- <section class="pd-card"><h2>Not yet modeled</h2><div class="pd-prose"><p>Feedback loops (for example, lower prices raising utilization), how actors adapt to SEPA, interactions between sectors beyond the opacity link, distributional effects by county, race and income, and the cost of enforcing SEPA. Contested policy areas with no clear SEPA mechanism, such as school vouchers, are left out. Child care is included but mostly outside SEPA's reach, because the gap there is mainly public underinvestment.</p></div></section>
+ <section class="pd-card"><h2>Not yet modeled</h2><div class="pd-prose"><p>Feedback loops (for example, lower prices raising utilization), how modern-day monarchs adapt to SEPA, interactions between sectors beyond the opacity link, distributional effects by county, race and income, and the cost of enforcing SEPA. Contested policy areas with no clear SEPA mechanism, such as school vouchers, are left out. Child care is included but mostly outside SEPA's reach, because the gap there is mainly public underinvestment.</p></div></section>
 </div>
 
 <!-- ================= SOURCES ================= -->
@@ -367,7 +392,8 @@ tr.sel td{background:color-mix(in srgb,var(--dash-color-1) 12%,transparent)}
 <!-- ================= RELEASES ================= -->
 <div class="pd-page" id="page-releases" hidden>
  <header class="pd-page-h"><div class="pd-eyebrow">03 · Reference</div><h1>Release notes</h1><p class="pd-lede">What changed in each release of this pilot.</p></header>
- <section class="pd-card"><h2>v0.3.0 · December 20, 2026</h2><ul class="pd-prose cap" style="padding-left:18px;margin:0"><li>New Policy architecture page: the six design principles, the eight viewpoints mapped to this pilot with build status, holonic levels in Indiana, the monitoring framework's floors, ceilings and power domains, and the seven standard views.</li><li>New sidebar section, Policy architecture and SEPA: the reference architecture, integrated engineering framework, SEPA proposal and Addenda A–F, G and H open as PDFs inside the dashboard.</li><li>All related content now comes from the Digital-Twins repository on GitHub Pages (twins.enablingvalue.com) instead of claude.ai: documents, diagrams, the Renters dashboard, the Montana pilot and the v0.1 simulator.</li></ul></section>
+ <section class="pd-card"><h2>v0.4.0 · December 20, 2026</h2><ul class="pd-prose cap" style="padding-left:18px;margin:0"><li>New Modern-day monarchs page: 17 archetype MDMs (13 institutions, 4 individuals), each with influence through position and through payment, a power score and a power ledger with a five-part trust index tied to Articles 1–3 and substance over form.</li><li>The causal graph gains a Modern-day monarchs layer: MDM nodes with OPERATES edges to the mechanisms they run.</li><li>Paid influence now raises capture, and Article 2 transparency cancels it. A switch on the Before and after page turns this on or off.</li><li>First data feed: the PESP Private Equity State Risk Index (Indiana 62 of 100). Adds the public-pension private-equity mechanism and a private equity risk outcome.</li><li>MDMs are archetypes only. Named parties wait for recorded findings with a right to reply.</li></ul></section>
+ <section class="pd-card"><h2>v0.3.0 · December 20, 2026</h2><ul class="pd-prose cap" style="padding-left:18px;margin:0"><li>New Policy architecture page: the six design principles, the eight viewpoints mapped to this pilot with build status, holonic levels in Indiana, the monitoring framework's floors, ceilings and power domains, and the seven standard views.</li><li>New sidebar section, Policy architecture and SEPA: the reference architecture, integrated engineering framework, SEPA proposal and Addenda A–F, G and H open as PDFs inside the dashboard.</li><li>All related content now comes from the Digital-Twins repository on GitHub Pages (twins.enablingvalue.com): documents, diagrams, the Renters dashboard, the Montana pilot and the v0.1 simulator.</li></ul></section>
  <section class="pd-card"><h2>v0.2.0 · December 20, 2026</h2><ul class="pd-prose cap" style="padding-left:18px;margin:0"><li>Rebuilt in the SEPA Policy Dashboard shell used by the Montana pilot: left-hand navigation, current and proposed state toggle, and shared design tokens.</li><li>New overview page with an illustrated Indiana landscape, the problem, the approach and the SEPA core applied to Indiana.</li><li>New end-to-end trace from each extraction mechanism to today's Indiana control, its gap and the SEPA constraint that closes it.</li><li>Separate pages for model and method, sources and release notes.</li></ul></section>
  <section class="pd-card"><h2>v0.1.0 · December 20, 2026</h2><ul class="pd-prose cap" style="padding-left:18px;margin:0"><li>Before-and-after scenario simulator, causal graph, causal analysis and editable virtual graph with JSON and Turtle export. <a href="https://twins.enablingvalue.com/SEPA/Indiana%20under%20SEPA_%20before%20and%20after.html" target="_blank" rel="noopener">Open v0.1 on GitHub Pages ↗</a></li></ul></section>
 </div>
@@ -411,11 +437,12 @@ class VGraph {
     const esc = s => String(s ?? '').replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,' ');
     const L = ['@prefix ex: <http://example.org/sepa-in/id/> .','@prefix sepa: <http://example.org/sepa-in/ont#> .','@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .','@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .',''];
     for (const n of this.nodes.values()) {
-      const p = [`ex:${n.id} a sepa:${n.type}`, `rdfs:label "${esc(n.label)}"`];
+      const p = [`ex:${n.id} a sepa:${n.type === 'MDM' ? 'ModernDayMonarch' : n.type}`, `rdfs:label "${esc(n.label)}"`];
       if (n.sector) p.push(`sepa:sector "${esc(n.sector)}"`);
       if (n.base != null) p.push(`sepa:baseValue "${n.base}"^^xsd:decimal`);
       if (n.bench != null) p.push(`sepa:benchmark "${n.bench}"^^xsd:decimal`);
       if (n.unit) p.push(`sepa:unit "${esc(n.unit)}"`);
+      if (n.type === 'MDM') { p.push(`sepa:directInfluence "${n.direct}"^^xsd:decimal`, `sepa:indirectInfluence "${n.indirect}"^^xsd:decimal`, `sepa:power "${n.power}"^^xsd:integer`, `sepa:archetype true`); }
       if (n.source) p.push(`sepa:source "${esc(n.source)}"`);
       L.push(p.join(' ;\n  ') + ' .');
     }
@@ -435,7 +462,7 @@ function seedGraph(){
   const g = new VGraph();
   // SEPA provisions
   [['P1','Art. 1 · No exploitation','Strict liability for extracting value through a power asymmetry that causes measurable harm, now or later.'],
-   ['P2','Art. 2 · Power transparency','Actors above a power threshold publish money flows, ownership, lobbying, trades and decisions (sousveillance).'],
+   ['P2','Art. 2 · Power transparency','Modern-day monarchs above a power threshold publish money flows, ownership, lobbying, trades and decisions (sousveillance).'],
    ['P3','Art. 3 · Repair comes first','Whoever causes harm restores people and natural systems; long-term and intergenerational harm counts in full.'],
    ['P4','Substance over form','Any arrangement whose main effect is to avoid Article 1 is treated as the exploitation itself.']
   ].forEach(([id,label,desc]) => g.addNode({id,type:'Provision',label,desc,sector:'SEPA core'}));
@@ -458,7 +485,8 @@ function seedGraph(){
    ['M_childcare','Child-care market failure','Families',.70,'Infant center care ~14.4% of married-couple income (40th); 55.5% live in child-care deserts.','Child Care Aware via AHR; Purdue'],
    ['M_exempt','Tax exemptions with low community return','Civil society',.60,'Nonprofit hospitals get $1.3B/yr in tax benefits; 66% have a fair-share deficit; religious-use property fully exempt above 51% use.','Lown Institute; IN DLGF'],
    ['M_opacity','Opaque concentrated power','Governance',.80,'Secret utility deals, killed disclosure bills, hidden LLC ownership and confidential incentive terms.','IBJ; IndyStar; Fair Housing Center'],
-   ['M_food','Food-access concentration','Food system',.50,'Food insecurity 15.8% (2024), up from 13.9% (2022); deserts in low-income areas.','Feeding America']
+   ['M_food','Food-access concentration','Food system',.50,'Food insecurity 15.8% (2024), up from 13.9% (2022); deserts in low-income areas.','Feeding America'],
+   ['M_pension','Private-equity fees hidden in public pensions','Public pensions',.60,'Indiana scores 80 of 100 on the public-pension category of the Private Equity State Risk Index (PE share of pension assets, fee disclosure including carried interest, responsible contractor policy; FY2021).','Private Equity Stakeholder Project, privateequityrisk.org']
   ];
   M.forEach(([id,label,sector,base,evidence,source]) => g.addNode({id,type:'Mechanism',label,sector,base,evidence,source}));
 
@@ -477,7 +505,8 @@ function seedGraph(){
    ['O_coal','Coal share of electricity','Energy','% of generation',42,'2024',15,'US share, 2024',-1,2,8,'EIA',[[2014,85],[2024,42]]],
    ['O_dc','Data-center tax breaks','Technology','$M per year',561,'2025 (Amazon alone)',0,'no special exemption',-1,0,2,'Indiana Capital Chronicle; IBJ',[]],
    ['O_child','Infant care cost','Families','% of income',14.4,'2026 report',7,'HHS 7% affordability benchmark',-1,2,6,'Child Care Aware via AHR; HHS',[]],
-   ['O_toxic','Toxic releases','Planet','million lbs',101,'2023',79.8,'2014–23 national rate of decline applied',-1,1,5,'EPA TRI; CEHN',[]]
+   ['O_toxic','Toxic releases','Planet','million lbs',101,'2023',79.8,'2014–23 national rate of decline applied',-1,1,5,'EPA TRI; CEHN',[]],
+   ['O_pesp','Private equity state risk score','Power','score of 100',62,'PESP index',50,'top of the index\'s Medium band (26–50)',-1,2,5,'Private Equity State Risk Index (PESP); categories: workers 42, health care 50, housing 51, pensions 80',[]]
   ];
   O.forEach(([id,label,sector,unit,base,baseYear,bench,benchLabel,dir,lag,tau,source,hist]) => g.addNode({id,type:'Outcome',label,sector,unit,base,baseYear,bench,benchLabel,dir,lag,tau,source,hist}));
 
@@ -487,7 +516,7 @@ function seedGraph(){
     M_bank:{P1:.2,P2:.3}, M_labor:{P1:.4,P2:.2}, M_layoff:{P1:.3,P3:.5}, M_rent:{P1:.5,P2:.5,P4:.3},
     M_util:{P1:.4,P2:.4,P3:.3}, M_dc:{P1:.3,P2:.6,P4:.4}, M_priv:{P1:.3,P2:.4,P3:.3},
     M_ag:{P1:.3,P3:.4}, M_toxic:{P1:.5,P3:.5}, M_childcare:{P1:.2,P3:.2}, M_exempt:{P2:.5,P4:.5},
-    M_opacity:{P2:.8,P4:.3}, M_food:{P1:.3}
+    M_opacity:{P2:.8,P4:.3}, M_food:{P1:.3}, M_pension:{P1:.2,P2:.7,P4:.4}
   };
   const why = {P1:'Strict liability removes the profit from the practice',P2:'Disclosure exposes the practice to markets, voters and courts',P3:'Repair duty makes the harm costly to the actor',P4:'Closes the structural workaround'};
   for (const [m, ps] of Object.entries(mit)) for (const [p, w] of Object.entries(ps)) g.addEdge({source:p,target:m,rel:'MITIGATES',w,conf:'assumed',basis:why[p]});
@@ -512,9 +541,35 @@ function seedGraph(){
     O_coal:{M_util:.60,M_dc:.20},
     O_dc:{M_dc:.90},
     O_child:{M_childcare:.50},
-    O_toxic:{M_toxic:.70,M_ag:.10}
+    O_toxic:{M_toxic:.70,M_ag:.10},
+    O_pesp:{M_pension:.25,M_hosp:.12,M_nh:.12,M_rent:.12,M_layoff:.10}
   };
   for (const [o, ms] of Object.entries(drv)) for (const [m, w] of Object.entries(ms)) g.addEdge({source:m,target:o,rel:'DRIVES',w,conf:'assumed',basis:'Share of the gap to the benchmark this mechanism explains'});
+  // Modern-day monarchs (MDM): illustrative archetypes, not real people or companies.
+  // [id, label, kind, sector, role, direct influence (position), indirect influence (payment), via position, via payment, [disclosure delivered, harm record, repair, substance, responsiveness], {mechanism: share operated}]
+  const MDM = [
+   ['MM_hosp','Dominant regional hospital system','Institution','Healthcare','Runs the main hospitals in a county under a state-approved merger',.85,.60,'About three-quarters of a county\'s inpatient market','Lobbied for the state law that shields its merger from antitrust review',[35,30,30,25,45],{M_hosp:.5,M_exempt:.4,M_opacity:.15}],
+   ['MM_cnty','County hospital holding nursing-home licenses','Institution','Healthcare','Holds licenses for dozens of homes run by private operators',.60,.40,'Licensed owner of homes it does not run','Opposed disclosure of where the supplemental funds go',[25,30,25,20,35],{M_nh:.7,M_opacity:.1}],
+   ['MM_pe','Private-equity owner of care providers','Institution','Healthcare','Buys and rolls up care homes, practices and disability services',.55,.50,'Controls a platform of providers through fund vehicles','Fund-level fees and trade-group lobbying',[20,35,25,20,35],{M_hosp:.15,M_nh:.2,M_rent:.1,M_pension:.4}],
+   ['MM_pension','Public pension board investing in private equity','Institution','Public pensions','Allocates public retirement money to private-equity funds',.50,.10,'Decides where teachers\' and public workers\' savings go','Little; influence runs through the managers it hires',[45,60,55,50,60],{M_pension:.5}],
+   ['MM_payday','Out-of-state payday lending chain','Institution','Finance','Operates storefront and online high-cost lending',.50,.70,'A storefront network in low-income neighborhoods','Lobbying that won and kept the 2002 carve-out',[30,20,15,25,35],{M_payday:.7,M_opacity:.1}],
+   ['MM_landlord','Institutional single-family landlord','Institution','Housing','Owns thousands of rental homes through layered LLCs',.50,.30,'Large share of rentals in some neighborhoods','Industry association campaigns against tenant rules',[20,30,30,20,40],{M_rent:.6,M_opacity:.15}],
+   ['MM_util','Investor-owned electric utility','Institution','Energy','Holds a monopoly service territory',.90,.70,'Sole electricity provider for its territory','Rate-case influence, political giving and hiring former regulators',[45,40,35,40,50],{M_util:.7,M_dc:.2,M_opacity:.2}],
+   ['MM_dc','Hyperscale data-center operator','Institution','Technology','Builds multi-billion-dollar campuses',.70,.60,'Single largest new load on a regional grid','Negotiates incentives and power contracts under confidentiality',[30,45,40,30,45],{M_dc:.6,M_opacity:.15}],
+   ['MM_conc','Infrastructure concession fund','Institution','Public sector','Leases public assets for decades',.60,.30,'Sets tolls on a public road for 75 years','Bids shaped the authorizing legislation',[40,50,40,40,50],{M_priv:.6}],
+   ['MM_mfr','Large manufacturer closing plants','Institution','Labor','Moves production and closes plants',.55,.50,'Largest employer in several towns','Incentive packages tied to promises it can exit',[45,45,30,50,45],{M_layoff:.5,M_labor:.3}],
+   ['MM_steel','Industrial polluter','Institution','Planet','Runs heavy industry on a lakeshore or river',.60,.40,'Permit holder for large toxic releases','Influence over permit terms and enforcement',[50,35,35,45,45],{M_toxic:.6}],
+   ['MM_agri','Livestock integrator','Institution','Food system','Contracts with many confined feeding sites',.50,.40,'Sets terms for growers it contracts with','Lobbying on confined feeding rules and county zoning',[35,40,35,40,45],{M_ag:.6,M_food:.2}],
+   ['MM_bank','Consolidating bank holding company','Institution','Finance','Acquires community banks and closes branches',.50,.30,'Leading deposit share in several counties','Merger approvals with little community review',[55,60,50,55,55],{M_bank:.7}],
+   ['MM_donor','Statehouse mega-donor','Individual','Governance','Funds campaigns and advocacy groups',.20,.90,'Few formal positions','Campaign and PAC spending that shapes labor and tax law',[30,50,40,30,40],{M_opacity:.3,M_labor:.2}],
+   ['MM_chair','Committee chair carrying industry bills','Individual','Governance','Decides which bills get a hearing',.70,.30,'Controls a committee\'s agenda','Campaign contributions from the industries the committee regulates',[50,55,40,40,50],{M_opacity:.15,M_payday:.15,M_dc:.15}],
+   ['MM_revolve','Regulator turned utility executive','Individual','Energy','Moved from rate regulation to a regulated company',.50,.50,'Shaped rate decisions while in office','Later paid by the company it regulated',[40,55,40,40,50],{M_util:.15}],
+   ['MM_lobby','Trade-association lobbyist','Individual','Governance','Writes model bills and organizes industry spending',.10,.80,'No formal office','Coordinates industry money toward lawmakers',[25,50,40,30,45],{M_opacity:.2,M_payday:.1,M_dc:.1}]
+  ];
+  MDM.forEach(([id,label,kind,sector,role,direct,indirect,viaPos,viaPay,raw,ops]) => {
+    g.addNode({id,type:'MDM',label,kind,sector,role,direct,indirect,viaPos,viaPay,raw,archetype:true,power:Math.round(100*Math.min(1,.6*direct+.4*indirect))});
+    for (const [m,w] of Object.entries(ops)) g.addEdge({source:id,target:m,rel:'OPERATES',w,conf:'archetype',basis:'Share of this mechanism the archetype controls (illustrative)'});
+  });
   return g;
 }
 
@@ -528,18 +583,21 @@ const PRESETS = {
   weak:{P1:100,P2:100,P3:100,P4:100,enf:35,cap:45}
 };
 const store = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
-let G = (() => { const saved = store.get('sepa-in-graph'); if (saved) { try { return VGraph.fromJSON(saved); } catch(e){} } return seedGraph(); })();
+let G = (() => { const saved = store.get('sepa-in-graph-v4'); if (saved) { try { return VGraph.fromJSON(saved); } catch(e){} } return seedGraph(); })();
 window.SEPAGraph = G;
 const S = Object.assign({P1:100,P2:100,P3:100,P4:100,enf:80,cap:15,start:2028,year:2036,sel:'O_price',graphMode:'after',sector:'',focus:null,rel:'',exp:'json'}, store.get('sepa-in-state') || {});
-const save = () => { store.set('sepa-in-state', {P1:S.P1,P2:S.P2,P3:S.P3,P4:S.P4,enf:S.enf,cap:S.cap,start:S.start,year:S.year,sel:S.sel}); };
-const saveGraph = () => store.set('sepa-in-graph', G.toJSON());
+const save = () => { store.set('sepa-in-state', {P1:S.P1,P2:S.P2,P3:S.P3,P4:S.P4,enf:S.enf,cap:S.cap,start:S.start,year:S.year,sel:S.sel,mdmCap:S.mdmCap}); };
+const saveGraph = () => store.set('sepa-in-graph-v4', G.toJSON());
 
 /* ============================================================
    4. CAUSAL MODEL
    ============================================================ */
 function run(over = {}){
   const s = Object.assign({}, S, over);
-  const E = (s.enf/100) * (1 - s.cap/100);
+  const mdms = G.byType('MDM');
+  const pressure = mdms.length ? d3.sum(mdms, m => m.indirect * m.power) / d3.sum(mdms, m => m.power) : 0;
+  const capEff = Math.min(.9, s.cap/100 + (s.mdmCap === false ? 0 : .25 * pressure * (1 - (s.P2/100) * (s.enf/100))));
+  const E = (s.enf/100) * (1 - capEff);
   const act = {}, red = {};
   for (const m of G.byType('Mechanism')) {
     let rem = 1;
@@ -559,7 +617,22 @@ function run(over = {}){
     const closure = Math.min(1, d3.sum(parts, p => p.c));
     out[o.id] = {closure, covered, parts};
   }
-  return {E, act, red, out};
+  const mdm = {};
+  for (const m of mdms) mdm[m.id] = trustOf(m, s, E, red);
+  return {E, capEff, pressure, act, red, out, mdm};
+}
+const TCOMP = [['transparency','Transparency','Art. 2'],['harm','Harm record','Art. 1'],['repair','Repair','Art. 3'],['substance','Substance over form','Rule'],['resp','Responsiveness','Process']];
+const expOf = p => 20 + .8*p;
+function trustOf(m, s, E, red){
+  const ops = G.out(m.id, 'OPERATES'); const wsum = d3.sum(ops, e => e.w) || 1;
+  const mr = d3.sum(ops, e => e.w * (red[e.target] || 0)) / wsum;
+  const [d,h,r,sub,rs] = m.raw, ex = expOf(m.power);
+  const comp = (dd,hh,rr,ss,rr2) => ({transparency:Math.min(100, dd/ex*100), harm:hh, repair:rr, substance:ss, resp:rr2});
+  const before = comp(d,h,r,sub,rs);
+  const dA = d + (ex - d) * Math.max(0, (s.P2/100) * E);
+  const after = comp(Math.min(100,dA), h + (100-h)*mr, r + (100-r)*(s.P3/100)*E, sub + (100-sub)*(s.P4/100)*E, rs + (100-rs)*.5*E);
+  const idx = c => d3.mean(TCOMP, ([k]) => c[k]);
+  return {before, after, tb:idx(before), ta:idx(after), mr};
 }
 const ramp = (o, t, start) => { const x = t - start - o.lag; return x <= 0 ? 0 : 1 - Math.exp(-x / Math.max(.5, o.tau)); };
 const valueAt = (o, R, t) => o.base - (o.base - o.bench) * R.out[o.id].closure * ramp(o, t, S.start);
@@ -573,9 +646,11 @@ const ctlIds = ['P1','P2','P3','P4','enf','cap','start','year'];
 function syncControls(){
   ctlIds.forEach(k => { const el = document.getElementById('s-' + k); el.value = S[k]; document.getElementById('v-' + k).textContent = (k === 'start' || k === 'year') ? S[k] : S[k] + '%'; });
   document.getElementById('s-year').min = S.start;
+  document.getElementById('s-mdm').checked = S.mdmCap !== false;
   if (S.year < S.start) S.year = S.start;
   document.querySelectorAll('#presets button').forEach(b => { const p = PRESETS[b.dataset.preset]; b.setAttribute('aria-pressed', Object.keys(p).every(k => S[k] === p[k])); });
 }
+document.getElementById('s-mdm').addEventListener('change', e => { S.mdmCap = e.target.checked; renderAll(); });
 ctlIds.forEach(k => document.getElementById('s-' + k).addEventListener('input', e => { S[k] = +e.target.value; if (k === 'start' && S.year < S.start) S.year = S.start; renderAll(); }));
 document.querySelectorAll('#presets button').forEach(b => b.addEventListener('click', () => { Object.assign(S, PRESETS[b.dataset.preset]); renderAll(); }));
 
@@ -592,6 +667,7 @@ function renderBeforeAfter(R){
   document.getElementById('k-mech').textContent = mech.filter(m => R.red[m.id] >= .5).length;
   document.getElementById('k-mech-n').textContent = mech.length;
   document.getElementById('k-enf').textContent = d3.format('.0%')(R.E);
+  document.getElementById('v-press').textContent = '+' + d3.format('.1%')(Math.max(0, R.capEff - S.cap/100)) + ' capture';
   document.getElementById('k-unc').textContent = outs.filter(o => R.out[o.id].covered < .5).length + ' of ' + outs.length;
   document.querySelectorAll('.yr').forEach(e => e.textContent = S.year);
 
@@ -668,18 +744,19 @@ function drawMechBars(R){
 /* ============================================================
    7. GRAPH VIEW (force layout, layered)
    ============================================================ */
-const typeColor = {Provision:'var(--prov)',Enabler:'var(--enab)',Mechanism:'var(--mech)',Outcome:'var(--out)'};
-const layerX = {Enabler:.07,Provision:.25,Mechanism:.42,Outcome:.74};
+const typeColor = {Provision:'var(--prov)',Enabler:'var(--enab)',Mechanism:'var(--mech)',Outcome:'var(--out)',MDM:'var(--mdm)'};
+const layerX = {Enabler:.07,Provision:.25,MDM:.25,Mechanism:.42,Outcome:.74};
 function renderGraph(R){
   const host = document.getElementById('graph'); const tip = host.querySelector('.tip');
   host.querySelectorAll('svg').forEach(s => s.remove());
   const W = host.clientWidth || 800, H = host.clientHeight || 640;
-  const sectorOk = n => !S.sector || n.sector === S.sector || n.type === 'Provision' || n.type === 'Enabler';
+  const layerOk = n => S.layer === 'mdm' ? (n.type !== 'Provision' && n.type !== 'Enabler') : n.type !== 'MDM';
+  const sectorOk = n => layerOk(n) && (!S.sector || n.sector === S.sector || n.type === 'Provision' || n.type === 'Enabler');
   let nodes = [...G.nodes.values()].filter(sectorOk).map(n => Object.assign({}, n));
   if (S.sector) { // keep outcomes/mechanisms linked to sector
     const keep = new Set(nodes.map(n => n.id));
     G.edges.forEach(e => { if (keep.has(e.source) && G.node(e.target).type === 'Outcome') keep.add(e.target); });
-    nodes = [...G.nodes.values()].filter(n => keep.has(n.id)).map(n => Object.assign({}, n));
+    nodes = [...G.nodes.values()].filter(n => keep.has(n.id) && layerOk(n)).map(n => Object.assign({}, n));
   }
   const ids = new Set(nodes.map(n => n.id));
   const links = G.edges.filter(e => ids.has(e.source) && ids.has(e.target)).map(e => Object.assign({}, e));
@@ -689,6 +766,7 @@ function renderGraph(R){
     if (e.rel === 'DRIVES') { const m = G.node(e.source); return e.w * (after ? R.act[m.id]/m.base : 1); }
     if (e.rel === 'ENABLES') { const m = G.node(e.source); return e.w * (after ? R.act[m.id]/m.base : 1); }
     if (e.rel === 'ENFORCES') return after ? R.E : 0;
+    if (e.rel === 'OPERATES') { const m = G.node(e.target); return e.w * (after ? R.act[m.id]/m.base : 1); }
     return e.w;
   };
   // focus: nodes on any path through S.focus
@@ -704,23 +782,24 @@ function renderGraph(R){
   const g = svg.append('g');
   svg.call(d3.zoom().scaleExtent([.4,3]).on('zoom', ev => g.attr('transform', ev.transform)));
   const link = g.append('g').selectAll('line').data(links).join('line')
-    .style('stroke', e => e.rel==='MITIGATES'||e.rel==='ENFORCES' ? 'var(--prov)' : e.rel==='DRIVES' ? 'var(--mech)' : 'var(--muted)')
+    .style('stroke', e => e.rel==='MITIGATES'||e.rel==='ENFORCES' ? 'var(--prov)' : e.rel==='DRIVES' ? 'var(--mech)' : e.rel==='OPERATES' ? 'var(--mdm)' : 'var(--muted)')
     .attr('stroke-dasharray', e => e.rel==='ENABLES' ? '4 3' : null)
     .attr('stroke-width', e => .6 + 4*strength(e))
     .style('opacity', e => hl ? (hl.has(e.source + '>' + e.target) ? .9 : .05) : (.15 + .6*Math.min(1, strength(e)+.05)))
     .attr('marker-end', e => `url(#ar-${e.rel==='MITIGATES'||e.rel==='ENFORCES'?'mit':e.rel==='DRIVES'?'drv':'en'})`);
-  const rad = n => n.type==='Outcome' ? 9 : n.type==='Mechanism' ? 5 + 9*(after ? R.act[n.id] : n.base) : 11;
+  const rad = n => n.type==='Outcome' ? 9 : n.type==='Mechanism' ? 5 + 9*(after ? R.act[n.id] : n.base) : n.type==='MDM' ? 4 + n.power/12 : 11;
   const node = g.append('g').selectAll('g').data(nodes).join('g').attr('tabindex',0).attr('role','button').attr('aria-label', n => n.type + ': ' + n.label).style('cursor','pointer')
     .style('opacity', n => hl ? (hl.has(n.id) ? 1 : .15) : 1);
+  node.append('title').text(n => n.label);
   node.append('circle').attr('r', rad).style('fill', n => typeColor[n.type]).style('fill-opacity', n => n.type==='Mechanism' ? .35 + .65*((after ? R.act[n.id] : n.base)) : .9).style('stroke', n => n.id === S.focus ? 'var(--fg)' : 'var(--panel)').attr('stroke-width', n => n.id === S.focus ? 2.5 : 1.5);
-  node.append('text').text(n => n.type==='Enabler' ? 'Enforcement' : n.label.length > 34 ? n.label.slice(0,32) + '…' : n.label).attr('x', n => n.type==='Outcome'||n.type==='Mechanism' ? rad(n)+5 : n.type==='Provision' ? -14 : 0).attr('y', n => n.type==='Enabler' ? 24 : 4)
-    .attr('text-anchor', n => n.type==='Outcome'||n.type==='Mechanism' ? 'start' : n.type==='Provision' ? 'end' : 'middle').style('fill','var(--fg)').style('font-size','10.5px').style('pointer-events','none');
+  node.append('text').text(n => { if (n.type==='Enabler') return 'Enforcement'; const lim = n.type==='MDM' ? Math.max(8, Math.floor((W*layerX.MDM - rad(n) - 8)/6)) : 34; return n.label.length > lim ? n.label.slice(0,lim-2) + '…' : n.label; }).attr('x', n => n.type==='Outcome'||n.type==='Mechanism' ? rad(n)+5 : (n.type==='Provision'||n.type==='MDM') ? -(rad(n)+5) : 0).attr('y', n => n.type==='Enabler' ? 24 : 4)
+    .attr('text-anchor', n => n.type==='Outcome'||n.type==='Mechanism' ? 'start' : (n.type==='Provision'||n.type==='MDM') ? 'end' : 'middle').style('fill','var(--fg)').style('font-size','10.5px').style('pointer-events','none');
   node.on('click', (ev, n) => { S.focus = S.focus === n.id ? null : n.id; renderAll(); })
       .on('keydown', (ev, n) => { if (ev.key === 'Enter') { S.focus = n.id; renderAll(); } })
-      .on('pointerenter', (ev, n) => { tip.hidden = false; tip.textContent = n.label + (n.type==='Mechanism' ? ` · activation ${d3.format('.0%')(n.base)} → ${d3.format('.0%')(R.act[n.id])}` : n.type==='Outcome' ? ` · ${fmt(n.base,n)} → ${fmt(valueAt(n,R,S.year),n)} ${n.unit} by ${S.year}` : ''); const [px,py] = d3.pointer(ev, host); tip.style.left = Math.min(px+10, W-290) + 'px'; tip.style.top = (py+10) + 'px'; })
+      .on('pointerenter', (ev, n) => { tip.hidden = false; tip.textContent = n.label + (n.type==='Mechanism' ? ` · activation ${d3.format('.0%')(n.base)} → ${d3.format('.0%')(R.act[n.id])}` : n.type==='Outcome' ? ` · ${fmt(n.base,n)} → ${fmt(valueAt(n,R,S.year),n)} ${n.unit} by ${S.year}` : n.type==='MDM' ? ` · power ${n.power} · trust ${d3.format('.0f')(R.mdm[n.id].tb)} → ${d3.format('.0f')(R.mdm[n.id].ta)}` : ''); const [px,py] = d3.pointer(ev, host); tip.style.left = Math.min(px+10, W-290) + 'px'; tip.style.top = (py+10) + 'px'; })
       .on('pointerleave', () => tip.hidden = true);
   // deterministic layered layout: columns by type, rows ordered to reduce crossings
-  const cols = {Enabler:[],Provision:[],Mechanism:[],Outcome:[]};
+  const cols = {Enabler:[],Provision:[],MDM:[],Mechanism:[],Outcome:[]};
   nodes.forEach(n => cols[n.type].push(n));
   cols.Provision.sort((a,b) => a.id.localeCompare(b.id));
   cols.Mechanism.sort((a,b) => (a.sector||'').localeCompare(b.sector||'') || a.label.localeCompare(b.label));
@@ -733,6 +812,8 @@ function renderGraph(R){
   const provSpan = Math.min(H-48, 70*cols.Provision.length);
   cols.Provision.forEach((d,i) => { d.x = W*layerX.Provision; d.y = H/2 - provSpan/2 + (i+.5)*provSpan/cols.Provision.length; });
   cols.Enabler.forEach(d => { d.x = W*layerX.Enabler; d.y = H/2; });
+  cols.MDM.sort((a,b) => (a.kind||'').localeCompare(b.kind||'') || b.power - a.power);
+  place(cols.MDM, layerX.MDM);
   const byId = new Map(nodes.map(n => [n.id, n]));
   links.forEach(l => { l.source = byId.get(l.source); l.target = byId.get(l.target); });
   const draw = () => {
@@ -753,6 +834,7 @@ function renderInspector(R){
   const add = (label, text) => { const p = document.createElement('p'); p.style.margin='6px 0'; const b = document.createElement('b'); b.textContent = label + ': '; p.append(b, document.createTextNode(text)); el.appendChild(p); };
   if (n.desc) add('Rule', n.desc);
   if (n.type === 'Mechanism') { add('Evidence', n.evidence); add('Source', n.source); add('Activation', `${d3.format('.0%')(n.base)} before → ${d3.format('.0%')(R.act[n.id])} after (−${d3.format('.0%')(R.red[n.id])})`); }
+  if (n.type === 'MDM') { add('Role', n.role); add('Direct influence (position)', d3.format('.0%')(n.direct) + ' · ' + n.viaPos); add('Indirect influence (payment)', d3.format('.0%')(n.indirect) + ' · ' + n.viaPay); add('Power', n.power + ' of 100'); add('Trust index', d3.format('.0f')(R.mdm[n.id].tb) + ' before → ' + d3.format('.0f')(R.mdm[n.id].ta) + ' after'); add('Note', 'Illustrative archetype, not a real person or company.'); }
   if (n.type === 'Outcome') { add('Before', `${fmt(n.base,n)} ${n.unit} (${n.baseYear}; ${n.source})`); add('Benchmark', `${fmt(n.bench,n)} (${n.benchLabel})`); add(`SEPA by ${S.year}`, `${fmt(valueAt(n,R,S.year),n)} ${n.unit}`); add('Reachable by SEPA', d3.format('.0%')(R.out[n.id].covered) + ' of the gap; the rest has other causes'); }
   const list = (title, edges, end) => { if (!edges.length) return; const t = document.createElement('b'); t.textContent = title; const ul = document.createElement('ul'); edges.forEach(e => { const li = document.createElement('li'); li.textContent = `${G.node(e[end]).label} (${e.rel.toLowerCase()}, w ${e.w})`; ul.appendChild(li); }); el.append(t, ul); };
   list('Caused or shaped by', G.in(n.id), 'source');
@@ -843,6 +925,8 @@ document.getElementById('d-resetw').onclick = () => { G = seedGraph(); window.SE
 /* graph controls */
 document.getElementById('g-before').onclick = () => { S.graphMode = 'before'; renderAll(); };
 document.getElementById('g-after').onclick = () => { S.graphMode = 'after'; renderAll(); };
+document.getElementById('g-lsepa').onclick = () => { S.layer = 'sepa'; S.focus = null; renderAll(); };
+document.getElementById('g-lmdm').onclick = () => { S.layer = 'mdm'; S.focus = null; renderAll(); };
 document.getElementById('g-reset').onclick = () => { S.focus = null; renderAll(); };
 (() => { const sel = document.getElementById('g-sector'); sel.add(new Option('All sectors','')); [...new Set(G.byType('Mechanism').map(m => m.sector))].sort().forEach(s => sel.add(new Option(s))); sel.onchange = () => { S.sector = sel.value; S.focus = null; renderAll(); }; })();
 
@@ -857,9 +941,10 @@ function renderAll(){
   const p = S.page || 'overview';
   if (p === 'overview') renderOverview(R);
   if (p === 'before-after') renderBeforeAfter(R);
-  if (p === 'graph') { document.getElementById('g-before').classList.toggle('on', S.graphMode==='before'); document.getElementById('g-after').classList.toggle('on', S.graphMode==='after'); renderGraph(R); }
+  if (p === 'graph') { document.getElementById('g-before').classList.toggle('on', S.graphMode==='before'); document.getElementById('g-lsepa').classList.toggle('on', S.layer!=='mdm'); document.getElementById('g-lmdm').classList.toggle('on', S.layer==='mdm'); document.getElementById('g-after').classList.toggle('on', S.graphMode==='after'); renderGraph(R); }
   if (p === 'analysis') renderAnalysis(R);
   if (p === 'trace') renderTrace(R);
+  if (p === 'mdm') renderMDM(R);
   if (p === 'data') renderData();
   if (p === 'architecture') renderArchitecture(R);
 }
@@ -881,7 +966,7 @@ const DOCS=[
 ];
 const NAV=[
  ['00 · Start here',[['overview','OV','Overview','The problem, the approach and the SEPA core applied to Indiana.']]],
- ['01 · Indiana pilot',[['before-after','BA','Before and after','Set the scenario and compare outcomes.'],['graph','CG','Causal graph','Provisions, mechanisms and outcomes as one graph.'],['analysis','CA','Causal analysis','What closes each gap, and which provision matters.'],['trace','TR','End-to-end trace','Each mechanism traced to today\'s law and its gap.']]],
+ ['01 · Indiana pilot',[['before-after','BA','Before and after','Set the scenario and compare outcomes.'],['graph','CG','Causal graph','Provisions, mechanisms and outcomes as one graph.'],['analysis','CA','Causal analysis','What closes each gap, and which provision matters.'],['trace','TR','End-to-end trace','Each mechanism traced to today\'s law and its gap.'],['mdm','MM','Modern-day monarchs','Who holds the power, how much they disclose.']]],
  ['02 · Model',[['data','GD','Graph data','Edit weights; export JSON or Turtle.'],['method','MD','Model and method','Every formula the pilot runs.']]],
  ['03 · Reference',[['sources','SR','Sources','Where the Indiana figures come from.'],['releases','RN','Release notes','What changed in each release.']]],
  ['04 · Policy architecture and SEPA',[['architecture','AR','Policy architecture','The eight viewpoints applied to this pilot.',1],...DOCS.map(([c,n,d])=>['doc-'+c,c,n,d+' Opens as a PDF.'])]]
@@ -936,8 +1021,61 @@ const TRACE=[
  ['M_opacity','Confidential incentive terms (IEDC), sealed utility deals, killed disclosure bills.','Secrecy shields every other mechanism.','Art. 2 is the core fix: disclosure that rises with power.'],
  ['M_bank','Federal and state bank merger review.','Branch loss in rural and low-income areas is not weighed.','Art. 2 and Art. 1 apply weakly. Mostly outside SEPA\'s core.'],
  ['M_food','No state grocery-access law.','Food deserts persist where stores close.','Art. 1 applies weakly. Mostly a matter of public investment.'],
- ['M_childcare','Child-care subsidies and licensing (FSSA).','The gap is mainly public underinvestment, not exploitation by a concentrated actor.','Largely outside SEPA\'s core.']
+ ['M_pension','Indiana public pension boards may invest in private equity; fee reporting leaves out carried interest.','Hidden fees and no responsible contractor policy (PESP pension score 80 of 100).','Art. 2 requires full fee and carry disclosure; Art. 1 covers harm in portfolio companies.'],
+ ['M_childcare','Child-care subsidies and licensing (FSSA).','The gap is mainly public underinvestment, not exploitation by a modern-day monarch.','Largely outside SEPA\'s core.']
 ];
+
+function renderMDM(R){
+  const ms=G.byType('MDM'); const f0=d3.format('.0f'), pc=d3.format('.0%');
+  const ind=ms.filter(m=>m.kind==='Individual').length;
+  $('mk-n').textContent=ms.length; $('mk-n-sub').textContent=`${ms.length-ind} institutions, ${ind} individuals`;
+  $('mk-cap').textContent='+'+d3.format('.1%')(Math.max(0,R.capEff-S.cap/100));
+  $('mk-trust').textContent=f0(d3.mean(ms,m=>R.mdm[m.id].tb))+' → '+f0(d3.mean(ms,m=>R.mdm[m.id].ta));
+  const disc=k=>d3.format('.0%')(d3.mean(ms,m=>R.mdm[m.id][k].transparency)/100);
+  $('mk-disc').textContent=`${disc('before')} → ${disc('after')}`;
+  const col=d3.scaleLinear().domain([20,50,80]).range(['#b3261e','#c08a00','#2e7d32']).clamp(true);
+  // scatter
+  const el=$('mdm-scatter'); el.replaceChildren();
+  const W=Math.max(320,el.clientWidth||600), H=360, m={l:44,r:16,t:12,b:40};
+  const x=d3.scaleLinear().domain([0,1]).range([m.l,W-m.r]), y=d3.scaleLinear().domain([0,1]).range([H-m.b,m.t]);
+  const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H).attr('role','img').attr('aria-label','Modern-day monarchs by influence through position and through payment');
+  svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).ticks(5,'%')).call(g=>g.select('.domain').remove());
+  svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5,'%')).call(g=>g.select('.domain').remove());
+  svg.append('text').attr('x',W-m.r).attr('y',H-6).attr('text-anchor','end').attr('class','cap').style('fill','var(--muted)').text('Through position →');
+  svg.append('text').attr('x',m.l+4).attr('y',m.t+10).attr('class','cap').style('fill','var(--muted)').text('↑ Through payment');
+  const pts=ms.map(n=>({n,cx:x(n.direct),cy:y(n.indirect),r:4+n.power/10}));
+  svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx',d=>d.cx).attr('cy',d=>d.cy).attr('r',d=>d.r)
+    .style('fill',d=>col(R.mdm[d.n.id].ta)).style('fill-opacity',.75).style('stroke',d=>d.n.kind==='Individual'?'var(--fg)':'var(--panel)').attr('stroke-width',d=>d.n.kind==='Individual'?1.5:1)
+    .style('cursor','pointer').on('click',(e,d)=>{const r=document.getElementById('row-'+d.n.id); if(r){r.scrollIntoView({block:'center',behavior:'smooth'}); r.classList.add('hl'); setTimeout(()=>r.classList.remove('hl'),1600);}})
+    .append('title').text(d=>`${d.n.label}: power ${d.n.power}, trust ${f0(R.mdm[d.n.id].tb)} → ${f0(R.mdm[d.n.id].ta)}`);
+  // labels with simple collision avoidance
+  const placed=[]; const lab=pts.slice().sort((a,b)=>b.n.power-a.n.power);
+  const lg=svg.append('g');
+  lab.forEach(d=>{const txt=d.n.label.length>30?d.n.label.slice(0,28)+'…':d.n.label; const w=txt.length*5.6; let lx=d.cx+d.r+4, anchor='start'; if(lx+w>W-m.r){lx=d.cx-d.r-4; anchor='end';}
+    const x0=anchor==='start'?lx:lx-w; let ly=d.cy+3, ok=false;
+    for(const dy of [0,-11,11,-22,22,-33,33]){const yy=d.cy+3+dy; if(!placed.some(p=>x0<p.x1&&x0+w>p.x0&&Math.abs(yy-p.y)<11)){ly=yy;ok=true;break;}}
+    if(!ok) return; placed.push({x0,x1:x0+w,y:ly});
+    lg.append('text').attr('x',lx).attr('y',ly).attr('text-anchor',anchor).style('font-size','10px').style('fill','var(--fg)').text(txt);});
+  // ledger table
+  $('mdm-tb').innerHTML=ms.slice().sort((a,b)=>b.power-a.power).map(n=>{const t=R.mdm[n.id]; const ops=G.out(n.id,'OPERATES').map(e=>G.node(e.target).label).join('; ');
+    const due=expOf(n.power), given=n.raw[0];
+    return `<tr id="row-${n.id}"><td><b>${escH(n.label)}</b><div class="cap muted">${escH(n.kind)} · ${escH(n.role)}</div></td><td>${n.power}</td><td class="cap">${pc(n.direct)} · ${escH(n.viaPos)}</td><td class="cap">${pc(n.indirect)} · ${escH(n.viaPay)}</td><td>${f0(due)} / ${f0(given)}</td><td class="col-cur"><span class="chip" style="background:${col(t.tb)};color:#fff">${f0(t.tb)}</span></td><td class="col-sepa"><span class="chip" style="background:${col(t.ta)};color:#fff">${f0(t.ta)}</span></td><td class="cap">${escH(ops)}</td></tr>`;}).join('');
+  // mechanism control
+  const rows=G.byType('Mechanism').map(mc=>{const ins=G.in(mc.id,'OPERATES'); const pos=d3.sum(ins.filter(e=>G.node(e.source).direct>=G.node(e.source).indirect),e=>e.w); const pay=d3.sum(ins,e=>e.w)-pos; return {k:mc.label,pos:Math.min(1,pos),pay:Math.min(1-Math.min(1,pos),pay)};}).filter(r=>r.pos+r.pay>0).sort((a,b)=>(b.pos+b.pay)-(a.pos+a.pay));
+  const el2=$('mdm-mech'); el2.replaceChildren();
+  const W2=Math.max(320,el2.clientWidth||600), rh=22, H2=rows.length*rh+40, lw=Math.min(240,W2*.42);
+  const x2=d3.scaleLinear().domain([0,1]).range([lw,W2-40]);
+  const s2=d3.select(el2).append('svg').attr('viewBox',`0 0 ${W2} ${H2}`).attr('height',H2).attr('role','img').attr('aria-label','Share of each mechanism controlled by modern-day monarchs');
+  const maxc=Math.floor((lw-8)/6.2);
+  rows.forEach((r,i)=>{const yy=i*rh+4; s2.append('text').attr('x',lw-6).attr('y',yy+13).attr('text-anchor','end').style('font-size','11px').style('fill','var(--fg)').text(r.k.length>maxc?r.k.slice(0,maxc-1)+'…':r.k).append('title').text(r.k);
+    s2.append('rect').attr('x',x2(0)).attr('y',yy+3).attr('width',x2(r.pos)-x2(0)).attr('height',14).style('fill','var(--mdm)');
+    s2.append('rect').attr('x',x2(r.pos)).attr('y',yy+3).attr('width',x2(r.pos+r.pay)-x2(r.pos)).attr('height',14).style('fill','var(--mdm)').style('fill-opacity',.4);
+    s2.append('text').attr('x',x2(r.pos+r.pay)+4).attr('y',yy+14).style('font-size','10.5px').style('fill','var(--muted)').text(pc(r.pos+r.pay));});
+  const ly2=rows.length*rh+20; s2.append('rect').attr('x',lw).attr('y',ly2).attr('width',12).attr('height',10).style('fill','var(--mdm)'); s2.append('text').attr('x',lw+16).attr('y',ly2+9).style('font-size','10.5px').style('fill','var(--fg)').text('Mainly through position');
+  s2.append('rect').attr('x',lw+150).attr('y',ly2).attr('width',12).attr('height',10).style('fill','var(--mdm)').style('fill-opacity',.4); s2.append('text').attr('x',lw+166).attr('y',ly2+9).style('font-size','10.5px').style('fill','var(--fg)').text('Mainly through payment');
+  // PESP
+  hbars($('mdm-pesp'),[{k:'Overall',v:.62},{k:'Workers and jobs',v:.42},{k:'Health care',v:.50},{k:'Housing',v:.51},{k:'Public pensions',v:.80}],{max:1,label:'PESP Indiana risk scores'});
+}
 function renderTrace(R){
   $('tr').innerHTML=TRACE.map(([id,c,g,s])=>{const m=G.node(id);if(!m)return'';const r=R.red[id];const cls=r>=.5?'ok':r>=.25?'info':'warn';return`<tr><td><b>${escH(m.label)}</b><div class="cap muted">${escH(m.evidence)}</div></td><td class="col-cur">${escH(c)}</td><td class="col-cur">${escH(g)}</td><td class="col-sepa">${escH(s)}</td><td class="col-sepa"><span class="chip ${cls}">−${d3.format('.0%')(r)}</span></td></tr>`}).join('');
 }
