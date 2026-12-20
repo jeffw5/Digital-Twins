@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SEPA Indiana pilot: reversing extraction</title>
-<meta name="claude:search" content="A policy dashboard with left-hand page navigation that tests a draft anti-exploitation legal core against Indiana's 1920–2026 record of extraction economics and exploitation politics. Pages cover an illustrated overview, a before-and-after scenario simulator with sliders for each provision and enforcement, a layered causal graph, causal path analysis, an end-to-end trace from extraction mechanism to today's law and its gap, an editable property graph with JSON and RDF export, the model's formulas, sources and release notes.">
+<meta name="claude:search" content="A policy dashboard with left-hand page navigation that tests a draft anti-exploitation legal core against Indiana's 1920–2026 record of extraction economics and exploitation politics. Pages cover an illustrated overview, a before-and-after scenario simulator with sliders for each provision and enforcement, a layered causal graph, causal path analysis, an end-to-end trace from extraction mechanism to today's law and its gap, an editable property graph with JSON and RDF export, a policy architecture page mapping eight viewpoints to the pilot, an embedded viewer for the SEPA documents, the model's formulas, sources and release notes.">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <style>
 :root{--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:16px;--cds-gap-lg:24px;--cds-gap-xl:32px;--cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:20px;--cds-radius:8px;--cds-font-size-title:26px;--cds-font-size-heading:18px;--cds-font-size-body:15px;--cds-font-size-caption:13px;--serif:Georgia,'Times New Roman',serif;
@@ -113,7 +113,7 @@ tr.sel td{background:color-mix(in srgb,var(--dash-color-1) 12%,transparent)}
 <div class="pd mode-sepa" id="pd">
 <div class="pd-app">
  <aside class="pd-sb" aria-label="Dashboard navigation">
-  <div class="pd-brand"><div class="pd-mark" aria-hidden="true">SEPA</div><div><div class="pd-brand-t">SEPA Indiana Pilot</div><div class="pd-brand-s">Extraction 1920–2026 · Policy Ecosystem</div><span class="pd-vchip">v0.2.0</span></div></div>
+  <div class="pd-brand"><div class="pd-mark" aria-hidden="true">SEPA</div><div><div class="pd-brand-t">SEPA Indiana Pilot</div><div class="pd-brand-s">Extraction 1920–2026 · Policy Ecosystem</div><span class="pd-vchip">v0.3.0</span></div></div>
   <nav id="nav"></nav>
  </aside>
  <main class="pd-main">
@@ -254,6 +254,60 @@ tr.sel td{background:color-mix(in srgb,var(--dash-color-1) 12%,transparent)}
   <div class="pd-twrap"><table><thead><tr><th>Mechanism</th><th class="col-cur">Control today</th><th class="col-cur">Gap</th><th class="col-sepa">SEPA constraint</th><th class="col-sepa">Reduction now</th></tr></thead><tbody id="tr"></tbody></table></div></section>
 </div>
 
+<!-- ================= POLICY ARCHITECTURE ================= -->
+<div class="pd-page" id="page-architecture" hidden>
+ <style>
+.pa-fig{margin:0;background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:10px}
+.pa-fig img{display:block;width:100%;height:auto;border-radius:4px}
+.pa-fig figcaption{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:6px}
+.pa-fig .fallback{font-size:var(--cds-font-size-caption);padding:24px 8px;text-align:center}
+.pa-princ{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--cds-gap-sm)}
+.pa-princ div{background:var(--color-bg);border:1px solid var(--color-border-line);border-left:3px solid var(--dash-color-1);border-radius:var(--cds-radius);padding:var(--cds-pad-sm) var(--cds-pad-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.pa-princ b{display:block;color:var(--color-fg);font-size:var(--cds-font-size-body)}
+ </style>
+ <header class="pd-page-h"><div class="pd-eyebrow">04 · Policy architecture</div><h1>Policy architecture</h1><p class="pd-lede">Where this Indiana pilot sits in the Policy Engineering Reference Architecture: a short legal core run by eight viewpoints that sense, decide, measure and learn. This page maps each viewpoint to what the pilot already builds and what it still needs.</p></header>
+ <section class="pd-card"><h2>Six design principles</h2><p class="pd-sub">From the reference architecture. Every component of the pilot is checked against them.</p>
+  <div class="pa-princ">
+   <div><b>Simple law, engineered measurement</b>The statute states principles; versioned, testable standards hold the detail.</div>
+   <div><b>Law as code, judgment as visible</b>Thresholds, causation and liability tiers stay marked as human decisions. Here, every assumed weight is labeled and editable.</div>
+   <div><b>Control, not just compliance</b>Society is modeled as a control structure, so hazards are found before losses.</div>
+   <div><b>Holonic and polycentric</b>Every level runs the full stack and checks its peers.</div>
+   <div><b>Planet over People over Profit</b>Ecological ceilings are hard limits, social foundations are floors, and gains are never netted across them.</div>
+   <div><b>The architecture is an Actor</b>The system is subject to SEPA itself, including Article 2 transparency.</div>
+  </div></section>
+ <div class="grid2">
+  <figure class="pa-fig"><img src="https://twins.enablingvalue.com/Policy%20Ecosystem/docs/diagrams/01-reference-architecture-viewpoints.png" alt="Reference architecture: the SEPA legal core sets the rules and seven viewpoints do the work" loading="lazy" onerror="this.outerHTML='<div class=&quot;fallback muted&quot;>Diagram hosted on GitHub Pages. <a href=&quot;https://twins.enablingvalue.com/Policy%20Ecosystem/docs/diagrams/01-reference-architecture-viewpoints.png&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Open the viewpoints diagram</a></div>'"><figcaption>The legal core sets the rules; seven viewpoints do the work.</figcaption></figure>
+  <figure class="pa-fig"><img src="https://twins.enablingvalue.com/Policy%20Ecosystem/docs/diagrams/02-holonic-levels.png" alt="Holonic levels: every level runs the full stack and audits its peers" loading="lazy" onerror="this.outerHTML='<div class=&quot;fallback muted&quot;>Diagram hosted on GitHub Pages. <a href=&quot;https://twins.enablingvalue.com/Policy%20Ecosystem/docs/diagrams/02-holonic-levels.png&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Open the holonic levels diagram</a></div>'"><figcaption>Every level runs the full stack and audits its peers.</figcaption></figure>
+ </div>
+ <section class="pd-card"><h2>Eight viewpoints, applied to the Indiana pilot</h2><p class="pd-sub">Status of each viewpoint in this pilot. Click a page name to go there.</p>
+  <div class="pd-twrap"><table><thead><tr><th>Viewpoint</th><th>Concern</th><th>In this Indiana pilot</th><th>Status</th><th>Next</th></tr></thead><tbody id="pa-vp"></tbody></table></div></section>
+ <section class="pd-card"><h2>Holonic levels in Indiana</h2><p class="pd-sub">The same mechanisms show up at every level, and each level has a node that could audit the others.</p>
+  <div class="pd-twrap"><table><thead><tr><th>Level</th><th>Indiana example from this pilot</th><th>Node that would run the stack</th></tr></thead><tbody>
+   <tr><td><b>City</b></td><td>Indianapolis eviction filings, 14.2 per 100 renter households</td><td>City housing office with court filing data</td></tr>
+   <tr><td><b>County</b></td><td>Vigo County hospital merger (≈74% share); county hospitals holding nursing-home licenses</td><td>County health and assessor offices</td></tr>
+   <tr><td><b>State</b></td><td>Payday carve-out, data-center exemption, IURC cost recovery, COPA approval</td><td>A state SEPA office alongside IURC, IDOH and FSSA</td></tr>
+   <tr><td><b>Federal and multistate</b></td><td>FTC merger review; ERISA after Studebaker; EPA TRI</td><td>Federal agencies and peer states auditing Indiana's thresholds</td></tr>
+  </tbody></table></div></section>
+ <section class="pd-card"><h2>Monitoring framework: floors, ceilings and power</h2><p class="pd-sub">The pilot's 14 outcomes placed in the architecture's three domains. Under Planet over People over Profit, the domains are shown side by side and never netted into one score.</p>
+  <div class="pd-twrap"><table><thead><tr><th>Domain</th><th>Limit type</th><th>Outcomes in this pilot</th><th class="n">Average gap closed</th></tr></thead><tbody id="pa-dom"></tbody></table></div></section>
+ <section class="pd-card"><h2>Standard views: built and still to build</h2><p class="pd-sub">The reference architecture's seven standard views, and which ones this pilot provides.</p>
+  <div class="pd-twrap"><table><thead><tr><th>View</th><th>In this pilot</th><th>Status</th></tr></thead><tbody id="pa-views"></tbody></table></div>
+  <p class="note">The full reference architecture, with its evaluation pipeline, scoring rules and safeguards, is in the <a href="#doc-PA">document viewer</a>.</p></section>
+</div>
+
+<!-- ================= DOCUMENT VIEWER ================= -->
+<div class="pd-page" id="page-doc" hidden>
+ <style>
+#doc-frame{width:100%;height:80vh;min-height:520px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg)}
+ </style>
+ <header class="pd-page-h"><div class="pd-eyebrow">04 · Policy architecture and SEPA</div><h1 id="doc-title">Document</h1><p class="pd-lede" id="doc-desc"></p></header>
+ <section class="pd-card">
+  <div class="row" style="margin-bottom:10px"><a class="imp-btn" id="doc-open" href="#" target="_blank" rel="noopener" style="text-decoration:none">Open the PDF on GitHub Pages ↗</a><span class="cap muted" id="doc-src"></span></div>
+  <iframe id="doc-frame" title="Document viewer"></iframe>
+  <p class="note">The PDF is served from the Digital-Twins repository on GitHub Pages. If your viewer blocks embedded documents, use the button above.</p>
+ </section>
+</div>
+
 <!-- ================= DATA ================= -->
 <div class="pd-page" id="page-data" hidden>
  <header class="pd-page-h"><div class="pd-eyebrow">02 · Model</div><h1>Graph data</h1><p class="pd-lede">Every node and edge behind the pilot, in one in-memory property graph you can edit, export and rebuild on.</p></header>
@@ -306,14 +360,16 @@ tr.sel td{background:color-mix(in srgb,var(--dash-color-1) 12%,transparent)}
   <li><a href="https://secure.in.gov/health/mch/files/2024 Infant Mortality Morbidity.pdf">Indiana Dept. of Health</a>: infant mortality 6.3 (2024); <a href="https://ag.purdue.edu/commercialag/home/?p=19554">Purdue</a>: life expectancy 75.6 vs 77.3.</li>
   <li><a href="https://secure.in.gov/oucc/electric/key-cases-by-utility/duke-energy-igcc-project">Indiana OUCC</a>: Edwardsport cost history. <a href="https://lownhospitalsindex.org/wp-content/uploads/2025/04/indiana-state-report-20250415.pdf">Lown Institute</a>: $1.3B a year in nonprofit hospital tax benefits.</li>
  </ol></section>
+ <section class="pd-card"><h2>SEPA and policy architecture documents</h2><p class="pd-sub">From the Digital-Twins repository on GitHub Pages. Each opens in the dashboard's document viewer.</p><ul class="pd-prose cap" style="padding-left:18px;margin:0" id="src-docs"></ul></section>
  <p class="cap muted">SEPA discussion draft by Jeffrey Wallk, The Value Enablement Group. Scenario weights are analyst assumptions for discussion, not estimates.</p>
 </div>
 
 <!-- ================= RELEASES ================= -->
 <div class="pd-page" id="page-releases" hidden>
  <header class="pd-page-h"><div class="pd-eyebrow">03 · Reference</div><h1>Release notes</h1><p class="pd-lede">What changed in each release of this pilot.</p></header>
+ <section class="pd-card"><h2>v0.3.0 · December 20, 2026</h2><ul class="pd-prose cap" style="padding-left:18px;margin:0"><li>New Policy architecture page: the six design principles, the eight viewpoints mapped to this pilot with build status, holonic levels in Indiana, the monitoring framework's floors, ceilings and power domains, and the seven standard views.</li><li>New sidebar section, Policy architecture and SEPA: the reference architecture, integrated engineering framework, SEPA proposal and Addenda A–F, G and H open as PDFs inside the dashboard.</li><li>All related content now comes from the Digital-Twins repository on GitHub Pages (twins.enablingvalue.com) instead of claude.ai: documents, diagrams, the Renters dashboard, the Montana pilot and the v0.1 simulator.</li></ul></section>
  <section class="pd-card"><h2>v0.2.0 · December 20, 2026</h2><ul class="pd-prose cap" style="padding-left:18px;margin:0"><li>Rebuilt in the SEPA Policy Dashboard shell used by the Montana pilot: left-hand navigation, current and proposed state toggle, and shared design tokens.</li><li>New overview page with an illustrated Indiana landscape, the problem, the approach and the SEPA core applied to Indiana.</li><li>New end-to-end trace from each extraction mechanism to today's Indiana control, its gap and the SEPA constraint that closes it.</li><li>Separate pages for model and method, sources and release notes.</li></ul></section>
- <section class="pd-card"><h2>v0.1.0 · December 20, 2026</h2><ul class="pd-prose cap" style="padding-left:18px;margin:0"><li>Before-and-after scenario simulator, causal graph, causal analysis and editable virtual graph with JSON and Turtle export.</li></ul></section>
+ <section class="pd-card"><h2>v0.1.0 · December 20, 2026</h2><ul class="pd-prose cap" style="padding-left:18px;margin:0"><li>Before-and-after scenario simulator, causal graph, causal analysis and editable virtual graph with JSON and Turtle export. <a href="https://twins.enablingvalue.com/SEPA/Indiana%20under%20SEPA_%20before%20and%20after.html" target="_blank" rel="noopener">Open v0.1 on GitHub Pages ↗</a></li></ul></section>
 </div>
 
  </main>
@@ -805,6 +861,7 @@ function renderAll(){
   if (p === 'analysis') renderAnalysis(R);
   if (p === 'trace') renderTrace(R);
   if (p === 'data') renderData();
+  if (p === 'architecture') renderArchitecture(R);
 }
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(renderAll, 150); });
 
@@ -812,22 +869,36 @@ let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTime
 /* ============================================================
    11. SHELL: NAVIGATION, MODE TOGGLE, OVERVIEW, TRACE
    ============================================================ */
+const GH='https://twins.enablingvalue.com/';
+const ghu=p=>GH+p.split('/').map(encodeURIComponent).join('/');
+const DOCS=[
+ ['PA','Policy engineering reference architecture','The reference architecture with SEPA at the core: eight viewpoints, holonic levels, monitoring framework and evaluation pipeline.','Policy Ecosystem/dashboard/pdf/Policy-Engineering-Reference-Architecture.pdf'],
+ ['SF','SEPA integrated engineering framework','How SEPA combines with systems, knowledge, decision and social systems engineering, and the minimal legal core.','Policy Ecosystem/dashboard/pdf/SEPA-Integrated-Engineering-Framework.pdf'],
+ ['SP','SEPA proposal v1.0','The Systemic Exploitation Prevention Act, discussion draft v1.0 (May 2026).','SEPA/SEPA Proposal v1.0.pdf'],
+ ['AF','SEPA Addenda A–F','Sector addenda.','SEPA/SEPA Addendum A-F.pdf'],
+ ['AG','SEPA Addendum G','Individual citizens.','SEPA/SEPA Addendum G.pdf'],
+ ['AH','SEPA Addendum H','Measurement and AI-assisted enforcement.','SEPA/SEPA Addendum H (Measurement).pdf']
+];
 const NAV=[
  ['00 · Start here',[['overview','OV','Overview','The problem, the approach and the SEPA core applied to Indiana.']]],
- ['01 · Indiana pilot',[['before-after','BA','Before and after','Set the scenario and compare outcomes.',1],['graph','CG','Causal graph','Provisions, mechanisms and outcomes as one graph.',1],['analysis','CA','Causal analysis','What closes each gap, and which provision matters.',1],['trace','TR','End-to-end trace','Each mechanism traced to today\'s law and its gap.',1]]],
+ ['01 · Indiana pilot',[['before-after','BA','Before and after','Set the scenario and compare outcomes.'],['graph','CG','Causal graph','Provisions, mechanisms and outcomes as one graph.'],['analysis','CA','Causal analysis','What closes each gap, and which provision matters.'],['trace','TR','End-to-end trace','Each mechanism traced to today\'s law and its gap.']]],
  ['02 · Model',[['data','GD','Graph data','Edit weights; export JSON or Turtle.'],['method','MD','Model and method','Every formula the pilot runs.']]],
- ['03 · Reference',[['sources','SR','Sources','Where the Indiana figures come from.'],['releases','RN','Release notes','What changed in each release.']]]
+ ['03 · Reference',[['sources','SR','Sources','Where the Indiana figures come from.'],['releases','RN','Release notes','What changed in each release.']]],
+ ['04 · Policy architecture and SEPA',[['architecture','AR','Policy architecture','The eight viewpoints applied to this pilot.',1],...DOCS.map(([c,n,d])=>['doc-'+c,c,n,d+' Opens as a PDF.'])]]
 ];
-const EXT=[['IA','Indiana impact assessment 1920–2026','https://claude.ai/artifact/LH4TSJrYDBnm1veh8gJU7w']];
+const EXT=[['RD','SEPA Policy Dashboard: Renters',ghu('Policy Ecosystem/dashboard/index.html')],['MT','SEPA ecological pilot: Montana',ghu('SEPA/SEPA ecological pilot_ Montana data center siting.html')],['CI','Community Immunity simulation',ghu('Community Immunity/Community Immunity Simulation.html')],['DM','Decision Model and Measurement','https://plm.enablingvalue.com/Decision%20Management/decision-model-and-measurement.html']];
 const PAGES=NAV.flatMap(g=>g[1].map(p=>p[0]));
+const PAGE_IDS=[...PAGES.filter(p=>!p.startsWith('doc-')),'doc'];
 const $=i=>document.getElementById(i);
 const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('nav').innerHTML=NAV.map(([g,items])=>`<div class="pd-nav-grp"><div class="pd-eyebrow">${g}</div>${items.map(([id,c,n,t,nw])=>`<button type="button" class="pd-nav-item" data-page="${id}" title="${escH(t)}"><span class="pd-code">${c}</span><span class="pd-nm">${n}</span>${nw?'<span class="pd-newtag">NEW</span>':''}</button>`).join('')}</div>`).join('')+
- `<div class="pd-nav-grp"><div class="pd-eyebrow">04 · Related</div>${EXT.map(([c,n,u])=>`<a class="pd-nav-item" href="${u}" target="_blank" rel="noopener"><span class="pd-code">${c}</span><span class="pd-nm">${n}</span><span class="cap muted">↗</span></a>`).join('')}</div>`;
-$('ovgrid').innerHTML=NAV.slice(1).flatMap(g=>g[1]).map(([id,c,n,t])=>`<button type="button" class="pd-ov-card" data-page="${id}"><span class="pd-code">${c}</span><b>${n}</b><span>${t}</span></button>`).join('');
+ `<div class="pd-nav-grp"><div class="pd-eyebrow">05 · Related (GitHub Pages)</div>${EXT.map(([c,n,u])=>`<a class="pd-nav-item" href="${u}" target="_blank" rel="noopener"><span class="pd-code">${c}</span><span class="pd-nm">${n}</span><span class="cap muted">↗</span></a>`).join('')}</div>`;
+$('ovgrid').innerHTML=NAV.slice(1).flatMap(g=>g[1]).filter(p=>!p[0].startsWith('doc-')).map(([id,c,n,t])=>`<button type="button" class="pd-ov-card" data-page="${id}"><span class="pd-code">${c}</span><b>${n}</b><span>${t}</span></button>`).join('');
 function show(){
   let id=location.hash.slice(1); if(!PAGES.includes(id)) id='overview';
-  PAGES.forEach(p=>$('page-'+p).hidden=p!==id);
+  const pg=id.startsWith('doc-')?'doc':id;
+  PAGE_IDS.forEach(p=>$('page-'+p).hidden=p!==pg);
+  if(pg==='doc') openDoc(id.slice(4));
   document.querySelectorAll('.pd-nav-item[data-page]').forEach(b=>{const on=b.dataset.page===id;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
   $('pd').classList.remove('nav-open');
   S.page=id; renderAll();
@@ -870,9 +941,41 @@ const TRACE=[
 function renderTrace(R){
   $('tr').innerHTML=TRACE.map(([id,c,g,s])=>{const m=G.node(id);if(!m)return'';const r=R.red[id];const cls=r>=.5?'ok':r>=.25?'info':'warn';return`<tr><td><b>${escH(m.label)}</b><div class="cap muted">${escH(m.evidence)}</div></td><td class="col-cur">${escH(c)}</td><td class="col-cur">${escH(g)}</td><td class="col-sepa">${escH(s)}</td><td class="col-sepa"><span class="chip ${cls}">−${d3.format('.0%')(r)}</span></td></tr>`}).join('');
 }
+function openDoc(code){
+  const d=DOCS.find(x=>x[0]===code)||DOCS[0]; const url=ghu(d[3]);
+  $('doc-title').textContent=d[1]; $('doc-desc').textContent=d[2];
+  $('doc-open').href=url; $('doc-src').textContent='Source: Digital-Twins / '+d[3];
+  if($('doc-frame').dataset.src!==url){$('doc-frame').src=url+'#view=FitH';$('doc-frame').dataset.src=url;}
+}
+$('src-docs').innerHTML=DOCS.map(([c,n,d,p])=>`<li><a href="#doc-${c}">${escH(n)}</a>: ${escH(d)} <a href="${ghu(p)}" target="_blank" rel="noopener">PDF ↗</a></li>`).join('');
+const VP=[
+ ['1. Normative','What does the law require?',"The SEPA core as four provisions with strength sliders; each mechanism's SEPA constraint on the trace.",'partial','trace','Encode the core in machine-readable form with judgment points marked.'],
+ ['2. Knowledge','What do the words and data mean?','The virtual graph: 35 nodes and 88 typed edges with sources, exportable as JSON and RDF Turtle.','built','data','Align node types to the sepa-core ontology and validate with SHACL.'],
+ ['3. Control structure','Where can the system produce harm?',"16 extraction mechanisms traced to today's control and its gap.",'partial','trace','Write an STPA hazard library entry for Indiana, as HL-001 did for rental housing.'],
+ ['4. Measurement','How much harm, to whom, for how long?','14 outcomes from published data, each with a benchmark.','partial','before-after','Add uncertainty bands and break results out by county, income and race.'],
+ ['5. Decision','What should we do, and how sure are we?','Scenario simulator, provision leave-one-out and enforcement sensitivity.','partial','analysis','Run a second model type and add circuit-breaker labels where attribution is weak.'],
+ ['6. Participation','Who is affected, and are they heard?','Not yet built.','none',null,'Stakeholder map and comment intake for one mechanism, such as payday lending.'],
+ ['7. Planetary',"Are we inside Earth's limits?",'Coal share and toxic releases as ceiling outcomes.','partial','before-after','Add water withdrawals and land conversion; mark irreversible shares.'],
+ ['8. Self-governance','Can the system itself be trusted?','Every assumption visible and editable; release notes.','partial','releases','Public change log for weights; independent review of efficacies.']
+];
+const ST={built:['Built','ok'],partial:['Partial','info'],none:['Not started','warn']};
+$('pa-vp').innerHTML=VP.map(([v,c,p,s,pg,n])=>`<tr><td><b>${v}</b></td><td>${escH(c)}</td><td>${escH(p)}${pg?` <a href="#${pg}">Go</a>`:''}</td><td><span class="chip ${ST[s][1]}">${ST[s][0]}</span></td><td>${escH(n)}</td></tr>`).join('');
+const VIEWS=[
+ ['People and Planet doughnut','Not yet: outcomes are shown as a table and bars.','none'],
+ ['Today versus SEPA scenario','Before and after: trajectories to 2046 with a year slider.','partial'],
+ ['Policy impact card','Causal analysis for one outcome.','partial'],
+ ['Harm map','Not yet: no county-level data.','none'],
+ ['Power ledger','Not yet: the Montana and Renters pilots have a trust measure to reuse.','none'],
+ ['Policy stack coverage',"End-to-end trace from mechanism to today's control.",'partial'],
+ ['Control charts','Not yet.','none']
+];
+$('pa-views').innerHTML=VIEWS.map(([v,p,s])=>`<tr><td><b>${v}</b></td><td>${escH(p)}</td><td><span class="chip ${ST[s][1]}">${ST[s][0]}</span></td></tr>`).join('');
+const DOM=[['Planet','Ceiling',['O_coal','O_toxic']],['People','Floor',['O_life','O_imr','O_food','O_income','O_child','O_evict']],['Power and exploitation','Concentration threshold and harm ceiling',['O_price','O_apr','O_nh','O_dc','O_union','O_layoffs']]];
+function renderArchitecture(R){
+  $('pa-dom').innerHTML=DOM.map(([d,l,ids])=>{const os=ids.map(i=>G.node(i)).filter(Boolean);const g=d3.mean(os,o=>R.out[o.id].closure*ramp(o,S.year,S.start));return`<tr><td><b>${d}</b></td><td>${l}</td><td>${os.map(o=>escH(o.label)).join(', ')}</td><td class="n">${d3.format('.0%')(g||0)}</td></tr>`}).join('');
+}
 show();
 }
-
 </script>
 </body>
 </html>
